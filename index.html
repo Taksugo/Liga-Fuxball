@@ -1020,6 +1020,19 @@
         .hb-explica .cuerpo { flex: 1; min-width: 0; font-size: 14.5px; line-height: 1.5; } .hb-explica h4 { font-size: 16px; margin-bottom: 3px; overflow-wrap: anywhere; } .hb-explica h4 small { color: #a7b3bd; font-weight: 400; margin-left: 4px; } .hb-explica h4 .rp-punto { margin-left: 8px; }
         .hb-explica .pudo { margin-top: 4px; } .hb-explica .ley { display: flex; gap: 18px; margin-top: 6px; font-size: 13px; color: #c5ced6; } .hb-explica .ley span { display: inline-flex; gap: 7px; align-items: center; }
         .hb-explica .nav { display: flex; gap: 6px; flex-shrink: 0; } .hb-btn:disabled { opacity: .4; cursor: default; }
+        .rp-partido { position: relative; }
+        .rp-wrap .rp-btn.falta, .rp-wrap .rp-btn.falta:hover, .rp-wrap .rp-btn.falta:active { background: #33415f; border-color: #33415f; opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+        .rp-globo { position: absolute; right: 22px; bottom: calc(100% - 8px); z-index: 5; max-width: calc(100% - 44px); background: #050b18; border: 1px solid var(--rp-mal); border-radius: 9px; padding: 9px 14px; font-size: .88rem; font-weight: 500; box-shadow: 0 10px 24px rgba(0, 0, 0, .6); }
+        /* Menú de filtros */
+        .rp-lista { position: relative; max-width: 100%; }
+        .rp-wrap .rp-lista button { font-family: 'Poppins', sans-serif; display: flex; align-items: center; gap: 10px; color: #fff; cursor: pointer; text-align: left; font-size: .95rem; }
+        .rp-lista span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rp-lista img { width: 26px; height: 26px; object-fit: contain; flex-shrink: 0; } .rp-lista .rp-punto { width: 12px; height: 12px; }
+        .rp-lista-btn { min-width: 220px; max-width: 100%; min-height: 42px; padding: 7px 14px; background: #0a142c; border: 1px solid rgba(255, 255, 255, .15); border-radius: 10px; transition: border-color .25s, background .25s; } .rp-lista-btn:hover, .rp-lista-btn[aria-expanded="true"] { border-color: var(--cyber-blue); background: #0e1c3e; }
+        .rp-lista-btn svg { margin-left: auto; flex-shrink: 0; transition: transform .3s cubic-bezier(.22, 1, .36, 1); } .rp-lista-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+        .rp-lista-menu { position: absolute; left: 0; top: calc(100% + 6px); z-index: 30; min-width: 100%; width: max-content; max-width: min(340px, 86vw); max-height: 380px; overflow-y: auto; padding: 6px; background: #0a142c; border: 1px solid var(--cyber-blue); border-radius: 12px; box-shadow: 0 16px 36px rgba(0, 0, 0, .6); transform-origin: top left; scrollbar-width: thin; scrollbar-color: #33415f transparent; }
+        .rp-lista-menu button { width: 100%; padding: 9px 12px; background: none; border: 0; border-radius: 8px; transition: background .2s; } .rp-lista-menu button:hover, .rp-lista-menu button:focus-visible { background: rgba(0, 82, 255, .28); }
+        .rp-lista-menu .equipo { font-weight: 600; margin-top: 4px; } .rp-lista-menu .jugador { padding-left: 48px; color: #d5deed; }
+        .rp-wrap .rp-lista-menu [aria-selected="true"] { color: var(--neon-yellow); background: rgba(255, 245, 0, .08); }
         /* Puntajes */
         .rp-puntos { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; padding: 2px 7px; border-radius: 7px; color: #071022; font-family: 'Rajdhani', sans-serif; font-weight: 800; font-size: 1.1rem; font-variant-numeric: tabular-nums; flex-shrink: 0; }
         .rp-puntos.g { min-width: 58px; height: 50px; font-size: 1.7rem; border-radius: 11px; } .rp-puntos.sin { background: #33415f; color: #c8d2e4; }
@@ -3308,105 +3321,182 @@
             return { figura, jugadas, goles, pases, tiros, jugadores: lista, eq, dominio: Array.from(dominio, d => d && d.c > 30 ? Math.max(-1, Math.min(1, d.s / d.c)) : 0) };
         }
 
-        /* Jugadas destacadas. Para cada patada mira qué opciones había (arco libre, compañero solo),
-           cuáles podía cortar un rival a tiempo, y qué terminó pasando después. */
-        const RP_CORTE = [3.7, 2.5]; // dificultad mínima para brillante y para genial
+        /* Jugadas destacadas. La pelota sale en la dirección jugador → pelota, así que cada opción se evalúa con:
+           cuánto tenía que rodearla para apuntar ahí, cuánto tardaba en llegar el rival más cercano,
+           si alguien cortaba la trayectoria y cuánto ángulo de arco quedaba de verdad. */
+        const RP_CORTE = [4, 2.7]; // dificultad mínima para brillante y para genial
         const RP_JUGADA = {
             brillante: { txt: 'Brillante', signo: '!!', color: '#1baca6' }, genial: { txt: 'Genial', signo: '!', color: '#5b8bd0' },
             malo: { txt: 'Malo', signo: '?', color: '#ffa459' }, horrible: { txt: 'Horrible', signo: '??', color: '#fa412d' }
         };
-        function rpJugadas(j, { fases, goles, pases, tiros, acc, largo, rival, alArcoDist, apunta }) {
-            const { n, bx, by, vx, vy, geo } = j, nom = c => c.slice(2), L = [];
-            const patadas = fases.flatMap(f => f.toques.filter(t => t.pat)), vel = patadas.map(t => Math.hypot(vx[t.f], vy[t.f])).sort((a, b) => a - b), VK = Math.max(3, vel[Math.floor(vel.length * .6)] || 6);
-            const radio = (j.jugadores[0] ? j.jugadores[0].radio : 15) + (j.discos[0] && j.discos[0].est[0] ? j.discos[0].est[0].r : 6);
+        function rpJugadas(j, { fases, goles, pases, tiros, largo, rival, alArcoDist }) {
+            const { n, s, bx, by, vx, vy, geo } = j, nom = c => c.slice(2), L = [];
+            const patadas = fases.flatMap(f => f.toques.filter(t => t.pat)), vel = patadas.map(t => Math.hypot(vx[t.f], vy[t.f])).sort((a, b) => a - b), VK = Math.max(3, vel[Math.floor(vel.length * .6)] || 7);
+            const rJ = j.jugadores[0] ? j.jugadores[0].radio : 15, rP = j.discos[0] && j.discos[0].est[0] ? j.discos[0].est[0].r : 6, radio = rJ + rP, GR = 180 / Math.PI;
             const gente = (eq, i, menos) => j.jugadores.filter(p => p.eq === eq && p.clave !== menos && p.x[i] === p.x[i]).map(p => ({ clave: p.clave, x: p.x[i], y: p.y[i] }));
-            // Cuánto le sobra a la pelota para llegar sin que la corten (negativo: la cortan).
-            const paso = (x0, y0, x1, y1, R) => {
+            const quien = (clave, i) => { const p = j.jugadores.find(q => q.clave === clave && q.x[i] === q.x[i]); return p ? { x: p.x[i], y: p.y[i] } : null; };
+            const difAng = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b))) * GR;
+            const arco = eq => geo.arcos[rival(eq)], dirA = eq => Math.sign(arco(eq).x);
+
+            // Situación en el instante de patear
+            const mirar = (clave, eq, f) => {
+                const i = Math.max(0, f - 1), P = quien(clave, i), B = { x: bx[i], y: by[i] }, R = gente(rival(eq), i);
+                const tRival = R.length ? Math.min(...R.map(r => Math.max(0, (Math.hypot(r.x - B.x, r.y - B.y) - radio) / 2.3))) : 999; // cuadros hasta que alguien la toque
+                return { i, P, B, R, eq, tRival, vB: Math.hypot(vx[i], vy[i]), ang: P ? Math.atan2(B.y - P.y, B.x - P.x) : 0 };
+            };
+            // ¿Llegaba a acomodarse para sacarla en esa dirección antes de que lo aprieten?
+            const giro = (m, a) => difAng(a, m.ang);
+            const puede = (m, a) => {
+                if (!m.P) return false;
+                const g = giro(m, a); if (g <= 14) return true;
+                if (g > 75 || (m.vB > 3 && g > 30)) return false; // la pelota se le iba
+                const px = m.B.x - Math.cos(a) * radio, py = m.B.y - Math.sin(a) * radio;
+                if (Math.abs(px) > geo.w - rJ || Math.abs(py) > geo.h - rJ) return false; // no hay lugar para pararse ahí
+                return g / GR * radio / 1.7 + 5 < m.tRival - 4;
+            };
+            // Distancia que le sobra a la pelota hasta el rival que más cerca queda de cortarla.
+            const paso = (x0, y0, x1, y1, R, v = VK) => {
                 const D = Math.hypot(x1 - x0, y1 - y0) || 1; let m = 999;
-                for (let k = 2; k < 200; k += 3) {
-                    const d = Math.min(D, VK * 100 * (1 - Math.pow(.99, k))), X = x0 + (x1 - x0) * d / D, Y = y0 + (y1 - y0) * d / D;
-                    for (const r of R) m = Math.min(m, Math.hypot(r.x - X, r.y - Y) - radio - 2.2 * Math.max(0, k - 9));
+                for (let k = 1; k < 220; k += 2) {
+                    const d = Math.min(D, v * 100 * (1 - Math.pow(.99, k))), X = x0 + (x1 - x0) * d / D, Y = y0 + (y1 - y0) * d / D;
+                    for (const r of R) m = Math.min(m, Math.hypot(r.x - X, r.y - Y) - radio - 2.4 * Math.max(0, k - 7) - .05 * d); // el .05 es el error normal de puntería
                     if (d >= D) return m;
                 }
                 return -999;
             };
-            const arcoLibre = (x, y, eq, i) => { // qué parte del arco tiene libre
-                const a = geo.arcos[rival(eq)], R = gente(rival(eq), i); let c = 0, mejor = null, mm = 0;
-                for (let k = 0; k < 7; k++) { const Y = a.y0 + 10 + (a.y1 - a.y0 - 20) * k / 6, m = paso(x, y, a.x, Y, R); if (m > 0) { c++; if (m > mm) { mm = m; mejor = { x: a.x, y: Y }; } } }
-                return { parte: c / 7, mejor };
+            // Ángulo de arco realmente disponible, en grados, y el mejor punto para apuntar.
+            const angulo = (m, exigir = true) => {
+                const a = arco(m.eq), N = 15; let mejor = 0, punto = null, ini = null, prev = null;
+                const cerrar = () => { if (ini == null || prev == null) return; const g = difAng(ini.a, prev.a); if (g > mejor) { mejor = g; punto = { x: a.x, y: (ini.y + prev.y) / 2 }; } };
+                for (let k = 0; k <= N; k++) {
+                    const y = a.y0 + rP + 3 + (a.y1 - a.y0 - 2 * rP - 6) * k / N, w = Math.atan2(y - m.B.y, a.x - m.B.x);
+                    const ok = (m.B.x - a.x) * dirA(m.eq) < 0 && (!exigir || puede(m, w)) && paso(m.B.x, m.B.y, a.x, y, m.R) > 3;
+                    if (ok) { if (!ini) ini = { a: w, y }; prev = { a: w, y }; } else { cerrar(); ini = prev = null; }
+                }
+                cerrar(); return { g: mejor, punto };
             };
-            const opcion = (t) => { // mejor compañero al que podía dársela
-                const i = Math.max(0, t.f - 1), R = gente(rival(t.eq), i); let r = null;
-                for (const c of gente(t.eq, i, t.clave)) {
-                    if (Math.hypot(c.x - bx[i], c.y - by[i]) < 60) continue;
-                    const m = paso(bx[i], by[i], c.x, c.y, R); if (m < 6) continue;
-                    const v = arcoLibre(c.x, c.y, t.eq, i).parte * (Math.hypot(geo.arcos[rival(t.eq)].x - c.x, c.y) < largo * .5 ? 1 : .5);
-                    if (!r || v > r.v) r = { v, clave: c.clave, x: c.x, y: c.y };
+            const opcion = m => { // compañero al que de verdad podía dársela
+                let r = null;
+                for (const c of gente(m.eq, m.i, null)) {
+                    const D = Math.hypot(c.x - m.B.x, c.y - m.B.y); if (D < 80 || !m.P || Math.hypot(c.x - m.P.x, c.y - m.P.y) < 5) continue;
+                    if (!puede(m, Math.atan2(c.y - m.B.y, c.x - m.B.x)) || paso(m.B.x, m.B.y, c.x, c.y, m.R) < 10) continue;
+                    const cerca = m.R.length ? Math.min(...m.R.map(q => Math.hypot(q.x - c.x, q.y - c.y))) : 999, suyo = angulo({ i: m.i, P: null, B: c, R: m.R, eq: m.eq }, false).g;
+                    if (cerca < 70) continue;
+                    if (!r || suyo > r.g) r = { g: suyo, clave: c.clave, x: c.x, y: c.y, d: Math.hypot(arco(m.eq).x - c.x, c.y) / largo };
                 }
                 return r;
             };
+            const salida = m => { // alguna dirección segura para sacarla lejos sin cruzarla por su arco
+                for (let k = 0; k <= 60; k += 15) for (const q of [1, -1]) {
+                    const a = m.ang + q * k / GR, X = m.B.x + Math.cos(a) * 190, Y = m.B.y + Math.sin(a) * 190;
+                    if (Math.cos(a) * dirA(m.eq) < -.2 || Math.abs(X) > geo.mw || Math.abs(Y) > geo.mh || !puede(m, a)) continue;
+                    if (paso(m.B.x, m.B.y, X, Y, m.R) > 6) return { x: X, y: Y };
+                }
+                return null;
+            };
+            // Rebotes contra paredes o palos entre dos momentos (sin que la toque nadie).
+            const rebotes = (f0, f1, tocan) => {
+                let c = 0;
+                for (let f = f0 + 2; f <= f1; f++) {
+                    if (tocan.some(t => Math.abs(t.f - f) <= 1)) continue;
+                    const giroX = Math.abs(vx[f - 1]) > .7 && vx[f] * vx[f - 1] < 0 && Math.abs(vx[f]) > .3, giroY = Math.abs(vy[f - 1]) > .7 && vy[f] * vy[f - 1] < 0 && Math.abs(vy[f]) > .3;
+                    if (giroX || giroY) { c++; f += 2; }
+                }
+                return c;
+            };
+            const seg = f => { const v = f / RP_FPS; return v < .35 ? 'casi nada de tiempo' : v < .75 ? 'medio segundo' : v < 1.3 ? 'alrededor de un segundo' : 'más de un segundo'; };
             const agrega = (tipo, peso, clave, f, que, porque, pudo, extra = {}) => L.push({ tipo, peso, clave, f, t: j.t[Math.min(n - 1, f)], que, porque, pudo, x: bx[f], y: by[f], ...extra });
-            const golEn = (eq, f, seg) => goles.find(g => g.eq === eq && g.f >= f && g.f - f < seg * RP_FPS);
-            const pct = v => v >= .95 ? 'todo el arco' : v >= .6 ? 'casi todo el arco' : v >= .35 ? 'medio arco' : v > 0 ? 'apenas un hueco' : 'ningún hueco claro';
-            const fin = t => { const p = pases.find(q => q.f === t.f && q.clave === t.clave) || tiros.find(q => q.f === t.f && q.clave === t.clave); return p ? { x1: p.x1, y1: p.y1, f1: p.f1 } : {}; };
+            const golEn = (eq, f, sg) => goles.find(g => g.eq === eq && g.f >= f && g.f - f < sg * RP_FPS);
+            const listar = r => r.length > 1 ? r.slice(0, -1).join(', ') + ' y ' + r[r.length - 1] : r[0] || '';
 
             for (const fase of fases) {
-                const T = fase.toques, g = fase.corte.gol;
+                const T = fase.toques, g = fase.corte.gol, saque = T[0] ? T[0].f : 0; // los saques no se juzgan: la jugada está armada
                 if (g && !g.contra && g.toque) { // --- goles ---
-                    const k = g.toque, q = T.indexOf(k), i = Math.max(0, k.f - 1), libre = arcoLibre(bx[i], by[i], g.eq, i).parte, d = alArcoDist(g.eq, k.f);
-                    const roce = T.slice(q + 1).some(t => t.eq !== g.eq); let banda = false;
-                    if (!roce) for (let f = k.f + 2; f < g.f; f++) if (Math.abs(vy[f - 1]) > .8 && Math.sign(vy[f]) === -Math.sign(vy[f - 1]) && Math.abs(vy[f]) > .4) banda = true;
+                    const k = g.toque, q = T.indexOf(k), m = mirar(k.clave, g.eq, k.f), ap = angulo(m, false), d = alArcoDist(g.eq, k.f), dir = dirA(g.eq);
+                    const tras = T.slice(q + 1), roce = tras.some(t => t.eq !== g.eq), rb = rebotes(k.f, g.f - 1, tras);
                     let s0 = q; while (s0 > 0 && T[s0 - 1].clave === k.clave) s0--;
-                    const dir = Math.sign(geo.arcos[rival(g.eq)].x), f0 = T[s0].f, llevo = dir * (bx[k.f] - bx[f0]) / largo;
-                    const antes = gente(rival(g.eq), f0).filter(r => dir * (r.x - bx[f0]) > 0), elud = antes.filter(r => { const p = gente(rival(g.eq), k.f).find(z => z.clave === r.clave); return p && dir * (p.x - bx[k.f]) < -5; }).length;
-                    const hora = j.limite * 60 - g.t, clave = hora < 30 && Math.abs(g.r - g.a) <= 1;
-                    const peso = (1 - libre) * 1.5 + Math.min(d, .7) * 2 + (banda ? 1.1 : 0) + elud * .6 + Math.max(0, llevo) * 1.6 + (clave ? .6 : 0) - (roce ? 1.4 : 0);
-                    const r = [libre < .2 ? 'los rivales le tapaban casi todo el arco' : libre < .5 ? 'tenía poco arco libre' : '', d > .42 ? 'pateó desde muy lejos' : '', banda ? 'la metió con un rebote' : '', elud ? `dejó atrás a ${elud === 1 ? 'un rival' : elud + ' rivales'} en la corrida` : '', llevo > .3 ? 'la llevó él solo un buen tramo de cancha' : '', clave ? 'fue en los últimos segundos con el partido abierto' : ''].filter(Boolean);
-                    const op = opcion(k);
-                    agrega('bueno', peso, k.clave, k.f, `Gol de ${nom(k.clave)}, que dejó el partido ${g.r}-${g.a}.`, r.length ? 'Fue difícil: ' + r.join(', ') + '.' : 'Resolvió bien una chance clara.', op && op.v >= .5 && libre < .3 ? `Lo más simple era dársela a ${nom(op.clave)}, que estaba mejor ubicado. Se la jugó y le salió.` : libre < .3 ? 'No tenía un pase mejor: había que inventar algo, y lo inventó.' : '', { x1: bx[g.f], y1: by[g.f], f1: g.f });
+                    const f0 = T[s0].f, llevo = dir * (bx[k.f] - bx[f0]) / largo, luego = gente(rival(g.eq), k.f);
+                    const elud = gente(rival(g.eq), f0).filter(r => { const p = luego.find(z => z.clave === r.clave); return p && dir * (r.x - bx[f0]) > 10 && dir * (p.x - bx[k.f]) < -10; }).length;
+                    const def = m.R.filter(r => dir * (r.x - m.B.x) > 0).length, falta = j.limite * 60 - g.t, clave = falta < 30 && falta > -200 && Math.abs(g.r - g.a) <= 1;
+                    const apretado = m.tRival < 12, suerte = rb >= 2 || roce;
+                    const dif = (def ? Math.max(0, 1 - ap.g / 16) * 1.5 : 0) + (def ? Math.min(d, .7) * 1.9 : d * .5) + (rb === 1 ? 1 : 0) + elud * .65 + Math.max(0, llevo) * 1.4 + (apretado ? .6 : 0) + (clave ? .5 : 0) - (suerte ? 1.5 : 0) - (k.f === saque ? .6 : 0);
+                    const r = [def && ap.g < 4 ? 'el arco estaba tapado' : def && ap.g < 10 ? 'le quedaba un ángulo muy chico' : '', apretado ? 'tenía un rival encima' : '', d > .45 ? 'pateó desde lejos' : '', rb === 1 && !roce ? 'la metió usando la pared' : '', elud ? `dejó atrás a ${elud === 1 ? 'un rival' : elud + ' rivales'}` : '', llevo > .3 ? 'la llevó él solo un buen tramo' : '', clave ? 'fue en el final, con el partido abierto' : ''].filter(Boolean);
+                    const op = opcion(m);
+                    agrega('bueno', dif, k.clave, k.f, `Gol de ${nom(k.clave)}, que dejó el partido ${g.r}-${g.a}.`, r.length ? `Fue difícil: ${listar(r)}.` : 'Resolvió bien una chance clara.', op && op.g >= 14 && ap.g < 6 ? `También podía dársela a ${nom(op.clave)}, que estaba bien ubicado, pero se la jugó y le salió.` : ap.g < 6 && def ? 'No tenía un tiro directo ni un pase claro: encontró la única manera.' : '', { x1: bx[g.f], y1: by[g.f], f1: g.f });
                     if (g.asist) { // --- asistencias ---
                         const p = pases.filter(z => z.clave === g.asist && z.a === g.autor && z.f <= g.f && z.f >= fase.ini).pop();
                         if (p) {
-                            const a = Math.max(0, p.f - 1), suyo = arcoLibre(bx[a], by[a], g.eq, a).parte, del = arcoLibre(p.x1, p.y1, g.eq, Math.min(n - 1, p.f1)).parte;
-                            const saca = gente(rival(g.eq), a).filter(z => dir * (z.x - p.x) > 0 && dir * (p.x1 - z.x) > 0).length, av = dir * (p.x1 - p.x) / largo;
-                            const w = Math.max(0, del - suyo) * 1.3 + saca * .65 + Math.max(0, av) * 1.5 + (p.q === 'medio' ? -.5 : 0) + (g.f - p.f1 < 60 ? .3 : 0);
-                            agrega('bueno', w, p.clave, p.f, `Asistencia para el gol de ${nom(g.autor)}.`, `${saca ? `El pase dejó afuera a ${saca === 1 ? 'un rival' : saca + ' rivales'}` : 'El pase salió justo'}${del > suyo + .25 ? ` y ${nom(g.autor)} quedó con ${pct(del)} libre` : ''}.`, suyo < .3 ? `Él no tenía tiro (${pct(suyo)}), así que soltarla era la decisión correcta.` : `También podía patear, pero ${nom(g.autor)} estaba mejor.`, { x1: p.x1, y1: p.y1, f1: p.f1 });
+                            const mp = mirar(p.clave, g.eq, p.f), mr = mirar(g.autor, g.eq, p.f1), suyo = angulo(mp).g, del = angulo(mr, false).g, saca = mp.R.filter(z => dir * (z.x - mp.B.x) > 0 && dir * (p.x1 - z.x) > 0).length, av = dir * (p.x1 - p.x) / largo, ap2 = mp.tRival < 12, rbp = rebotes(p.f, p.f1 - 1, []);
+                            const w = Math.min(1, Math.max(0, del - suyo) / 22) * 1.2 + saca * .7 + Math.max(0, av) * 1.4 + (ap2 ? .6 : 0) + (rbp === 1 ? .5 : 0) + (g.f - p.f1 < 60 ? .3 : 0) - (p.q === 'medio' ? .6 : 0) - (p.f === saque ? 1.2 : 0);
+                            const rr = [saca ? `dejó afuera a ${saca === 1 ? 'un rival' : saca + ' rivales'}` : '', rbp === 1 ? 'fue con la pared' : '', ap2 ? 'la soltó con un rival encima' : '', del > suyo + 8 ? `${nom(g.autor)} quedó con mucho más arco` : ''].filter(Boolean);
+                            agrega('bueno', w, p.clave, p.f, `Asistencia para el gol de ${nom(g.autor)}.`, rr.length ? `El pase valió mucho: ${listar(rr)}.` : 'Un pase simple que terminó en gol.', suyo < 6 ? 'Él no tenía un tiro claro, así que soltarla era lo correcto.' : `También podía patear, pero ${nom(g.autor)} estaba mejor.`, { x1: p.x1, y1: p.y1, f1: p.f1 });
                         }
                     }
                 }
-                if (g && g.contra) agrega('horrible', 5, g.autor, T.filter(t => t.clave === g.autor).pop().f, `Gol en contra de ${nom(g.autor)}, que dejó el partido ${g.r}-${g.a}.`, 'El último toque fue suyo, y la pelota no venía de un tiro rival al arco.', 'Sacarla hacia un costado evitaba el gol.');
+                if (g && g.contra) {
+                    // Solo cuenta si tuvo tiempo: salvarla sobre la línea o disputarla con un rival encima no es un error.
+                    const t = T.filter(z => z.clave === g.autor).pop(), m = mirar(g.autor, t.eq, t.f), X = geo.arcos[t.eq].x, linea = Math.abs(m.B.x - X) / largo, venia = (vx[m.i] * Math.sign(X)) > 1.5;
+                    if (t.pat && m.tRival >= 14 && !(linea < .1 && (m.tRival < 45 || venia)) && !(venia && linea < .25)) {
+                        const rb = rebotes(t.f, g.f - 1, []);
+                        if (rb) agrega('malo', 2.4, g.autor, t.f, `Gol en contra de ${nom(g.autor)}, que dejó el partido ${g.r}-${g.a}.`, `Quiso despejar, pero la pelota pegó en la pared y volvió hacia su arco. Tuvo algo de mala suerte, aunque tenía ${seg(m.tRival)} para acomodarse mejor.`, 'Rodearla un poco más para sacarla hacia adelante, en vez de cruzarla cerca de su arco.', { x1: bx[g.f], y1: by[g.f], f1: g.f });
+                        else if (vx[t.f] * dirA(t.eq) < 0) agrega('horrible', 5, g.autor, t.f, `Gol en contra de ${nom(g.autor)}, que dejó el partido ${g.r}-${g.a}.`, `La pateó directo hacia su propio arco. ${m.tRival >= 60 ? 'Nadie lo apuraba' : `Tenía ${seg(m.tRival)} antes de que llegara un rival`}.`, 'Estaba parado del lado equivocado de la pelota, y así la patada solo podía salir para atrás: había que rodearla antes de patear.', { x1: bx[g.f], y1: by[g.f], f1: g.f });
+                    }
+                }
 
                 T.forEach((t, q) => {
                     if (!t.pat || t.esGol) return;
-                    const i = Math.max(0, t.f - 1), d = alArcoDist(t.eq, t.f), sig = T.slice(q + 1).find(z => z.clave !== t.clave), tiro = tiros.find(z => z.f === t.f && z.clave === t.clave), pase = pases.find(z => z.f === t.f && z.clave === t.clave);
-                    const enContra = golEn(rival(t.eq), t.f, 4), aFavor = golEn(t.eq, t.f, 5), mismo = g && g.f - t.f < 5 * RP_FPS;
+                    const sig = T[q + 1], ajeno = T.slice(q + 1).find(z => z.clave !== t.clave), tiro = tiros.find(z => z.f === t.f && z.clave === t.clave), pase = pases.find(z => z.f === t.f && z.clave === t.clave), d = alArcoDist(t.eq, t.f), dir = dirA(t.eq);
+                    const enContra = golEn(rival(t.eq), t.f, 4), aFavor = golEn(t.eq, t.f, 5);
+                    const m = mirar(t.clave, t.eq, t.f);
                     // --- atajadas ---
-                    if (tiro && tiro.r === 'arco' && sig && sig.eq !== t.eq && Math.abs(bx[sig.f] - geo.arcos[sig.eq].x) < largo * .2) {
-                        const at = sig, linea = Math.abs(bx[at.f] - geo.arcos[at.eq].x) / largo, dt = at.f - t.f, libre = arcoLibre(bx[i], by[i], t.eq, i).parte, p = j.jugadores.find(z => z.clave === at.clave && z.x[i] === z.x[i]);
-                        const corrio = p ? Math.hypot(p.x[at.f] - p.x[i], p.y[at.f] - p.y[i]) : 0, contra = golEn(at.eq, at.f, 6), entro = golEn(t.eq, at.f, 2.5);
-                        const fuerza = Math.hypot(vx[t.f], vy[t.f]) / VK;
-                        if (!entro) {
-                            const w = (linea < .035 ? 1.1 : linea < .06 ? .5 : 0) + libre * 1.3 + Math.max(0, corrio - 30) / 75 + (dt < 16 ? .7 : 0) + (fuerza > 1.1 ? .3 : 0) + (contra ? 1 : 0);
-                            agrega('bueno', (w - .35) * 1.6, at.clave, at.f, `Le sacó el gol a ${nom(t.clave)}.`, [linea < .035 ? 'La pelota ya estaba por cruzar la línea' : 'El tiro iba adentro', libre > .4 ? `${nom(t.clave)} tenía ${pct(libre)} libre` : '', corrio > 60 ? 'tuvo que correr para llegar' : '', dt < 16 ? 'casi no tuvo tiempo de reaccionar' : ''].filter(Boolean).join(', ') + '.', contra ? 'Y encima, de esa jugada su equipo terminó haciendo un gol.' : 'Si no llegaba, era gol.', {});
+                    if (tiro && tiro.r === 'arco' && ajeno && ajeno.eq !== t.eq && sig === ajeno && Math.abs(bx[ajeno.f] - geo.arcos[ajeno.eq].x) < largo * .2) {
+                        const at = ajeno, linea = Math.abs(bx[at.f] - geo.arcos[at.eq].x) / largo, dt = at.f - t.f, ap = angulo(m, false).g, p0 = quien(at.clave, m.i), p1 = quien(at.clave, at.f);
+                        const corrio = p0 && p1 ? Math.hypot(p1.x - p0.x, p1.y - p0.y) : 0, contra = golEn(at.eq, at.f, 6);
+                        if (!golEn(t.eq, at.f, 2.5) && rebotes(t.f, at.f - 1, []) <= 1) {
+                            const w = (linea < .035 ? 1.6 : linea < .06 ? .7 : 0) + Math.min(1, ap / 25) * 1.3 + Math.max(0, corrio - 30) / 55 + (dt < 14 && Math.hypot(vx[t.f], vy[t.f]) > VK * .8 ? .9 : 0) + (contra ? 1.2 : 0) - .4;
+                            agrega('bueno', w, at.clave, at.f, `Le sacó el gol a ${nom(t.clave)}.`, `${linea < .035 ? 'La pelota ya estaba por cruzar la línea' : 'El tiro iba adentro'}${corrio > 60 ? ', y tuvo que correr para llegar' : dt < 14 ? ', y casi no tuvo tiempo de reaccionar' : ''}.`, contra ? 'Y de esa misma jugada su equipo terminó haciendo un gol.' : 'Si no llegaba, era gol.');
                         }
                     }
-                    if (mismo && g.eq === t.eq) return; // la jugada terminó en gol propio: no hay error
-                    const libre = arcoLibre(bx[i], by[i], t.eq, i), op = opcion(t), F = fin(t);
-                    const altPase = op && { alt: { x: op.x, y: op.y } }, altTiro = libre.mejor && { alt: libre.mejor };
-                    // --- errores ---
-                    if (tiro && tiro.r === 'afuera' && libre.parte >= .7 && d < .3) {
-                        const feo = d < .2; agrega(feo ? 'horrible' : 'malo', feo ? 4 : 2.2, t.clave, t.f, `${nom(t.clave)} la tiró afuera ${feo ? 'desde muy cerca' : 'en una chance clara'}.`, `Tenía ${pct(libre.parte)} libre y nadie llegaba a taparlo.`, 'Con apuntar al hueco que marca la flecha alcanzaba.', { ...F, ...altTiro });
-                    } else if (pase && pase.q === 'mal' && enContra) {
-                        const cerca = Math.abs(bx[t.f] - geo.arcos[t.eq].x) < largo * .5;
-                        agrega(cerca || enContra.f - t.f < 2.5 * RP_FPS ? 'horrible' : 'malo', 3.5, t.clave, t.f, `${nom(t.clave)} regaló la pelota y ${enContra.f - t.f < 1.5 * RP_FPS ? 'al segundo' : `a los ${Math.round((enContra.f - t.f) / RP_FPS)} segundos`} fue gol${enContra.contra ? '' : ' de ' + nom(enContra.autor || '')}.`, `El pase le quedó servido a ${sig ? nom(sig.clave) : 'un rival'}${cerca ? ', y cerca de su propio arco' : ''}.`, libre.parte >= .6 && d < .45 ? `Podía patear: tenía ${pct(libre.parte)} libre.` : op && F.x1 != null && Math.hypot(op.x - F.x1, op.y - F.y1) > 90 ? `${nom(op.clave)} estaba libre para recibirla.` : 'Lo más seguro era despejarla lejos o aguantarla.', { ...F, ...(libre.parte >= .6 && d < .45 ? altTiro : altPase) });
-                    } else if (tiro && libre.parte <= .15 && op && op.v >= .7 && !aFavor) {
-                        agrega('malo', 1.6 + op.v + (enContra ? 1 : 0), t.clave, t.f, `${nom(t.clave)} pateó con el arco tapado.`, `No tenía ${libre.parte ? 'más que un hueco chico' : 'por dónde meterla'}${sig ? ` y se la quedó ${nom(sig.clave)}` : ''}.`, `${nom(op.clave)} estaba solo y con arco libre: el pase era mucho mejor.`, { ...F, ...altPase });
-                    } else if (!tiro && libre.parte >= .85 && d < .27 && !aFavor && !(T[q + 1] && T[q + 1].clave === t.clave && T[q + 1].f - t.f < 40)) {
-                        agrega('malo', 2 + libre.parte - d * 2, t.clave, t.f, `${nom(t.clave)} no aprovechó el arco libre.`, `Estaba cerca y tenía ${pct(libre.parte)} para él, ${pase ? `pero eligió pasarla${pase.a ? ' a ' + nom(pase.a) : ''} y no terminó en nada` : 'pero le salió desviada'}.`, 'Tenía que patear al arco.', { ...F, ...altTiro });
-                    } else if (pase && pase.q === 'mal') {
-                        const rem = tiros.find(z => z.eq !== t.eq && z.r === 'arco' && z.f > t.f && z.f - t.f < 2.5 * RP_FPS);
-                        if (rem && Math.abs(bx[t.f] - geo.arcos[t.eq].x) < largo * .5) agrega('malo', 1.9, t.clave, t.f, `${nom(t.clave)} perdió la pelota y casi le cuesta un gol.`, `Se la dio a ${sig ? nom(sig.clave) : 'un rival'}, y enseguida ${nom(rem.clave)} pateó al arco.`, op && F.x1 != null && Math.hypot(op.x - F.x1, op.y - F.y1) > 90 ? `${nom(op.clave)} estaba libre para recibirla.` : 'Convenía despejarla o aguantarla.', { ...F, ...altPase });
+                    // --- salir de la presión: autopase o pared ---
+                    if (sig && sig.clave === t.clave && sig.f - t.f > 8 && sig.f - t.f < 170 && m.tRival < 16) {
+                        const cerca = m.R.filter(r => Math.hypot(r.x - m.B.x, r.y - m.B.y) < 95 && dir * (r.x - m.B.x) > -12), despues = gente(rival(t.eq), sig.f);
+                        const paso1 = cerca.filter(r => { const p = despues.find(z => z.clave === r.clave); return p && dir * (p.x - bx[sig.f]) < -8; }).length, rb = rebotes(t.f, sig.f - 1, []), remate = tiros.find(z => z.eq === t.eq && z.r !== 'afuera' && z.f >= sig.f && z.f - sig.f < 2.5 * RP_FPS), gol = golEn(t.eq, sig.f, 4);
+                        if (paso1 && (gol || remate)) agrega('bueno', .7 + paso1 * .9 + (rb ? .7 : 0) + (gol ? 1 : .35) + Math.max(0, dir * (bx[sig.f] - bx[t.f]) / largo) * 1.5, t.clave, t.f, `${nom(t.clave)} se sacó de encima a ${paso1 === 1 ? 'un rival' : paso1 + ' rivales'}${rb ? ' con un autopase contra la pared' : ' con un autopase'}.`, `Estaba apretado y salió jugando. De esa jugada ${gol ? 'vino un gol de su equipo' : 'salió un tiro al arco'}.`, 'Con el rival tan cerca no tenía ni pase ni tiro cómodo: tirarla larga para él mismo era la salida.', { x1: bx[sig.f], y1: by[sig.f], f1: sig.f });
+                        else if (rb && d < .4) { // encerrado cerca del arco rival: zafó con la pared y se la quedó
+                            const B2 = { x: bx[sig.f], y: by[sig.f] }, aire = Math.min(999, ...despues.map(r => Math.hypot(r.x - B2.x, r.y - B2.y))), antes = Math.min(999, ...m.R.map(r => Math.hypot(r.x - m.B.x, r.y - m.B.y)));
+                            const sigue = !T.slice(q + 1).some(z => z.eq !== t.eq && z.f - sig.f < 30), op = opcion(m), ap = angulo(m).g;
+                            let alPalo = false; for (let f = t.f; f < sig.f; f++) if (Math.abs(bx[f]) > geo.w - 12 && Math.abs(by[f]) < 90) alPalo = true; // eso fue un tiro que volvió, no un autopase
+                            if (!alPalo && sigue && ap < 6 && !(op && op.g >= 14) && antes < 65 && aire > antes + 25) agrega('bueno', 2.3 + Math.min(1, (aire - antes) / 90) * .6 + (m.tRival < 10 ? .2 : 0) + (rb === 2 ? .15 : 0) + (gol ? 1 : remate ? .4 : 0), t.clave, t.f, `${nom(t.clave)} estaba encerrado y zafó con un autopase contra la pared.`, `Tenía un rival encima, sin ángulo para patear ni un pase limpio. Usó el rebote, la volvió a agarrar con más espacio y su equipo siguió con la pelota.`, 'Forzar el tiro desde ahí era regalarla: usar la pared fue la mejor salida.', { x1: bx[sig.f], y1: by[sig.f], f1: sig.f });
+                        }
                     }
+
+                    // --- errores --- Si su equipo se quedó con la pelota, no hubo error. Los saques tampoco cuentan.
+                    if (!ajeno || ajeno.eq === t.eq || (sig && sig.eq === t.eq) || aFavor || t.f === saque || !m.P) return;
+                    const F = tiro || pase ? { x1: (tiro || pase).x1, y1: (tiro || pase).y1, f1: (tiro || pase).f1 } : { x1: bx[sig.f], y1: by[sig.f], f1: sig.f };
+                    const corte = ajeno.f - t.f; if (corte < 9 || m.tRival < 5) return; // trabada: la disputaban los dos
+                    const real = Math.atan2(vy[t.f], vx[t.f]), pared = rebotes(t.f, Math.min(ajeno.f - 1, t.f + 70), []) > 0;
+                    const ap = angulo(m), tiempo = m.tRival >= 60 ? 'Nadie lo apuraba' : `Tenía ${seg(m.tRival)} antes de que llegara un rival`;
+                    const altTiro = ap.punto && { alt: ap.punto };
+
+                    if (tiro && tiro.r === 'afuera' && ap.g >= 16 && d < .32 && m.tRival >= 26 && m.vB < 3.5 && giro(m, Math.atan2(ap.punto.y - m.B.y, ap.punto.x - m.B.x)) <= 40 && difAng(real, Math.atan2(ap.punto.y - m.B.y, ap.punto.x - m.B.x)) > 6) {
+                        const feo = ap.g >= 26 && d < .2 && m.tRival >= 40;
+                        agrega(feo ? 'horrible' : 'malo', 2 + ap.g / 25 - d, t.clave, t.f, `${nom(t.clave)} la tiró afuera ${feo ? 'con el arco servido' : 'en una chance clara'}.`, `Tenía unos ${Math.round(ap.g)}° de arco libre y estaba casi en línea para patear. ${tiempo}.`, 'Acomodándose apenas, la metía donde marca la flecha.', { ...F, ...altTiro }); return;
+                    }
+                    const op = opcion(m);
+                    if (tiro && !pared && ap.g < 3 && angulo(m, false).g < 5 && op && op.g >= 20 && op.d < .33 && m.tRival >= 12) {
+                        agrega('malo', 2 + op.g / 40, t.clave, t.f, `${nom(t.clave)} pateó con el arco tapado.`, `No tenía por dónde meterla y se la quedó ${nom(ajeno.clave)}. ${tiempo}.`, `${nom(op.clave)} estaba solo, con el pase libre y mucho más arco.`, { ...F, alt: { x: op.x, y: op.y } }); return;
+                    }
+                    if (tiro || !pase || pase.q !== 'mal') return;
+                    const rem = tiros.find(z => z.eq !== t.eq && z.r === 'arco' && z.f > t.f && z.f - t.f < 2.5 * RP_FPS), propio = Math.abs(bx[t.f] - geo.arcos[t.eq].x) < largo * .5;
+                    const directo = enContra && !enContra.contra && enContra.f - t.f < 3.2 * RP_FPS; // el rival que la agarró terminó en gol enseguida
+                    if (!directo && !(rem && propio)) return;
+                    if (m.tRival < (directo ? 16 : 26)) return; // estaba apretado: perderla ahí no es un error claro
+                    const buen = op && Math.hypot(op.x - F.x1, op.y - F.y1) > 90 ? op : null, sal = salida(m), tiroOk = ap.g >= 14 && d < .4;
+                    if (!buen && !sal && !tiroOk) return; // no tenía nada mejor
+                    const mejor = tiroOk ? [`Podía patear: tenía unos ${Math.round(ap.g)}° de arco libre y estaba en línea.`, altTiro] : buen ? [`${nom(buen.clave)} estaba libre y tenía el pase limpio.`, { alt: { x: buen.x, y: buen.y } }] : ['Sacarla para donde marca la flecha era seguro: ahí no llegaba ningún rival.', { alt: sal }];
+                    if (difAng(real, Math.atan2(mejor[1].alt.y - m.B.y, mejor[1].alt.x - m.B.x)) < 20) return; // hizo casi eso mismo
+                    if (directo) agrega(propio && m.tRival >= 26 ? 'horrible' : 'malo', 3 + Math.min(1, m.tRival / 60), t.clave, t.f, `${nom(t.clave)} regaló la pelota y ${enContra.f - t.f < 1.5 * RP_FPS ? 'al segundo' : `a los ${Math.round((enContra.f - t.f) / RP_FPS)} segundos`} fue gol de ${nom(enContra.autor || '')}.`, `Se la dio a ${nom(ajeno.clave)}${propio ? ' en su propia mitad' : ''}. ${tiempo}.`, mejor[0], { ...F, ...mejor[1] });
+                    else agrega('malo', 1.9, t.clave, t.f, `${nom(t.clave)} perdió la pelota y casi le cuesta un gol.`, `Se la dio a ${nom(ajeno.clave)} en su propia mitad, y enseguida ${nom(rem.clave)} pateó al arco. ${tiempo}.`, mejor[0], { ...F, ...mejor[1] });
                 });
             }
             L.forEach(z => { if (z.tipo === 'bueno') z.tipo = z.peso >= RP_CORTE[0] ? 'brillante' : z.peso >= RP_CORTE[1] ? 'genial' : ''; });
@@ -3502,7 +3592,8 @@
                     return b;
                 } catch (e) { }
             }
-            throw new Error(noExiste ? 'El archivo de este replay no existe en ese link. Hay que corregir el link en la planilla.'
+            if (noExiste) rpPartidos.filter(p => p.url === url).forEach(rpMarcarFalta);
+            throw new Error(noExiste ? 'El archivo de este replay no existe en ese link.'
                 : 'Ese sitio no deja leer el archivo desde la página. Descargalo y subilo acá arriba.');
         }
 
@@ -3525,6 +3616,7 @@
                 rpEl('rpAnalisis').scrollIntoView({ behavior: rpDesliz(), block: 'start' });
             } catch (e) {
                 if (turno !== rpCarga) return;
+                if (info.falta) { rpEstado(''); const b = rpMarcarFalta(info); if (b) { rpAvisarFalta(b); return; } }
                 console.error('Replay:', e);
                 const propio = e instanceof Error && /^(Ese|El |Este|No se)/.test(e.message);
                 rpEstado(propio ? e.message : 'No se pudo leer este replay. Puede estar dañado o ser de una versión vieja de HaxBall.', true);
@@ -3960,10 +4052,31 @@
                 ${arco(1)}${arco(2)}${dentro}</svg>`;
         }
         const rpLeyendaEquipos = () => `<div class="rp-leyenda">${[1, 2].map(e => `<span><i class="rp-punto e${e}"></i>${rpEsc(rpEquipo(e).nombre)}</span>`).join('')}</div>`;
-        const rpOpciones = (sel, conTodos, conPelota) => `
-            ${conPelota ? `<option value="pelota" ${sel === 'pelota' ? 'selected' : ''}>Pelota</option>` : ''}
-            ${conTodos ? `<option value="todos" ${sel === 'todos' ? 'selected' : ''}>Los dos equipos</option>` : ''}
-            ${[1, 2].map(e => `<optgroup label="${rpEsc(rpEquipo(e).nombre)}"><option value="${e}" ${sel === String(e) ? 'selected' : ''}>${rpEsc(rpEquipo(e).nombre)} (equipo)</option>${rp.a.jugadores.filter(p => p.eq === e).map(p => `<option value="${rpEsc(p.clave)}" ${sel === p.clave ? 'selected' : ''}>${rpEsc(p.nombre)}</option>`).join('')}</optgroup>`).join('')}`;
+        // Menú para filtrar: el nombre de cada equipo, con su escudo, también se elige.
+        const rpInsignia = e => { const q = rpEquipo(e); return q.escudo ? `<img loading="lazy" decoding="async" src="${rpEsc(q.escudo)}" alt="">` : `<i class="rp-punto e${e}"></i>`; };
+        function rpLista(id, sel, etiqueta, conTodos, conPelota) {
+            const op = (v, dentro, clase = '') => `<button type="button" role="option" tabindex="-1" class="${clase}" data-op="${rpEsc(v)}" aria-selected="${v === sel}">${dentro}</button>`;
+            const p = rp.a.jugadores.find(q => q.clave === sel);
+            const actual = sel === 'todos' ? 'Los dos equipos' : sel === 'pelota' ? 'Pelota' : p ? `<i class="rp-punto e${p.eq}"></i><span>${rpEsc(p.nombre)}</span>` : `${rpInsignia(+sel)}<span>${rpEsc(rpEquipo(+sel).nombre)}</span>`;
+            return `<div class="rp-lista" id="${id}"><button type="button" class="rp-lista-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="${etiqueta}">${actual}<svg viewBox="0 0 12 8" width="11" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <div class="rp-lista-menu" role="listbox" aria-label="${etiqueta}" hidden>${conPelota ? op('pelota', 'Pelota') : ''}${conTodos ? op('todos', 'Los dos equipos') : ''}${[1, 2].map(e => op(String(e), `${rpInsignia(e)}<span>${rpEsc(rpEquipo(e).nombre)}</span>`, 'equipo') + rp.a.jugadores.filter(q => q.eq === e).map(q => op(q.clave, `<span>${rpEsc(q.nombre)}</span>`, 'jugador')).join('')).join('')}</div></div>`;
+        }
+        function rpAbrirLista(l, abrir) {
+            const b = l.firstElementChild, m = l.lastElementChild; if (abrir === !m.hidden) return;
+            b.setAttribute('aria-expanded', abrir); m.hidden = !abrir; if (!abrir) return;
+            rpAnim(m, [{ opacity: 0, transform: 'translateY(-8px) scale(.98)' }, { opacity: 1, transform: 'none' }], 220);
+            (m.querySelector('[aria-selected="true"]') || m.firstElementChild).focus({ preventScroll: true });
+        }
+        const rpCerrarListas = menos => document.querySelectorAll('.rp-lista').forEach(l => { if (l !== menos) rpAbrirLista(l, false); });
+        function rpElegirFiltro(id, v) {
+            const m = { rpSelPase: 'selPase', rpSelCalor: 'selCalor', rpSelTiro: 'selTiro', rpSelJ: 'selJ' }[id];
+            if (rp[m] !== v) {
+                rp[m] = v;
+                if (m === 'selCalor') { rpEl(id).outerHTML = rpLista(id, v, 'Mapa de calor de', false, true); rpFundirCalor(); }
+                else { if (m === 'selJ') rpPintarTab(); else rpPintarMapa(); rpEntrada(); }
+            } else rpAbrirLista(rpEl(id), false);
+            rpEl(id).firstElementChild.focus({ preventScroll: true });
+        }
         const rpFiltra = sel => x => sel === 'todos' || (sel.length === 1 ? x.eq === +sel : x.clave === sel);
         const rpPct = p => { const t = p.bien + p.medio + p.mal; return t ? Math.round(100 * (p.bien + p.medio) / t) + '%' : '–'; };
 
@@ -4015,7 +4128,7 @@
             const J = rp.a.jugadas, ver = rp.verJ || (rp.verJ = { brillante: 1, genial: 1, malo: 1, horrible: 1 }), sel = rp.selJ || (rp.selJ = 'todos');
             const base = J.filter(z => rpFiltra(sel)({ clave: z.clave, eq: +z.clave[0] })), L = rpJugadasFiltradas();
             return `<div class="rp-bloque"><h3>Jugadas destacadas</h3><p class="rp-nota">Tocá una para verla en el replay, con la explicación. Las brillantes son muy raras: en la mayoría de los partidos no hay ninguna.</p>
-                <div class="rp-fila"><select id="rpSelJ" aria-label="Filtrar jugadas">${rpOpciones(sel, true)}</select>${Object.keys(RP_JUGADA).map(t => `<button class="rp-btn ${ver[t] ? 'activo' : ''}" data-tipoj="${t}" aria-pressed="${!!ver[t]}">${rpSello(t)}${RP_JUGADA[t].txt} (${base.filter(z => z.tipo === t).length})</button>`).join('')}</div>
+                <div class="rp-fila">${rpLista('rpSelJ', sel, 'Filtrar jugadas', true)}${Object.keys(RP_JUGADA).map(t => `<button class="rp-btn ${ver[t] ? 'activo' : ''}" data-tipoj="${t}" aria-pressed="${!!ver[t]}">${rpSello(t)}${RP_JUGADA[t].txt} (${base.filter(z => z.tipo === t).length})</button>`).join('')}</div>
                 <div class="rp-jugadas">${L.map(z => `<button class="rp-jugada ${rp.jug === z ? 'viendo' : ''}" data-jugada="${J.indexOf(z)}"><span class="min">${rpMin(z.t)}</span>${rpSello(z.tipo, true)}<span class="txt"><b><i class="rp-punto e${z.clave[0]}"></i>${rpEsc(rpJug(z.clave).nombre)}</b><span>${rpEsc(z.que)}</span></span><span class="ir">Ver ▶</span></button>`).join('') || '<p class="rp-vacio">No hay jugadas para mostrar con este filtro.</p>'}</div></div>`;
         }
         function rpVerJugada(z) {
@@ -4113,7 +4226,7 @@
             const porJug = a.jugadores.filter(p => p.bien + p.medio + p.mal).map(p => `<div class="rp-jugpase"><span title="${rpEsc(p.nombre)}"><i class="rp-punto e${p.eq}" style="display:inline-block;height:10px;width:10px;margin-right:8px"></i>${rpEsc(p.nombre)}</span><div>${['bien', 'medio', 'mal'].filter(q => p[q]).map(q => `<i data-tip="${rpEsc(`${p.nombre}\n${RP_CAL[q].txt}: ${p[q]}`)}" style="width:${100 * p[q] / max}%;background:${RP_CAL[q].color}"></i>`).join('')}</div><span>✓ ${p.bien}&ensp;~ ${p.medio}&ensp;✕ ${p.mal}</span></div>`).join('');
             return `<div class="rp-bloque"><h3>Mapa de pases</h3>
                 <p class="rp-nota">Tocá una flecha para ver ese pase. Rojo ataca hacia ${rp.j.geo.arcos[2].x > 0 ? 'la derecha' : 'la izquierda'}.</p>
-                <div class="rp-fila"><select id="rpSelPase" aria-label="Filtrar pases">${rpOpciones(sel, true)}</select>
+                <div class="rp-fila">${rpLista('rpSelPase', sel, 'Filtrar pases', true)}
                 ${['bien', 'medio', 'mal'].map(q => `<button class="rp-btn ${ver[q] ? 'activo' : ''}" data-cal="${q}" aria-pressed="${!!ver[q]}"><svg width="26" height="8" aria-hidden="true"><line x1="1" x2="25" y1="4" y2="4" stroke="${RP_CAL[q].color}" stroke-width="3" stroke-dasharray="${RP_CAL[q].trazo && (q === 'medio' ? '7 3' : '3 3')}"/></svg>${RP_CAL[q].signo} ${RP_CAL[q].txt} (${n[q]})</button>`).join('')}</div>
                 <div class="rp-mapa ${['bien', 'medio', 'mal'].filter(q => !ver[q]).map(q => 'sin-' + q).join(' ')}" id="rpMapaPases" style="margin-top:14px">${rpCancha(L.map(flecha).join(''))}</div>
                 <p class="rp-nota" style="margin-top:12px"><b>Bien hecho:</b> le llegó limpio a un compañero. <b>Medio:</b> llegó, pero un rival la rozó en el camino o se la sacaron enseguida. <b>Mal hecho:</b> iba para un compañero y la agarró un rival o se fue.</p></div>
@@ -4143,7 +4256,7 @@
         function rpTabCalor() {
             const sel = rp.selCalor || (rp.selCalor = 'pelota');
             return `<div class="rp-bloque"><h3>Mapa de calor</h3><p class="rp-nota">Dónde pasó más tiempo con la pelota en juego.</p>
-                <div class="rp-fila" style="margin-bottom:14px"><select id="rpSelCalor" aria-label="Mapa de calor de">${rpOpciones(sel, false, true)}</select>
+                <div class="rp-fila" style="margin-bottom:14px">${rpLista('rpSelCalor', sel, 'Mapa de calor de', false, true)}
                 <span class="rp-leyenda" style="margin:0 0 0 8px"><span>Menos <i class="rp-escala"></i> Más</span></span></div>
                 <div class="rp-calor"><canvas id="rpCalor"></canvas>${rpCancha('')}</div></div>
                 <div class="rp-bloque"><h3>Cada jugador</h3><p class="rp-nota">Tocá uno para verlo en grande.</p>
@@ -4194,7 +4307,7 @@
             const marcas = L.slice().sort((p, q) => orden.indexOf(p.r) - orden.indexOf(q.r)).map(t => `<g class="rp-marca" data-ver="${t.f}" data-tip="${rpEsc(`${txt[t.r]}\n${rpJug(t.clave).nombre}\n${rpMin(rp.j.t[t.f])}`)}">${t.r === 'gol' ? `<line x1="${t.x}" y1="${t.y}" x2="${t.x1}" y2="${t.y1}" stroke="${RP_COLOR[t.eq]}" stroke-width="1.6" stroke-opacity=".7"/>` : ''}<circle cx="${t.x}" cy="${t.y}" r="13" fill="transparent"/>${figura(t.r, t.x, t.y, RP_COLOR[t.eq])}</g>`).join('');
             const ley = (r) => `<span><svg width="24" height="24" viewBox="-12 -13 24 24" aria-hidden="true">${figura(r, 0, 0, '#c8d2e4')}</svg>${txt[r]}: ${n[r]}</span>`;
             return `<div class="rp-bloque"><h3>Mapa de tiros</h3><p class="rp-nota">Desde dónde se pateó al arco. Tocá un tiro para verlo.</p>
-                <div class="rp-fila"><select id="rpSelTiro" aria-label="Filtrar tiros">${rpOpciones(sel, true)}</select></div>
+                <div class="rp-fila">${rpLista('rpSelTiro', sel, 'Filtrar tiros', true)}</div>
                 <div class="rp-leyenda">${ley('gol')}${ley('arco')}${ley('afuera')}${[1, 2].map(e => `<span><i class="rp-punto e${e}"></i>${rpEsc(rpEquipo(e).nombre)}</span>`).join('')}</div>
                 <div class="rp-mapa">${rpCancha(marcas)}</div></div>`;
         }
@@ -4217,9 +4330,9 @@
             const link = p => String(p.repe_url || p.repeUrl || p.replay_url || '').trim();
             const grupos = [];
             const agregar = (nombre, fecha, partidos, equipos, buscar, termino) => {
-                const con = partidos.filter(link); if (!con.length) return;
+                if (!partidos.some(link)) return; // la edición aparece si tiene al menos un replay
                 grupos.push({
-                    nombre, fecha, campeon: termino ? rpCampeon(equipos, partidos) : null, partidos: con.map(p => {
+                    nombre, fecha, campeon: termino ? rpCampeon(equipos, partidos) : null, partidos: partidos.map(p => {
                         const L = buscar(p.local_id), V = buscar(p.visitante_id);
                         return { jornada: p.jornada || '', url: link(p), gl: parseInt(p.goles_local), gv: parseInt(p.goles_visitante), local: L, visitante: V, titulo: `${nombre} · ${p.jornada || ''}` };
                     })
@@ -4240,15 +4353,40 @@
                         ${c && c.escudo ? `<img loading="lazy" decoding="async" class="rp-sello" src="${rpEsc(c.escudo)}" alt="">` : ''}
                         <span class="rp-ed-nombre">${rpEsc(g.nombre)}</span>
                         <span class="rp-ed-datos">${g.fecha ? rpEsc(formatearFecha(g.fecha)) : ''}${c ? `${g.fecha ? '<br>' : ''}Campeón: <b>${rpEsc(c.nombre)}</b>` : ''}</span>
-                        <span class="rp-ed-pie"><span>${g.partidos.length} ${g.partidos.length === 1 ? 'replay' : 'replays'}</span></span></summary>
+                        <span class="rp-ed-pie"><span class="rp-cuantos">${rpCuantos(g.partidos)}</span></span></summary>
                     ${g.partidos.map(p => {
                         const cab = p.jornada !== jor ? `<div class="rp-fecha">${rpEsc(p.jornada)}</div>` : ''; jor = p.jornada;
                         const esc = t => t.escudo ? `<img src="${rpEsc(t.escudo)}" alt="" loading="lazy">` : '';
-                        return `${cab}<div class="rp-partido" data-fila="${i}"><div><span>${rpEsc(p.local.nombre)}</span>${esc(p.local)}</div><div class="score-box">${isNaN(p.gl) ? 'VS' : `${p.gl}-${p.gv}`}</div><div>${esc(p.visitante)}<span>${rpEsc(p.visitante.nombre)}</span></div><button class="rp-btn fuerte" data-partido="${i++}">▶ Ver replay</button></div>`;
+                        return `${cab}<div class="rp-partido" data-fila="${i}"><div><span>${rpEsc(p.local.nombre)}</span>${esc(p.local)}</div><div class="score-box">${isNaN(p.gl) ? 'VS' : `${p.gl}-${p.gv}`}</div><div>${esc(p.visitante)}<span>${rpEsc(p.visitante.nombre)}</span></div><button class="rp-btn fuerte ${p.url ? '' : 'falta'}" data-partido="${i++}" ${p.url ? '' : 'aria-disabled="true"'}>▶ Ver replay</button></div>`;
                     }).join('')}</details>`;
             }).join('')}</div>`;
-            if (abierta) { const d = [...cont.querySelectorAll('details')].find(e => e.querySelector('.rp-ed-nombre').textContent === abierta); if (d) d.open = true; }
+            if (abierta) { const d = [...cont.querySelectorAll('details')].find(e => e.querySelector('.rp-ed-nombre').textContent === abierta); if (d) { d.open = true; rpRevisarLinks(d); } }
             rpMarcarLista();
+        }
+        const RP_FALTA = 'El replay no existe o no fue cargado aún.';
+        const rpCuantos = L => { const n = L.filter(p => p.url && !p.falta).length; return `${n} ${n === 1 ? 'replay' : 'replays'}`; };
+        function rpMarcarFalta(p) { // el link está, pero el archivo no
+            p.falta = true;
+            const b = document.querySelector(`#rpEdiciones [data-partido="${rpPartidos.indexOf(p)}"]`); if (!b) return null;
+            b.classList.add('falta'); b.setAttribute('aria-disabled', 'true');
+            const d = b.closest('details'); d.querySelector('.rp-cuantos').textContent = rpCuantos([...d.querySelectorAll('[data-partido]')].map(x => rpPartidos[x.dataset.partido]));
+            return b;
+        }
+        let rpGloboT = 0;
+        function rpAvisarFalta(b) {
+            document.querySelectorAll('.rp-globo').forEach(g => g.remove()); clearTimeout(rpGloboT);
+            const g = document.createElement('div'); g.className = 'rp-globo'; g.setAttribute('role', 'status'); g.textContent = RP_FALTA; b.parentElement.appendChild(g);
+            rpAnim(g, [{ opacity: 0, transform: 'translateY(8px) scale(.96)' }, { opacity: 1, transform: 'none' }], 260);
+            rpAnim(b, [{ transform: 'none' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(-3px)' }, { transform: 'none' }], 320);
+            rpGloboT = setTimeout(() => { const a = rpAnim(g, [{ opacity: 1 }, { opacity: 0 }], 250); if (a) a.onfinish = () => g.remove(); else g.remove(); }, 3000);
+        }
+        // Al abrir una edición se fija, sin descargarlos, si los archivos siguen estando.
+        function rpRevisarLinks(d) {
+            d.querySelectorAll('[data-partido]').forEach(async b => {
+                const p = rpPartidos[b.dataset.partido]; if (!p || !p.url || p.revisado) return; p.revisado = true;
+                const l = rpLinksDirectos(p.url)[0]; if (!l || !l.startsWith('https://raw.githubusercontent.com/')) return;
+                try { if ((await fetch(l, { method: 'HEAD' })).status === 404 && rpPartidos.includes(p)) rpMarcarFalta(p); } catch (e) { p.revisado = false; }
+            });
         }
         // Abre o cierra un cuadro y desliza a los demás desde donde estaban.
         function rpAlternar(d) {
@@ -4261,6 +4399,7 @@
                 else if (Math.abs(a.left - b.left) + Math.abs(a.top - b.top) > 1) rpAnim(c, [{ transform: t }, { transform: 'none' }], 480);
             });
             if (!abrir) return;
+            rpRevisarLinks(d);
             [...d.children].slice(1).forEach((f, i) => rpAnim(f, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], 380, 90 + Math.min(i, 12) * 28));
 if (fin.top < 0 || fin.top > innerHeight * .6) window.scrollTo({ top: scrollY + fin.top - 20, behavior: rpDesliz() });
         }
@@ -4285,11 +4424,14 @@ if (fin.top < 0 || fin.top > innerHeight * .6) window.scrollTo({ top: scrollY + 
             rpEl('rpEdiciones').addEventListener('click', e => {
                 const cab = e.target.closest('summary'); if (cab) { e.preventDefault(); rpAlternar(cab.parentElement); return; }
                 const b = e.target.closest('[data-partido]'); if (!b) return;
-                const p = rpPartidos[b.dataset.partido]; rpAbrir(() => rpBajar(p.url), p);
+                const p = rpPartidos[b.dataset.partido]; if (!p.url || p.falta) { rpAvisarFalta(b); return; }
+                rpAbrir(() => rpBajar(p.url), p);
             });
             sec.addEventListener('click', e => {
                 const t = s => e.target.closest(s); let b;
-                if (t('#rpPlay') || t('#rpCanvas')) rp.andando ? rpPausar() : rpReproducir();
+                if (b = t('[data-op]')) rpElegirFiltro(b.closest('.rp-lista').id, b.dataset.op);
+                else if (b = t('.rp-lista-btn')) rpAbrirLista(b.parentElement, b.getAttribute('aria-expanded') !== 'true');
+                else if (t('#rpPlay') || t('#rpCanvas')) rp.andando ? rpPausar() : rpReproducir();
                 else if (t('#rpInicio')) rpIr(0);
                 else if (t('#rpSaltarPausa')) { rpSalirPausa(); rpEventos(); rpDibujar(); }
                 else if (b = t('[data-opc]')) {
@@ -4309,7 +4451,7 @@ if (fin.top < 0 || fin.top > innerHeight * .6) window.scrollTo({ top: scrollY + 
                 else if (b = t('[data-ver]')) { rpCerrarJugada(); rpVer(+b.dataset.ver); }
                 else if (b = t('[data-ir]')) { const s = +b.dataset.ir; let f = 0; while (f < rp.j.n - 1 && rp.j.t[f] < s) f++; rpVer(f + 2 * RP_FPS); }
                 else if (b = t('[data-cal]')) { const q = b.dataset.cal, si = rp.verCal[q] = rp.verCal[q] ? 0 : 1; b.classList.toggle('activo', !!si); b.setAttribute('aria-pressed', !!si); rpEl('rpMapaPases').classList.toggle('sin-' + q, !si); }
-                else if (b = t('[data-calor]')) { rp.selCalor = b.dataset.calor; rpEl('rpSelCalor').value = rp.selCalor; rpFundirCalor(); rpEl('rpMapa').scrollIntoView({ behavior: rpDesliz(), block: 'start' }); }
+                else if (b = t('[data-calor]')) { rpElegirFiltro('rpSelCalor', b.dataset.calor); rpEl('rpMapa').scrollIntoView({ behavior: rpDesliz(), block: 'start' }); }
                 else if (t('#rpBajarBtn')) {
                     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rp.bytes], { type: 'application/octet-stream' }));
                     let n = rp.info.archivo || decodeURI(rp.info.url || '').split('?')[0].split('/').pop() || 'replay.hbr2';
@@ -4321,13 +4463,21 @@ if (fin.top < 0 || fin.top > innerHeight * .6) window.scrollTo({ top: scrollY + 
             sec.addEventListener('pointerup', () => { if (rp) rp.arrastra = false; });
             document.addEventListener('fullscreenchange', () => rpMedir());
             sec.addEventListener('change', e => {
-                const v = e.target.value, m = { rpSelPase: 'selPase', rpSelCalor: 'selCalor', rpSelTiro: 'selTiro', rpSelJ: 'selJ' }[e.target.id];
-                if (m === 'selCalor') { rp[m] = v; rpFundirCalor(); }
-                else if (m === 'selJ') { rp[m] = v; rpPintarTab(); rpEl('rpSelJ').focus({ preventScroll: true }); rpEntrada(); }
-                else if (m) { rp[m] = v; rpPintarMapa(); rpEl(e.target.id).focus({ preventScroll: true }); rpEntrada(); }
-                else if (e.target.id === 'rpJuego') { rpPausar(); rp.selPase = rp.selCalor = rp.selTiro = rp.selJug = rp.selJ = null; rp.jug = null; rp.cruzado = null; rpMostrarJuego(+v); }
+                const v = e.target.value;
+                if (e.target.id === 'rpJuego') { rpPausar(); rp.selPase = rp.selCalor = rp.selTiro = rp.selJug = rp.selJ = null; rp.jug = null; rp.cruzado = null; rpMostrarJuego(+v); }
             });
+            document.addEventListener('click', e => rpCerrarListas(e.target.closest('.rp-lista')));
             sec.addEventListener('keydown', e => {
+                const l = e.target.closest('.rp-lista');
+                if (l) {
+                    const O = [...l.querySelectorAll('[data-op]')], i = O.indexOf(e.target), abierta = !l.lastElementChild.hidden;
+                    if (e.key === 'Escape' && abierta) { rpAbrirLista(l, false); l.firstElementChild.focus(); }
+                    else if (e.key === 'Tab') { rpAbrirLista(l, false); return; }
+                    else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (!abierta) rpAbrirLista(l, true); else O[(i + (e.key === 'ArrowDown' ? 1 : -1) + O.length) % O.length].focus(); }
+                    else if (abierta && (e.key === 'Home' || e.key === 'End')) O[e.key === 'Home' ? 0 : O.length - 1].focus();
+                    else return;
+                    e.preventDefault(); return;
+                }
                 if (e.target.id !== 'rpCanvas') return;
                 if (e.key === ' ') rp.andando ? rpPausar() : rpReproducir();
                 else if (e.key === 'ArrowRight') rpIr(rp.f + 5 * RP_FPS); else if (e.key === 'ArrowLeft') rpIr(rp.f - 5 * RP_FPS); else return;
