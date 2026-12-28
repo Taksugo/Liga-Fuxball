@@ -303,7 +303,7 @@
         }
         
         .menu-dock-wrapper.active {
-            max-width: min(950px, 92vw); border-color: var(--neon-yellow); box-shadow: 0 0 25px var(--neon-glow);
+            max-width: min(1120px, calc(100vw - 50px)); border-color: var(--neon-yellow); box-shadow: 0 0 25px var(--neon-glow);
         }
 
         .menu-toggle-btn {
@@ -894,6 +894,148 @@
 
         .loading-text { text-align: center; color: var(--text-muted); padding: 40px; font-family: 'Rajdhani', sans-serif; font-size: 1.5rem; }
 
+        /* --- REPLAYS --- */
+        .rp-wrap { --rp-rojo: #ff5c5c; --rp-azul: #4d8dff; --rp-bien: #00b56a; --rp-medio: #ffd84a; --rp-mal: #ff2d6f; max-width: 1300px; margin: 20px auto; padding: 0 24px; display: flex; flex-direction: column; gap: 30px; }
+        .rp-wrap .panel-esports { background: rgba(8, 17, 40, 0.92); --text-muted: #a9b8d2; }
+        .rp-wrap [hidden] { display: none !important; }
+        .rp-wrap button { font-family: 'Rajdhani', sans-serif; }
+        .rp-wrap :focus-visible, #btnNavReplays:focus-visible { outline: 2px solid var(--neon-yellow); outline-offset: 2px; }
+        .rp-sub { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin: -14px 0 22px; max-width: 70ch; }
+        .rp-zona { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 38px 20px; border: 2px dashed rgba(0, 82, 255, 0.55); border-radius: 16px; background: rgba(0, 82, 255, 0.05); cursor: pointer; transition: border-color .2s, background .2s; }
+        .rp-zona:hover, .rp-zona.encima, .rp-zona:focus-within { border-color: var(--neon-yellow); background: rgba(255, 245, 0, 0.05); }
+        .rp-zona strong { font-family: 'Rajdhani', sans-serif; font-size: 1.5rem; font-weight: 700; }
+        .rp-zona span { color: var(--text-muted); font-size: 0.9rem; }
+        .rp-zona input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+        .rp-link { display: flex; gap: 10px; margin-top: 14px; }
+        .rp-link input { flex: 1; min-width: 0; background: rgba(3, 8, 20, 0.6); border: 1px solid var(--border-glow); border-radius: 10px; color: #fff; padding: 12px 14px; font-size: 0.95rem; }
+        .rp-btn { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.12); color: #fff; border-radius: 10px; padding: 9px 16px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: background .2s, border-color .2s, color .2s; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap; }
+        .rp-btn:hover { background: rgba(0, 82, 255, 0.2); border-color: var(--cyber-blue); }
+        .rp-btn.fuerte { background: var(--cyber-blue); border-color: var(--cyber-blue); }
+        .rp-btn.fuerte:hover { background: #2a6dff; }
+        .rp-btn.activo { border-color: var(--neon-yellow); color: var(--neon-yellow); background: rgba(255, 245, 0, 0.07); }
+        .rp-btn:disabled { opacity: .5; cursor: default; }
+        .rp-estado { margin-top: 16px; font-size: 0.95rem; }
+        .rp-estado.error { color: #ff8fb0; }
+        .rp-barra { height: 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-top: 10px; }
+        .rp-barra i { display: block; height: 100%; width: 0; background: var(--neon-yellow); }
+
+        .rp-marcador { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 18px; margin-bottom: 18px; }
+        .rp-equipo { display: flex; align-items: center; gap: 12px; font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1.5rem; min-width: 0; }
+        .rp-equipo span { overflow-wrap: break-word; min-width: 0; line-height: 1.1; }
+        .rp-equipo.uno { justify-content: flex-end; text-align: right; }
+        .rp-equipo img { width: 52px; height: 52px; object-fit: contain; flex-shrink: 0; }
+        .rp-punto { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
+        .rp-punto.e1 { background: var(--rp-rojo); } .rp-punto.e2 { background: var(--rp-azul); }
+        .rp-resultado { text-align: center; }
+        .rp-resultado b { display: block; font-family: 'Rajdhani', sans-serif; font-weight: 800; font-size: 2.6rem; line-height: 1; color: var(--neon-yellow); font-variant-numeric: tabular-nums; }
+        .rp-resultado small { color: var(--text-muted); font-size: 0.85rem; }
+        .rp-aviso { background: rgba(255, 245, 0, 0.05); border: 1px solid rgba(255, 245, 0, 0.25); border-radius: 10px; padding: 10px 14px; font-size: 0.9rem; margin-bottom: 16px; }
+        .rp-fila { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+        .rp-visor { background: #030814; border: 1px solid var(--border-glow); border-radius: 14px; overflow: hidden; position: relative; }
+        .rp-visor canvas { display: block; width: 100%; cursor: pointer; }
+        .rp-visor:fullscreen { display: flex; flex-direction: column; border: 0; border-radius: 0; }
+        .rp-visor:fullscreen canvas { flex: 1; min-height: 0; object-fit: contain; }
+        .rp-controles { padding: 10px 14px 14px; }
+        .rp-tiempo { position: relative; height: 34px; }
+        .rp-tiempo input { position: absolute; left: 0; right: 0; top: 8px; width: 100%; margin: 0; accent-color: var(--neon-yellow); cursor: pointer; height: 18px; z-index: 1; }
+        .rp-tiempo i { position: absolute; top: 0; width: 4px; height: 10px; margin-left: -2px; border-radius: 2px; }
+        .rp-reloj { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1.2rem; font-variant-numeric: tabular-nums; margin-right: auto; padding-left: 6px; }
+
+        .rp-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 26px 0 22px; background: rgba(10, 20, 44, 0.5); padding: 6px; border-radius: 12px; border: 1px solid var(--border-glow); }
+        .rp-tabs button { flex: 1 1 auto; background: transparent; border: 0; color: var(--text-muted); padding: 11px 14px; font-weight: 700; font-size: 1.05rem; border-radius: 8px; cursor: pointer; text-transform: uppercase; }
+        .rp-tabs button:hover { color: #fff; background: rgba(0, 82, 255, 0.2); }
+        .rp-tabs button[aria-selected="true"] { background: var(--cyber-blue); color: #fff; }
+        .rp-dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 34px; }
+        .rp-dos > *, .rp-bloque { min-width: 0; }
+        .rp-bloque + .rp-bloque, .rp-dos + .rp-bloque { margin-top: 34px; }
+        .rp-dos > .rp-bloque { margin-top: 0; }
+        .rp-bloque h3 { font-family: 'Rajdhani', sans-serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
+        .rp-nota { color: var(--text-muted); font-size: 0.85rem; line-height: 1.5; margin-bottom: 12px; }
+        .rp-gol { display: grid; grid-template-columns: 52px auto 1fr auto; gap: 12px; align-items: center; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); color: #fff; padding: 10px 6px; cursor: pointer; font-size: 1rem; }
+        .rp-gol:hover { background: rgba(0, 82, 255, 0.12); }
+        .rp-gol .min, .rp-gol .res { font-weight: 700; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+        .rp-gol .min { color: var(--text-muted); }
+        .rp-gol .res { color: var(--neon-yellow); }
+        .rp-gol .quien { font-family: 'Poppins', sans-serif; font-size: 0.95rem; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+        .rp-gol .quien small { display: block; color: var(--text-muted); font-weight: 400; font-size: 0.82rem; }
+        .rp-comp { display: grid; grid-template-columns: 52px 1fr 52px; gap: 4px 10px; align-items: center; margin-bottom: 14px; }
+        .rp-comp b { font-family: 'Rajdhani', sans-serif; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+        .rp-comp b:last-of-type { text-align: right; }
+        .rp-comp span { text-align: center; font-size: 0.88rem; color: #c8d2e4; }
+        .rp-comp div { grid-column: 1 / -1; display: flex; gap: 2px; height: 8px; }
+        .rp-comp i { display: block; height: 100%; min-width: 3px; border-radius: 4px; }
+        .rp-leyenda { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.88rem; color: #c8d2e4; margin: 10px 0; align-items: center; }
+        .rp-leyenda > span { display: inline-flex; align-items: center; gap: 7px; }
+        .rp-tabla { overflow-x: auto; }
+        .rp-tabla table { border-spacing: 0; min-width: 860px; }
+        .rp-tabla th { font-size: 0.85rem; padding: 8px 6px; text-transform: none; }
+        .rp-tabla tbody tr { cursor: default; }
+        .rp-tabla td, .rp-tabla td:first-child, .rp-tabla td:last-child { padding: 11px 6px; background: none; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); border-radius: 0; font-variant-numeric: tabular-nums; }
+        .rp-tabla td:first-child, .rp-tabla th:first-child { text-align: left; font-weight: 600; padding-left: 4px; max-width: 220px; overflow-wrap: anywhere; }
+        .rp-tabla td:first-child .rp-punto { margin-right: 8px; width: 10px; height: 10px; }
+        .rp-jugpase { display: grid; grid-template-columns: minmax(90px, 190px) 1fr 118px; gap: 12px; align-items: center; margin-bottom: 10px; font-size: 0.92rem; }
+        .rp-jugpase > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .rp-jugpase > div { display: flex; gap: 2px; height: 14px; }
+        .rp-jugpase i { display: block; height: 100%; border-radius: 3px; }
+        .rp-jugpase i.rp-punto { border-radius: 50%; }
+        .rp-jugpase > span:last-child { color: #c8d2e4; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+        .rp-wrap select { background: #0a142c; color: #fff; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 10px; padding: 9px 12px; font-size: 0.95rem; max-width: 100%; }
+        .rp-cancha { width: 100%; display: block; border-radius: 12px; background: #0a142c; border: 1px solid var(--border-glow); }
+        .rp-calor { position: relative; }
+        .rp-calor canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 12px; }
+        .rp-calor svg { position: relative; background: none; }
+        .rp-calor { background: #0a142c; border-radius: 12px; }
+        .rp-escala { width: 130px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, rgba(150, 40, 10, .25), #d8480f, #ff9a1f, #ffe45c, #fffbe0); }
+        .rp-marca { cursor: pointer; }
+        .rp-marca:hover, .rp-marca:focus { filter: brightness(1.35); outline: none; }
+        .rp-tip { position: fixed; z-index: 1500; pointer-events: none; background: #050b18; border: 1px solid var(--cyber-blue); border-radius: 8px; padding: 7px 11px; font-size: 0.85rem; max-width: 260px; white-space: pre-line; box-shadow: 0 8px 20px rgba(0, 0, 0, .6); }
+        .rp-vacio { color: var(--text-muted); padding: 24px 0; }
+
+        .rp-edicion { border: 1px solid var(--border-glow); border-radius: 14px; background: rgba(10, 20, 44, 0.35); }
+        .rp-edicion + .rp-edicion { margin-top: 14px; }
+        .rp-edicion summary { cursor: pointer; padding: 18px 22px; font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1.35rem; display: flex; justify-content: space-between; align-items: center; gap: 12px; list-style: none; }
+        .rp-edicion summary::-webkit-details-marker { display: none; }
+        .rp-edicion summary small { color: var(--text-muted); font-family: 'Poppins', sans-serif; font-weight: 400; font-size: 0.85rem; }
+        .rp-edicion summary::after { content: '▼'; font-size: .8rem; color: var(--text-muted); transition: transform .25s; }
+        .rp-edicion[open] summary { color: var(--neon-yellow); border-bottom: 1px solid var(--border-glow); }
+        .rp-edicion[open] summary::after { transform: rotate(180deg); }
+        .rp-edicion summary > span { flex: 1; }
+        .rp-fecha { padding: 14px 22px 4px; font-family: 'Rajdhani', sans-serif; font-weight: 700; color: var(--text-muted); }
+        .rp-partido { display: grid; grid-template-columns: 1fr auto 1fr auto; align-items: center; gap: 14px; padding: 12px 22px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); font-weight: 600; font-size: 0.95rem; }
+        .rp-partido:last-child { border-bottom: 0; }
+        .rp-partido.viendo { background: rgba(255, 245, 0, 0.05); }
+        .rp-partido > div { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .rp-partido > div:first-child { justify-content: flex-end; text-align: right; }
+        .rp-partido img { width: 28px; height: 28px; object-fit: contain; flex-shrink: 0; }
+
+        .rp-eje { font-size: 13px; fill: #a9b8d2; }
+        @media (max-width: 1250px) {
+            /* en pantallas chicas los botones flotantes taparían el reproductor */
+            body.en-replays .discord-dock-wrapper, body.en-replays .youtube-dock-wrapper { display: none; }
+            .menu-options-container { overflow-x: auto; scrollbar-width: none; }
+            .menu-options-container::-webkit-scrollbar { display: none; }
+            .nav-item { flex-shrink: 0; }
+        }
+        @media (max-width: 860px) {
+            .rp-dos { grid-template-columns: minmax(0, 1fr); }
+            .rp-wrap { padding: 0 12px; }
+            .rp-wrap .panel-esports { padding: 22px 14px; }
+            .rp-marcador { gap: 10px; }
+            .rp-eje { font-size: 27px; }
+            .rp-equipo { font-size: 0.95rem; gap: 8px; flex-direction: column; }
+            .rp-equipo.uno { flex-direction: column-reverse; text-align: center; }
+            .rp-equipo.dos { text-align: center; }
+            .rp-equipo img { width: 40px; height: 40px; }
+            .rp-resultado b { font-size: 2.1rem; }
+            .rp-link { flex-direction: column; }
+            .rp-partido { grid-template-columns: 1fr auto 1fr; gap: 10px; padding: 14px 10px; font-size: 0.85rem; }
+            .rp-partido > .rp-btn { grid-column: 1 / -1; }
+            .rp-jugpase { grid-template-columns: 1fr 104px; gap: 4px 10px; }
+            .rp-jugpase > div { grid-column: 1 / -1; grid-row: 2; }
+            .rp-tabla td:first-child, .rp-tabla th:first-child { position: sticky; left: 0; background: #0b1631; max-width: 130px; }
+        }
+
         /* --- PANTALLA DE CARGA --- */
         #pantallaCarga {
             position: fixed; inset: 0; z-index: 9999;
@@ -946,6 +1088,7 @@
             <button class="nav-item" id="btnNavCopa" onclick="cambiarVista('copa')">COPA FUXBALL</button>
             <button class="nav-item" id="btnNavEquipos" onclick="cambiarVista('equipos')">TABLA HISTORICA</button>
             <button class="nav-item" id="btnNavHistorial" onclick="cambiarVista('historial')">HISTORIAL</button>
+            <button class="nav-item" id="btnNavReplays" onclick="cambiarVista('replays')">REPLAYS</button>
         </div>
     </div>
 
@@ -1256,6 +1399,34 @@
         </div>
     </div>
 
+    <!-- SECCIÓN: REPLAYS -->
+    <div id="vistaReplays" class="seccion-vista">
+        <div class="rp-wrap">
+            <section class="panel-esports">
+                <h2 class="panel-titulo">Analizá tu replay</h2>
+                <p class="rp-sub">Subí un replay de HaxBall y mirá el partido con goles, asistencias, pases, tiros y mapas de calor. El archivo se procesa en tu navegador, no se sube a ningún lado.</p>
+                <label class="rp-zona" id="rpZona">
+                    <input type="file" id="rpArchivo" accept=".hbr2">
+                    <strong>Elegí un archivo .hbr2</strong>
+                    <span>o arrastralo hasta acá</span>
+                </label>
+                <form class="rp-link" id="rpFormLink">
+                    <input type="url" id="rpLink" placeholder="O pegá el link directo a un .hbr2" aria-label="Link a un replay .hbr2" required>
+                    <button class="rp-btn" type="submit">Analizar link</button>
+                </form>
+                <div class="rp-estado" id="rpEstado" role="status" hidden></div>
+            </section>
+
+            <section class="panel-esports" id="rpAnalisis" tabindex="-1" style="outline: none;" hidden></section>
+
+            <section class="panel-esports">
+                <h2 class="panel-titulo">Replays de la liga</h2>
+                <div id="rpEdiciones"><p class="rp-vacio">Buscando partidos con replay...</p></div>
+            </section>
+        </div>
+        <div class="rp-tip" id="rpTip" hidden></div>
+    </div>
+
     <!-- MODAL DETALLE EQUIPO -->
     <div class="modal-overlay" id="perfilModal" onclick="cerrarFicha(event)">
         <div class="modal-card" onclick="event.stopPropagation()">
@@ -1375,12 +1546,17 @@
             const vEquipos = document.getElementById('vistaEquipos');
             const vHistorial = document.getElementById('vistaHistorial');
             const vRealFuxball = document.getElementById('vistaRealFuxball');
+            const vReplays = document.getElementById('vistaReplays');
             
             const btnTabla = document.getElementById('btnNavTabla');
             const btnCopa = document.getElementById('btnNavCopa');
             const btnEquipos = document.getElementById('btnNavEquipos');
             const btnHistorial = document.getElementById('btnNavHistorial');
             const btnRealFuxball = document.getElementById('btnNavRealFuxball');
+            const btnReplays = document.getElementById('btnNavReplays');
+
+            if (vista !== 'replays') rpPausar();
+            document.body.classList.toggle('en-replays', vista === 'replays');
 
             if (vista === 'copa') {
                 if (configGlobal.fondocopa_url) document.body.style.backgroundImage = `url('${configGlobal.fondocopa_url}')`;
@@ -1405,10 +1581,10 @@
                 }
             }
 
-            const vistasMap = { 'tabla': vTabla, 'copa': vCopa, 'equipos': vEquipos, 'historial': vHistorial, 'realfuxball': vRealFuxball };
-            const btnsMap = { 'tabla': btnTabla, 'copa': btnCopa, 'equipos': btnEquipos, 'historial': btnHistorial, 'realfuxball': btnRealFuxball };
+            const vistasMap = { 'tabla': vTabla, 'copa': vCopa, 'equipos': vEquipos, 'historial': vHistorial, 'realfuxball': vRealFuxball, 'replays': vReplays };
+            const btnsMap = { 'tabla': btnTabla, 'copa': btnCopa, 'equipos': btnEquipos, 'historial': btnHistorial, 'realfuxball': btnRealFuxball, 'replays': btnReplays };
 
-            let vistaActual = [vTabla, vCopa, vEquipos, vHistorial, vRealFuxball].find(v => v && v.classList.contains('view-active'));
+            let vistaActual = [vTabla, vCopa, vEquipos, vHistorial, vRealFuxball, vReplays].find(v => v && v.classList.contains('view-active'));
             let vistaSiguiente = vistasMap[vista];
 
             if (!vistaSiguiente || vistaActual === vistaSiguiente) {
@@ -1421,6 +1597,7 @@
             btnEquipos.classList.remove('active');
             btnHistorial.classList.remove('active');
             if (btnRealFuxball) btnRealFuxball.classList.remove('active');
+            if (btnReplays) btnReplays.classList.remove('active');
             
             if (btnsMap[vista]) btnsMap[vista].classList.add('active');
 
@@ -1971,10 +2148,12 @@
                 const histCalendario = data.Historial_Calendario || data.HistorialCalendario || [];
 
                 procesarYRenderizarHistorial(histLigas, histEquiposRaw, histCalendario);
+                try { rpArmarEdiciones(data); } catch (e) { console.error('Replays:', e); }
 
             } catch (error) {
                 console.error("Error general:", error);
                 document.getElementById('tablaCuerpo').innerHTML = `<tr><td colspan="9" style="color:var(--lose);">Error de sincronización con Google Sheets.</td></tr>`;
+                document.getElementById('rpEdiciones').innerHTML = '<p class="rp-vacio">No se pudieron cargar los partidos de la liga. Recargá la página para probar de nuevo.</p>';
             } finally {
                 const pantallaCarga = document.getElementById('pantallaCarga');
                 if (pantallaCarga) {
@@ -2637,6 +2816,792 @@
                 container.appendChild(accordionItem);
             });
         }
+
+        /* ============================================================
+           REPLAYS · MOTOR
+           Un .hbr2 no guarda posiciones: guarda las teclas de cada jugador.
+           Por eso se vuelve a simular el partido completo con la física de
+           HaxBall (node-haxball, licencia MIT) y se anota todo cuadro a cuadro.
+           ============================================================ */
+        const RP_FPS = 60;
+        const RP_LIBS = [
+            { global: 'pako', ruta: 'pako@2.1.0/dist/pako.min.js', sri: 'sha384-rNlaE5fs9dGIjmxWDALQh/RBAaGRYT5ChrzHo6tRfgrZ36iRFAiquP5g41Jsv+0j' },
+            { global: 'abcHaxballAPI', ruta: 'node-haxball@2.3.1/src/api.js', sri: 'sha384-NQv/n47n145m/V2KwnUoBnKEO+zFtHx9KOqyI273oAbi8xOMM4aBsQHxYTQNovz1' }
+        ];
+        let rpApi = null, rpReloj = 0;
+
+        function rpCrearApi(fabrica, pako) {
+            const nada = () => 0;
+            // El reloj es falso a propósito: así el partido se procesa lo más rápido posible y no en tiempo real.
+            return fabrica({
+                setTimeout: (f, ms) => setTimeout(f, ms), clearTimeout: id => clearTimeout(id),
+                setInterval: nada, clearInterval: nada, requestAnimationFrame: nada, cancelAnimationFrame: nada,
+                console, performance: { now: () => rpReloj }, pako, JSON5: JSON,
+                crypto: globalThis.crypto, fetch: nada, WebSocket: globalThis.WebSocket
+            }, { noVariableValueChangeEvent: true });
+        }
+
+        const rpHex = n => '#' + ((n >>> 0) & 0xffffff).toString(16).padStart(6, '0');
+
+        function rpGeometria(st) {
+            const arcos = st.goals.map(a => ({ x: (a.p0.x + a.p1.x) / 2, y0: Math.min(a.p0.y, a.p1.y), y1: Math.max(a.p0.y, a.p1.y), equipo: a.team.id }));
+            const arcoDe = eq => arcos.find(a => a.equipo === eq) || { x: eq === 1 ? -st.width : st.width, y0: -60, y1: 60, equipo: eq };
+            return {
+                nombre: st.name, tipo: st.bgType, color: rpHex(st.bgColor),
+                mw: st.bgWidth || Math.abs(arcoDe(2).x) || st.width, mh: st.bgHeight || st.height,
+                circulo: st.bgKickOffRadius || 0, esquina: st.bgCornerRadius || 0,
+                arcos: { 1: arcoDe(1), 2: arcoDe(2) },
+                lineas: st.segments.filter(s => s.vis).map(s => ({ x0: s.v0.pos.x, y0: s.v0.pos.y, x1: s.v1.pos.x, y1: s.v1.pos.y, c: s.curveF, color: rpHex(s.color) }))
+            };
+        }
+
+        /* Lee los bytes del replay y devuelve los partidos que contiene. */
+        async function rpSimular(bytes, api, avisar) {
+            if (bytes.length < 12 || String.fromCharCode(...bytes.subarray(0, 4)) !== 'HBR2') {
+                const web = String.fromCharCode(...bytes.subarray(0, 200)).trim().startsWith('<');
+                throw new Error(web ? 'El link abre una página web y no el archivo .hbr2.' : 'Ese archivo no es un replay .hbr2 de HaxBall.');
+            }
+            rpReloj = 0;
+            let paso = null, fin = false, lector, total = 0;
+            let actual = null, refJuego = null;
+            const juegos = [];
+            const evento = (tipo, id) => {
+                if (!actual) return;
+                const j = lector.state.getPlayer(id);
+                if (j && j.team && (j.team.id === 1 || j.team.id === 2)) actual.ev.push({ f: actual.n, tipo, id, eq: j.team.id });
+            };
+            lector = api.Replay.read(bytes, {
+                onPlayerBallKick: id => { abrir(); evento('K', id); },
+                onCollisionDiscVsDisc: (d1, p1, d2, p2) => {
+                    abrir();
+                    if (d1 === 0 && p2 != null) evento('C', p2);
+                    else if (d2 === 0 && p1 != null) evento('C', p1);
+                }
+            }, { requestAnimationFrame: f => { paso = f; return 1; }, cancelAnimationFrame: () => { } });
+            total = lector.maxFrameNo;
+            lector.onEnd = () => { fin = true; };
+
+            function abrir() {
+                const g = lector.state.gameState;
+                if (g === refJuego) return;
+                cerrar();
+                refJuego = g;
+                if (!g) return;
+                const cap = Math.max(1, total - lector.getCurrentFrameNo() + 4);
+                const F = () => new Float32Array(cap);
+                actual = {
+                    n: 0, cap, geo: rpGeometria(lector.state.stadium), limite: g.timeLimit,
+                    t: F(), s: new Uint8Array(cap), gr: new Uint8Array(cap), ga: new Uint8Array(cap),
+                    bx: F(), by: F(), vx: F(), vy: F(), pelota: [], jugadores: [], idx: {}, ev: [],
+                    inicial: [g.redScore, g.blueScore], tInicial: g.timeElapsed, discos: [], colores: {}
+                };
+                const ds = g.physicsState.discs;
+                for (let i = 1; i < ds.length; i++) if (ds[i].playerId == null) {
+                    actual.discos.push({ i, r: ds[i].radius, color: rpHex(ds[i].color), oculto: (ds[i].color | 0) === -1, x: ds[i].pos.x, y: ds[i].pos.y, px: null, py: null });
+                }
+            }
+            function cerrar() {
+                if (actual && actual.n > 0) juegos.push(actual);
+                actual = null;
+            }
+            function anotar() {
+                abrir();
+                const g = refJuego, a = actual;
+                if (!a || g.pauseGameTickCounter > 0 || a.n >= a.cap) return;
+                const n = a.n, ds = g.physicsState.discs, b = ds[0];
+                a.t[n] = g.timeElapsed; a.s[n] = g.state; a.gr[n] = g.redScore; a.ga[n] = g.blueScore;
+                a.bx[n] = b.pos.x; a.by[n] = b.pos.y; a.vx[n] = b.speed.x; a.vy[n] = b.speed.y;
+                const ult = a.pelota[a.pelota.length - 1];
+                if (!ult || ult.c !== b.color || ult.r !== b.radius) a.pelota.push({ f: n, c: b.color, r: b.radius, color: rpHex(b.color) });
+                for (const d of a.discos) {
+                    const p = ds[d.i] && ds[d.i].pos;
+                    if (!p) continue;
+                    if (!d.px && (Math.abs(p.x - d.x) > .01 || Math.abs(p.y - d.y) > .01)) { d.px = new Float32Array(a.cap).fill(d.x); d.py = new Float32Array(a.cap).fill(d.y); }
+                    if (d.px) { d.px[n] = p.x; d.py[n] = p.y; }
+                }
+                for (const j of lector.state.players) {
+                    if (!j.disc || !j.team || !j.team.id) continue;
+                    const clave = j.id + '_' + j.team.id;
+                    let r = a.idx[clave];
+                    if (!r) {
+                        r = a.idx[clave] = { id: j.id, eq: j.team.id, nombre: j.name, x: new Float32Array(a.cap).fill(NaN), y: new Float32Array(a.cap).fill(NaN), k: new Uint8Array(a.cap), radio: j.disc.radius };
+                        a.jugadores.push(r);
+                    }
+                    r.nombre = j.name; r.avatar = j.headlessAvatar || j.avatar || String(j.avatarNumber ?? '');
+                    r.x[n] = j.disc.pos.x; r.y[n] = j.disc.pos.y; r.k[n] = (j.input & 16) ? 1 : 0;
+                }
+                if (n % 60 === 0) for (const e of [1, 2]) {
+                    const c = lector.state.teamColors[e];
+                    if (c && c.inner && c.inner.length) a.colores[e] = { angulo: c.angle, texto: rpHex(c.text), franjas: c.inner.map(rpHex) };
+                    else a.colores[e] = { angulo: 0, texto: '#ffffff', franjas: [e === 1 ? '#e56e56' : '#5689e5'] };
+                }
+                a.n++;
+            }
+
+            try {
+                lector.setSpeed(1);
+                paso(); anotar();
+                let previo = lector.getCurrentFrameNo();
+                rpReloj += 500 / RP_FPS;
+                for (let i = 0; !fin && i < total + 60; i++) {
+                    rpReloj += 1000 / RP_FPS;
+                    const f = paso; f();
+                    const ahora = lector.getCurrentFrameNo();
+                    if (ahora !== previo) { anotar(); previo = ahora; }
+                    if (i % 1500 === 1499 && avisar) { avisar(i / total); const r = rpReloj; await new Promise(o => setTimeout(o, 0)); rpReloj = r; }
+                }
+                cerrar();
+            } finally { try { lector.destroy(); } catch (e) { } }
+            return juegos.filter(j => j.n > 5 * RP_FPS);
+        }
+
+        /* Convierte los cuadros en goles, asistencias, pases, tiros y posesión. */
+        function rpAnalizar(j) {
+            const { n, s, bx, by, vx, vy, geo } = j;
+            const porId = j.idx, largo = Math.abs(geo.arcos[2].x - geo.arcos[1].x) || geo.mw * 2;
+            const rival = eq => eq === 1 ? 2 : 1;
+            const dist = (a, b) => Math.hypot(bx[a] - bx[b], by[a] - by[b]);
+
+            const stats = {};
+            const ficha = (nombre, eq) => stats[eq + '|' + nombre] || (stats[eq + '|' + nombre] = {
+                clave: eq + '|' + nombre, nombre, eq, goles: 0, asist: 0, enContra: 0, bien: 0, medio: 0, mal: 0, despejes: 0,
+                tiros: 0, alArco: 0, atajadas: 0, recup: 0, toques: 0, pos: 0, cuadros: 0
+            });
+            j.jugadores.forEach(p => { p.clave = p.eq + '|' + p.nombre; const f = ficha(p.nombre, p.eq); for (let i = 0; i < n; i++) if (p.x[i] === p.x[i]) f.cuadros++; });
+
+            // Cortes de jugada: gol, saque, o la pelota reubicada (lateral, córner).
+            const cortes = [], goles = [];
+            let pr = j.inicial[0], pa = j.inicial[1];
+            for (let i = 0; i < n; i++) {
+                if (j.gr[i] !== pr || j.ga[i] !== pa) {
+                    const g = { f: i, eq: j.gr[i] > pr ? 1 : 2, r: j.gr[i], a: j.ga[i], t: j.t[i] };
+                    goles.push(g); cortes.push({ f: i, gol: g });
+                    pr = j.gr[i]; pa = j.ga[i];
+                } else if (i && ((s[i] === 0 && s[i - 1] !== 0) || (s[i] >= 2 && s[i - 1] < 2))) cortes.push({ f: i });
+                else if (i && dist(i, i - 1) > 25 + 3 * Math.hypot(vx[i - 1], vy[i - 1])) cortes.push({ f: i, salto: true });
+            }
+            const fases = []; let ini = 0;
+            cortes.concat([{ f: n, fin: true }]).forEach(c => { fases.push({ ini, fin: c.f, corte: c, toques: [] }); ini = c.f; });
+            let k = 0;
+            for (const e of j.ev) {
+                if (e.f >= n) continue;
+                while (k < fases.length - 1 && e.f > fases[k].fin) k++;
+                if (s[Math.max(0, e.f - 1)] >= 2) continue;
+                const p = porId[e.id + '_' + e.eq]; if (!p) continue;
+                const l = fases[k].toques, u = l[l.length - 1];
+                const nuevo = { f: e.f, pat: e.tipo === 'K', eq: e.eq, clave: p.clave };
+                if (!u || u.clave !== nuevo.clave || e.f - u.ult > 12) stats[p.clave].toques++;
+                if (u && u.clave === nuevo.clave && !nuevo.pat && !u.pat) { u.ult = e.f; continue; }
+                nuevo.ult = e.f; l.push(nuevo);
+            }
+
+            // ¿A dónde va la pelota después de la patada?
+            const apunta = (t, margen) => {
+                const a = geo.arcos[rival(t.eq)], X = bx[t.f], Y = by[t.f], VX = vx[t.f], VY = vy[t.f];
+                const dx = a.x - X;
+                if (Math.abs(VX) < .3 || Math.sign(VX) !== Math.sign(dx)) return false;
+                const y = Y + VY * dx / VX, medio = (a.y0 + a.y1) / 2, m = (a.y1 - a.y0) / 2;
+                return Math.abs(y - medio) <= m * margen && Math.hypot(VX, VY) * 95 >= Math.hypot(dx, y - Y);
+            };
+            const hayDestino = t => j.jugadores.some(p => {
+                if (p.eq !== t.eq || p.clave === t.clave) return false;
+                const x = p.x[t.f] - bx[t.f], y = p.y[t.f] - by[t.f], v = Math.hypot(vx[t.f], vy[t.f]), d = Math.hypot(x, y);
+                return d > 0 && v > .5 && (x * vx[t.f] + y * vy[t.f]) / (d * v) > .82;
+            });
+
+            const pases = [], tiros = [];
+            for (const fase of fases) {
+                const T = fase.toques, gol = fase.corte.gol;
+                if (gol) {
+                    // Autor: último que la tocó. Si fue un rival que apenas la desvió, el gol es del que pateó al arco.
+                    let i = T.length - 1;
+                    if (i >= 0 && T[i].eq !== gol.eq) {
+                        let q = i;
+                        while (q >= 0 && T[q].eq !== gol.eq) q--;
+                        const manotazo = q >= 0 && gol.f - T[q + 1].f <= 45; // el arquero llegó a tocarla recién al final
+                        const roces = q >= 0 && !T.slice(q + 1).some(z => z.pat);
+                        if ((manotazo || roces) && gol.f - T[q].ult < 180 && apunta({ ...T[q], f: T[q].ult }, 3)) i = q;
+                    }
+                    const ult = T[i];
+                    if (ult && ult.eq === gol.eq) {
+                        gol.autor = ult.clave; stats[ult.clave].goles++;
+                        let a = i - 1;
+                        while (a >= 0 && T[a].clave === ult.clave) a--;
+                        const desde = a >= 0 ? T[a].f : 0;
+                        while (a >= 0 && T[a].eq !== gol.eq && !T[a].pat && desde - T[a].f <= 45) a--;
+                        if (a >= 0 && T[a].eq === gol.eq && T[a].clave !== ult.clave) { gol.asist = T[a].clave; stats[T[a].clave].asist++; }
+                        let r = i; while (r > 0 && !T[r].pat && T[r - 1].clave === ult.clave) r--;
+                        gol.toque = T[r].pat ? T[r] : ult;
+                    } else if (ult) { gol.autor = ult.clave; gol.contra = true; stats[ult.clave].enContra++; }
+                    if (gol.toque) {
+                        const t = gol.toque; t.esGol = true;
+                        tiros.push({ f: t.f, clave: t.clave, eq: t.eq, x: bx[t.f], y: by[t.f], x1: bx[gol.f], y1: by[gol.f], r: 'gol' });
+                    }
+                }
+                T.forEach((t, i) => {
+                    if (!t.pat || t.esGol) return;
+                    let q = i + 1;
+                    while (q < T.length && T[q].clave === t.clave && !T[q].pat && T[q].f - t.f <= 4) q++;
+                    const sig = T[q];
+                    if (sig && sig.clave === t.clave) return; // se la llevó él mismo
+                    const base = { f: t.f, clave: t.clave, eq: t.eq, x: bx[t.f], y: by[t.f] };
+                    if (sig && sig.eq === t.eq) {
+                        if (dist(t.f, sig.f) < 40) return; // toque corto, no es pase
+                        let r = q + 1; while (r < T.length && T[r].clave === sig.clave && !T[r].pat) r++;
+                        const perdio = !sig.pat && T[r] && T[r].eq !== t.eq && T[r].f - sig.f < 40;
+                        pases.push({ ...base, x1: bx[sig.f], y1: by[sig.f], f1: sig.f, a: sig.clave, q: perdio ? 'medio' : 'bien' });
+                        return;
+                    }
+                    const lejos = Math.hypot(geo.arcos[rival(t.eq)].x - base.x, base.y) > largo * .62;
+                    if (sig) {
+                        let r = q + 1; while (r < T.length && T[r].clave === sig.clave) r++;
+                        const m = T[r];
+                        if (!sig.pat && m && m.eq === t.eq && m.clave !== t.clave && m.f - sig.f <= 45 && !T.slice(q, r).some(z => z.pat)) {
+                            pases.push({ ...base, x1: bx[m.f], y1: by[m.f], f1: m.f, a: m.clave, q: 'medio' });
+                            return;
+                        }
+                    }
+                    const f1 = sig ? sig.f : Math.max(t.f, Math.min(fase.fin, n) - 1);
+                    if (!sig && fase.corte.fin) return;
+                    const fin = { ...base, x1: bx[f1], y1: by[f1], f1 };
+                    if (!lejos && apunta(t, 1.7)) {
+                        const dentro = apunta(t, 1);
+                        const cerca = sig && Math.abs(bx[f1] - geo.arcos[rival(t.eq)].x) < largo * .33;
+                        tiros.push({ ...fin, r: dentro ? 'arco' : 'afuera' });
+                        if (dentro && cerca) stats[sig.clave].atajadas++;
+                    } else if (dist(t.f, f1) >= 40 && hayDestino(t)) pases.push({ ...fin, q: 'mal' });
+                    else stats[t.clave].despejes++;
+                });
+                // Recuperaciones: se la saca a un rival y su equipo la conserva.
+                for (let i = 1; i < T.length; i++) {
+                    if (T[i].eq === T[i - 1].eq) continue;
+                    let r = i + 1; while (r < T.length && T[r].eq === T[i].eq) r++;
+                    if (!T[r] || T[r].f - T[i].f > 45) stats[T[i].clave].recup++;
+                }
+                // Posesión: del último equipo que la tocó.
+                for (let i = 0; i < T.length; i++) {
+                    const hasta = i + 1 < T.length ? T[i + 1].f : Math.min(fase.fin, n);
+                    stats[T[i].clave].pos += Math.max(0, hasta - T[i].f);
+                }
+            }
+            pases.forEach(p => stats[p.clave][p.q]++);
+            tiros.forEach(t => { stats[t.clave].tiros++; if (t.r !== 'afuera') stats[t.clave].alArco++; });
+            pases.sort((a, b) => a.f - b.f); tiros.sort((a, b) => a.f - b.f);
+
+            const lista = Object.values(stats).filter(p => p.cuadros > 3 * RP_FPS || p.toques);
+            const eq = {};
+            [1, 2].forEach(e => {
+                const o = eq[e] = { goles: e === 1 ? j.gr[n - 1] : j.ga[n - 1] };
+                ['bien', 'medio', 'mal', 'tiros', 'alArco', 'atajadas', 'recup', 'toques', 'pos', 'despejes'].forEach(c => { o[c] = lista.filter(p => p.eq === e).reduce((q, p) => q + p[c], 0); });
+            });
+            const posTotal = eq[1].pos + eq[2].pos || 1;
+            [1, 2].forEach(e => { eq[e].posPct = Math.round(100 * eq[e].pos / posTotal); });
+            eq[2].posPct = 100 - eq[1].posPct;
+            lista.forEach(p => { p.posPct = Math.round(100 * p.pos / posTotal); });
+            lista.sort((a, b) => a.eq - b.eq || b.goles - a.goles || b.asist - a.asist || b.toques - a.toques);
+
+            // Dominio: dónde estuvo la pelota en cada tramo de 10 segundos (+ = campo azul).
+            const sentido = Math.sign(geo.arcos[2].x - geo.arcos[1].x) || 1, dominio = [];
+            for (let i = 0; i < n; i++) if (s[i] === 1) {
+                const b = Math.floor(j.t[i] / 10); (dominio[b] = dominio[b] || { s: 0, c: 0 });
+                dominio[b].s += sentido * bx[i] / (largo / 2); dominio[b].c++;
+            }
+            return { goles, pases, tiros, jugadores: lista, eq, dominio: Array.from(dominio, d => d && d.c > 30 ? Math.max(-1, Math.min(1, d.s / d.c)) : 0) };
+        }
+
+        /* ============================================================
+           REPLAYS · PANTALLA
+           ============================================================ */
+        const rpEl = id => document.getElementById(id);
+        const rpEsc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const rpMin = s => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+        const RP_COLOR = { 1: 'var(--rp-rojo)', 2: 'var(--rp-azul)' };
+        const RP_CAL = {
+            bien: { txt: 'Bien hecho', signo: '✓', color: 'var(--rp-bien)', trazo: '' },
+            medio: { txt: 'Medio', signo: '~', color: 'var(--rp-medio)', trazo: '10 5' },
+            mal: { txt: 'Mal hecho', signo: '✕', color: 'var(--rp-mal)', trazo: '3 5' }
+        };
+        let rpPartidos = [];          // partidos de la liga con replay
+        let rpCarga = 0;              // para descartar cargas viejas
+        const rpGuardados = new Map();
+        let rp = null;                // replay abierto
+
+        function rpCargarScript(lib) {
+            if (window[lib.global]) return Promise.resolve();
+            const probar = base => new Promise((ok, mal) => {
+                const s = document.createElement('script');
+                s.src = base + lib.ruta; s.integrity = lib.sri; s.crossOrigin = 'anonymous';
+                s.onload = () => window[lib.global] ? ok() : mal(); s.onerror = () => { s.remove(); mal(); };
+                document.head.appendChild(s);
+            });
+            return probar('https://cdn.jsdelivr.net/npm/').catch(() => probar('https://unpkg.com/'))
+                .catch(() => { throw new Error('No se pudo cargar el lector de replays. Revisá tu conexión y probá de nuevo.'); });
+        }
+        async function rpPreparar() {
+            if (rpApi) return rpApi;
+            for (const l of RP_LIBS) await rpCargarScript(l);
+            return rpApi = rpCrearApi(window.abcHaxballAPI, window.pako);
+        }
+
+        function rpEstado(txt, error, avance) {
+            const e = rpEl('rpEstado');
+            e.hidden = !txt; e.classList.toggle('error', !!error);
+            e.innerHTML = rpEsc(txt) + (avance == null ? '' : `<div class="rp-barra"><i style="width:${Math.round(avance * 100)}%"></i></div>`);
+        }
+
+        /* Los links "blob" de GitHub abren una página: se convierten al archivo directo. */
+        function rpLinksDirectos(url) {
+            let u; try { u = new URL(url.trim()); } catch (e) { return []; }
+            if (!/^https?:$/.test(u.protocol)) return [];
+            const p = u.pathname.split('/').filter(Boolean);
+            if (u.hostname === 'github.com' && (p[2] === 'blob' || p[2] === 'raw')) {
+                const [due, repo, , rama, ...resto] = p;
+                return [`https://raw.githubusercontent.com/${due}/${repo}/${rama}/${resto.join('/')}`, `https://cdn.jsdelivr.net/gh/${due}/${repo}@${rama}/${resto.join('/')}`];
+            }
+            if (/(^|\.)dropbox\.com$/.test(u.hostname)) { u.hostname = 'dl.dropboxusercontent.com'; u.searchParams.delete('dl'); }
+            return [u.href];
+        }
+        async function rpBajar(url) {
+            if (rpGuardados.has(url)) return rpGuardados.get(url);
+            const links = rpLinksDirectos(url);
+            if (!links.length) throw new Error('Ese link no es válido.');
+            let noExiste = false;
+            for (const l of links) {
+                try {
+                    const r = await fetch(l);
+                    if (r.status === 404) { noExiste = true; continue; }
+                    if (!r.ok) continue;
+                    const b = new Uint8Array(await r.arrayBuffer());
+                    if (rpGuardados.size > 8) rpGuardados.delete(rpGuardados.keys().next().value);
+                    rpGuardados.set(url, b);
+                    return b;
+                } catch (e) { }
+            }
+            throw new Error(noExiste ? 'El archivo de este replay no existe en ese link. Hay que corregir el link en la planilla.'
+                : 'Ese sitio no deja leer el archivo desde la página. Descargalo y subilo acá arriba.');
+        }
+
+        async function rpAbrir(obtener, info) {
+            const turno = ++rpCarga;
+            rpPausar();
+            rpEstado('Cargando replay...', false, .03);
+            try {
+                const [bytes, api] = await Promise.all([obtener(), rpPreparar()]);
+                if (turno !== rpCarga) return;
+                const juegos = await rpSimular(bytes, api, a => { if (turno === rpCarga) rpEstado('Analizando el partido...', false, .1 + a * .9); });
+                if (turno !== rpCarga) return;
+                if (!juegos.length) throw new Error('Este replay no tiene ningún partido jugado.');
+                let mayor = 0; juegos.forEach((g, i) => { if (g.n > juegos[mayor].n) mayor = i; });
+                rpEstado('');
+                rp = { info, juegos, bytes, tab: 'resumen', vel: 1 };
+                rpMostrarJuego(mayor);
+                rpMarcarLista();
+                rpEl('rpAnalisis').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+            } catch (e) {
+                if (turno !== rpCarga) return;
+                console.error('Replay:', e);
+                const propio = e instanceof Error && /^(Ese|El |Este|No se)/.test(e.message);
+                rpEstado(propio ? e.message : 'No se pudo leer este replay. Puede estar dañado o ser de una versión vieja de HaxBall.', true);
+                rpEl('rpEstado').scrollIntoView({ block: 'center' });
+            }
+        }
+
+        function rpMostrarJuego(i) {
+            const j = rp.juegos[i];
+            rp.i = i; rp.j = j;
+            rp.a = j.analisis || (j.analisis = rpAnalizar(j));
+            rp.f = 0; rp.andando = false;
+            // ¿Quién fue rojo? Se deduce comparando el resultado del replay con el de la planilla.
+            const inf = rp.info, e = rp.a.eq;
+            if (rp.cruzado == null) rp.cruzado = !!(inf.local && e[1].goles === inf.gv && e[2].goles === inf.gl && inf.gl !== inf.gv);
+            rpPintar();
+        }
+        function rpEquipo(e) {
+            const inf = rp.info;
+            if (!inf.local) return { nombre: e === 1 ? 'Rojo' : 'Azul', escudo: '' };
+            return (e === 1) !== rp.cruzado ? inf.local : inf.visitante;
+        }
+        const rpJug = clave => (rp.a.jugadores.find(p => p.clave === clave) || { nombre: clave ? clave.slice(2) : 'Desconocido', eq: 1 });
+
+        function rpPintar() {
+            const { j, a, info } = rp, q = [1, 2].map(rpEquipo), dur = j.t[j.n - 1];
+            const logo = t => t.escudo ? `<img src="${rpEsc(t.escudo)}" alt="">` : '';
+            const avisos = [];
+            if (j.inicial[0] + j.inicial[1] > 0) avisos.push(`La grabación empieza con el partido ${j.inicial[0]}-${j.inicial[1]}: lo que pasó antes no está en el replay.`);
+            if (info.local) {
+                const real = [a.eq[1].goles, a.eq[2].goles].sort((x, y) => x - y).join(), plan = [info.gl, info.gv].sort((x, y) => x - y).join();
+                if (real !== plan) avisos.push(`El replay termina ${a.eq[1].goles}-${a.eq[2].goles} y la planilla dice ${info.gl}-${info.gv}.`);
+            }
+            const s = rpEl('rpAnalisis');
+            s.hidden = false;
+            s.innerHTML = `
+                <div class="rp-marcador">
+                    <div class="rp-equipo uno"><span>${rpEsc(q[0].nombre)}</span>${logo(q[0])}<i class="rp-punto e1" title="Rojo"></i></div>
+                    <div class="rp-resultado"><b id="rpResultado">${a.eq[1].goles} - ${a.eq[2].goles}</b><small>${rpEsc(info.titulo)}</small></div>
+                    <div class="rp-equipo dos"><i class="rp-punto e2" title="Azul"></i>${logo(q[1])}<span>${rpEsc(q[1].nombre)}</span></div>
+                </div>
+                ${avisos.map(t => `<div class="rp-aviso">${rpEsc(t)}</div>`).join('')}
+                <div class="rp-fila" style="margin-bottom: 14px;">
+                    ${rp.juegos.length > 1 ? `<select id="rpJuego" aria-label="Partido dentro del replay">${rp.juegos.map((g, i) => `<option value="${i}" ${i === rp.i ? 'selected' : ''}>Partido ${i + 1} (${rpMin(g.t[g.n - 1] - g.tInicial)})</option>`).join('')}</select>` : ''}
+                    ${info.local ? '<button class="rp-btn" id="rpCruzar" title="Usalo si los equipos quedaron al revés">Intercambiar equipos</button>' : ''}
+                    <button class="rp-btn" id="rpBajarBtn">Descargar replay</button>
+                </div>
+                <div class="rp-visor" id="rpVisor">
+                    <canvas id="rpCanvas" tabindex="0" aria-label="Reproductor del partido. Espacio para pausar, flechas para adelantar o atrasar."></canvas>
+                    <div class="rp-controles">
+                        <div class="rp-tiempo">
+                            ${a.goles.map(g => `<i style="left:calc(8px + (100% - 16px) * ${g.f / j.n});background:${RP_COLOR[g.eq]}"></i>`).join('')}
+                            <input type="range" id="rpBarra" min="0" max="${j.n - 1}" value="0" step="1" aria-label="Momento del partido">
+                        </div>
+                        <div class="rp-fila">
+                            <button class="rp-btn fuerte" id="rpPlay" style="min-width: 118px;">▶ Reproducir</button>
+                            <button class="rp-btn" data-salto="-5" aria-label="Atrasar 5 segundos">−5 s</button>
+                            <button class="rp-btn" data-salto="5" aria-label="Adelantar 5 segundos">+5 s</button>
+                            <span class="rp-reloj" id="rpReloj">0:00 / ${rpMin(dur)}</span>
+                            ${[.5, 1, 2, 4].map(v => `<button class="rp-btn ${v === rp.vel ? 'activo' : ''}" data-vel="${v}" aria-label="Velocidad ${v}">${v}x</button>`).join('')}
+                            <button class="rp-btn" id="rpPantalla">Pantalla completa</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="rp-tabs" role="tablist">
+                    ${[['resumen', 'Resumen'], ['jugadores', 'Jugadores'], ['pases', 'Pases'], ['calor', 'Mapa de calor'], ['tiros', 'Tiros']].map(t => `<button role="tab" data-tab="${t[0]}" aria-selected="${t[0] === rp.tab}">${t[1]}</button>`).join('')}
+                </div>
+                <div id="rpTab"></div>`;
+            rpPrepararCanvas();
+            rpPintarTab();
+        }
+
+        /* ---------- Reproductor ---------- */
+        function rpPrepararCanvas() {
+            const g = rp.j.geo, c = rpEl('rpCanvas');
+            const fondo = Math.max(...[1, 2].map(e => Math.abs(g.arcos[e].x)));
+            const ancho = Math.max(g.mw, fondo) + 45, alto = g.mh + 40;
+            rp.vista = { ancho, alto };
+            const px = Math.min(1600, Math.max(900, Math.round(c.clientWidth * (window.devicePixelRatio || 1))));
+            c.width = px; c.height = Math.round(px * alto / ancho);
+            const f = document.createElement('canvas'); f.width = c.width; f.height = c.height;
+            const x = f.getContext('2d'), z = c.width / (2 * ancho);
+            x.fillStyle = g.color; x.fillRect(0, 0, f.width, f.height);
+            x.setTransform(z, 0, 0, z, c.width / 2, c.height / 2);
+            if (g.tipo === 1) {
+                x.save(); x.beginPath(); x.rect(-g.mw, -g.mh, 2 * g.mw, 2 * g.mh); x.clip();
+                x.fillStyle = 'rgba(255,255,255,.05)';
+                for (let i = -g.mw; i < g.mw; i += 120) x.fillRect(i, -g.mh, 60, 2 * g.mh);
+                x.restore();
+            }
+            if (g.tipo === 1 || g.tipo === 2) {
+                x.strokeStyle = g.tipo === 1 ? '#c7e6bd' : '#e9cc6e'; x.lineWidth = 3;
+                x.strokeRect(-g.mw, -g.mh, 2 * g.mw, 2 * g.mh);
+                x.beginPath(); x.moveTo(0, -g.mh); x.lineTo(0, g.mh); x.stroke();
+                if (g.circulo) { x.beginPath(); x.arc(0, 0, g.circulo, 0, 7); x.stroke(); }
+            }
+            x.lineWidth = 3;
+            g.lineas.forEach(l => {
+                x.strokeStyle = l.color; x.beginPath();
+                if (!isFinite(l.c) || l.c === 0 && l.x0 === l.x1 && l.y0 === l.y1) { x.moveTo(l.x0, l.y0); x.lineTo(l.x1, l.y1); }
+                else {
+                    const mx = (l.x1 - l.x0) / 2, my = (l.y1 - l.y0) / 2, cx = l.x0 + mx - my * l.c, cy = l.y0 + my + mx * l.c;
+                    x.arc(cx, cy, Math.hypot(l.x0 - cx, l.y0 - cy), Math.atan2(l.y0 - cy, l.x0 - cx), Math.atan2(l.y1 - cy, l.x1 - cx));
+                }
+                x.stroke();
+            });
+            rp.fondo = f; rp.z = z;
+            rpDibujar();
+        }
+        function rpDibujar() {
+            const c = rpEl('rpCanvas'); if (!c || !rp) return;
+            const x = c.getContext('2d'), { j, z } = rp;
+            const i = Math.min(j.n - 1, Math.floor(rp.f)), sg = Math.min(j.n - 1, i + 1), r = rp.f - i;
+            const mezcla = (A, max) => { const d = A[sg] - A[i]; return Math.abs(d) > max || d !== d ? A[i] : A[i] + d * r; };
+            x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(rp.fondo, 0, 0);
+            x.setTransform(z, 0, 0, z, c.width / 2, c.height / 2);
+            x.lineWidth = 2; x.strokeStyle = '#000';
+            j.discos.forEach(d => { if (d.oculto || d.r <= 0) return; x.fillStyle = d.color; x.beginPath(); x.arc(d.px ? d.px[i] : d.x, d.py ? d.py[i] : d.y, d.r, 0, 7); x.fill(); x.stroke(); });
+            x.textAlign = 'center'; x.textBaseline = 'middle';
+            for (const p of j.jugadores) {
+                if (p.x[i] !== p.x[i]) continue;
+                const X = mezcla(p.x, 40), Y = mezcla(p.y, 40), col = j.colores[p.eq] || { franjas: [p.eq === 1 ? '#e56e56' : '#5689e5'], angulo: 0, texto: '#fff' }, R = p.radio;
+                x.save(); x.translate(X, Y); x.beginPath(); x.arc(0, 0, R, 0, 7); x.save(); x.clip();
+                x.rotate(col.angulo * Math.PI * 2 / 256);
+                const w = 2 * R / col.franjas.length;
+                col.franjas.forEach((f, q) => { x.fillStyle = f; x.fillRect(-R + q * w, -R, w + .5, 2 * R); });
+                x.restore();
+                x.lineWidth = 2.5; x.strokeStyle = p.k[i] ? '#fff' : '#000'; x.stroke();
+                if (p.avatar) { x.fillStyle = col.texto; x.font = '700 14px Rajdhani, Arial, sans-serif'; x.fillText([...p.avatar].slice(0, 2).join(''), 0, 1, 2 * R - 4); }
+                x.font = '600 12px Poppins, Arial, sans-serif'; x.lineWidth = 3; x.strokeStyle = 'rgba(0,0,0,.7)'; x.fillStyle = '#fff';
+                x.strokeText(p.nombre, 0, R + 11, 120); x.fillText(p.nombre, 0, R + 11, 120);
+                x.restore();
+            }
+            let b = j.pelota[0]; for (const q of j.pelota) if (q.f <= i) b = q; else break;
+            x.fillStyle = b.color; x.strokeStyle = '#000'; x.lineWidth = 2;
+            x.beginPath(); x.arc(mezcla(j.bx, 60), mezcla(j.by, 60), b.r, 0, 7); x.fill(); x.stroke();
+            const gol = rp.a.goles.find(g => i >= g.f && i < g.f + 150);
+            if (gol) {
+                const t = 'GOL DE ' + (gol.autor && !gol.contra ? rpJug(gol.autor).nombre : rpEquipo(gol.eq).nombre);
+                x.font = '700 40px Rajdhani, Arial, sans-serif'; x.lineWidth = 8; x.strokeStyle = 'rgba(0,0,0,.75)'; x.fillStyle = '#fff500';
+                x.strokeText(t, 0, -rp.vista.alto * .55, rp.vista.ancho * 1.8); x.fillText(t, 0, -rp.vista.alto * .55, rp.vista.ancho * 1.8);
+            }
+            const barra = rpEl('rpBarra'); if (document.activeElement !== barra || rp.andando) barra.value = i;
+            rpEl('rpReloj').textContent = rpMin(j.t[i]) + ' / ' + rpMin(j.t[j.n - 1]);
+            const res = rp.f > 0 ? `${j.gr[i]} - ${j.ga[i]}` : `${rp.a.eq[1].goles} - ${rp.a.eq[2].goles}`;
+            if (rpEl('rpResultado').textContent !== res) rpEl('rpResultado').textContent = res;
+        }
+        function rpBucle(ahora) {
+            if (!rp || !rp.andando) return;
+            const dt = Math.min(100, ahora - (rp.ultimo || ahora)); rp.ultimo = ahora;
+            rp.f += dt / 1000 * RP_FPS * rp.vel;
+            if (rp.f >= rp.j.n - 1) { rp.f = rp.j.n - 1; rpPausar(); }
+            rpDibujar();
+            if (rp.andando) rp.raf = requestAnimationFrame(rpBucle);
+        }
+        function rpReproducir() {
+            if (rp.andando) return;
+            if (rp.f >= rp.j.n - 1) rp.f = 0;
+            rp.andando = true; rp.ultimo = 0; rpEl('rpPlay').textContent = '❚❚ Pausar';
+            rp.raf = requestAnimationFrame(rpBucle);
+        }
+        function rpPausar() {
+            if (!rp || !rp.andando) return;
+            rp.andando = false; cancelAnimationFrame(rp.raf);
+            const b = rpEl('rpPlay'); if (b) b.textContent = '▶ Reproducir';
+        }
+        function rpIr(f) { rp.f = Math.max(0, Math.min(rp.j.n - 1, f)); rpDibujar(); }
+        function rpVer(f) { // salta un poco antes de la jugada y reproduce
+            rpIr(f - 2 * RP_FPS); rpReproducir();
+            rpEl('rpVisor').scrollIntoView({ block: 'center' });
+        }
+
+        /* ---------- Gráficos ---------- */
+        function rpCancha(dentro, extra = '') {
+            const g = rp.j.geo, L = Math.max(...[1, 2].map(e => Math.abs(g.arcos[e].x))), m = 14, W = L + m, H = g.mh + m;
+            const arco = e => { const a = g.arcos[e], s = Math.sign(a.x) || (e === 1 ? -1 : 1); return `<line x1="${s * g.mw}" x2="${s * g.mw}" y1="${a.y0}" y2="${a.y1}" stroke="${RP_COLOR[e]}" stroke-width="5" stroke-linecap="round"/>`; };
+            return `<svg class="rp-cancha" viewBox="${-W} ${-H} ${2 * W} ${2 * H}" ${extra}>
+                <g fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.5"><rect x="${-g.mw}" y="${-g.mh}" width="${2 * g.mw}" height="${2 * g.mh}" rx="${g.esquina}"/><line x1="0" x2="0" y1="${-g.mh}" y2="${g.mh}"/><circle r="${g.circulo || g.mh * .35}"/></g>
+                ${arco(1)}${arco(2)}${dentro}</svg>`;
+        }
+        const rpLeyendaEquipos = () => `<div class="rp-leyenda">${[1, 2].map(e => `<span><i class="rp-punto e${e}"></i>${rpEsc(rpEquipo(e).nombre)}</span>`).join('')}</div>`;
+        const rpOpciones = (sel, conTodos, conPelota) => `
+            ${conPelota ? `<option value="pelota" ${sel === 'pelota' ? 'selected' : ''}>Pelota</option>` : ''}
+            ${conTodos ? `<option value="todos" ${sel === 'todos' ? 'selected' : ''}>Los dos equipos</option>` : ''}
+            ${[1, 2].map(e => `<optgroup label="${rpEsc(rpEquipo(e).nombre)}"><option value="${e}" ${sel === String(e) ? 'selected' : ''}>${rpEsc(rpEquipo(e).nombre)} (equipo)</option>${rp.a.jugadores.filter(p => p.eq === e).map(p => `<option value="${rpEsc(p.clave)}" ${sel === p.clave ? 'selected' : ''}>${rpEsc(p.nombre)}</option>`).join('')}</optgroup>`).join('')}`;
+        const rpFiltra = sel => x => sel === 'todos' || (sel.length === 1 ? x.eq === +sel : x.clave === sel);
+        const rpPct = p => { const t = p.bien + p.medio + p.mal; return t ? Math.round(100 * (p.bien + p.medio) / t) + '%' : '–'; };
+
+        function rpPintarTab() {
+            const z = rpEl('rpTab');
+            rpEl('rpAnalisis').querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === rp.tab));
+            z.innerHTML = { resumen: rpTabResumen, jugadores: rpTabJugadores, pases: rpTabPases, calor: rpTabCalor, tiros: rpTabTiros }[rp.tab]();
+            if (rp.tab === 'calor') rpPintarCalor();
+        }
+
+        function rpTabResumen() {
+            const { a } = rp, e = a.eq;
+            const goles = a.goles.map(g => `
+                <button class="rp-gol" data-ver="${g.f}">
+                    <span class="min">${rpMin(g.t)}</span><i class="rp-punto e${g.eq}"></i>
+                    <span class="quien">${g.autor ? rpEsc(rpJug(g.autor).nombre) : 'Sin identificar'}${g.contra ? ' (en contra)' : ''}${g.asist ? `<small>Asistencia de ${rpEsc(rpJug(g.asist).nombre)}</small>` : ''}</span>
+                    <span class="res">${g.r}-${g.a}</span>
+                </button>`).join('');
+            const fila = (txt, x, y, suf = '') => { const t = x + y; return `<div class="rp-comp"><b>${x}${suf}</b><span>${txt}</span><b>${y}${suf}</b><div><i style="flex:${t ? x : 1};background:${RP_COLOR[1]}"></i><i style="flex:${t ? y : 1};background:${RP_COLOR[2]}"></i></div></div>`; };
+            const D = a.dominio, w = 1000 / Math.max(1, D.length), tick = Math.max(1, Math.ceil(D.length / 6 / 10)) * 60;
+            const barras = D.map((v, i) => { const h = Math.abs(v) * 92; return `<rect class="rp-marca" data-ir="${i * 10}" data-tip="${rpEsc(`${rpMin(i * 10)} a ${rpMin(i * 10 + 10)}\nLa pelota estuvo más en campo de ${rpEquipo(v > 0 ? 2 : 1).nombre}`)}" x="${i * w + 1}" y="${v > 0 ? 100 - h : 100}" width="${Math.max(1, w - 2)}" height="${Math.max(1.5, h)}" rx="2" fill="${RP_COLOR[v > 0 ? 1 : 2]}"/>`; }).join('');
+            const marcas = a.goles.map(g => `<g data-tip="${rpEsc(`Gol de ${rpEquipo(g.eq).nombre} (${g.r}-${g.a})\n${rpMin(g.t)}`)}"><circle cx="${Math.min(994, g.t / 10 * w)}" cy="${g.eq === 1 ? 7 : 193}" r="6" fill="#fff500" stroke="#0a142c" stroke-width="2"/></g>`).join('');
+            let ejes = ''; for (let s = 0; s < D.length * 10; s += tick) ejes += `<text x="${s / 10 * w}" y="224" class="rp-eje">${rpMin(s)}</text>`;
+            return `<div class="rp-dos">
+                <div class="rp-bloque"><h3>Goles</h3><p class="rp-nota">Tocá un gol para ver la jugada.</p>${goles || '<p class="rp-vacio">No hubo goles.</p>'}</div>
+                <div class="rp-bloque"><h3>Comparación</h3>${rpLeyendaEquipos()}
+                    ${fila('Posesión', e[1].posPct, e[2].posPct, '%')}${fila('Tiros', e[1].tiros, e[2].tiros)}${fila('Tiros al arco', e[1].alArco, e[2].alArco)}
+                    ${fila('Pases bien hechos', e[1].bien, e[2].bien)}${fila('Pases mal hechos', e[1].mal, e[2].mal)}${fila('Recuperaciones', e[1].recup, e[2].recup)}${fila('Atajadas', e[1].atajadas, e[2].atajadas)}
+                </div></div>
+                <div class="rp-bloque"><h3>Quién dominó el partido</h3><p class="rp-nota">Cada barra son 10 segundos y muestra en qué campo estuvo la pelota: para arriba apretó ${rpEsc(rpEquipo(1).nombre)}, para abajo ${rpEsc(rpEquipo(2).nombre)}. Los puntos amarillos son los goles.</p>
+                    <svg viewBox="0 0 1000 230" style="width:100%;display:block">${barras}<line x1="0" x2="1000" y1="100" y2="100" stroke="rgba(255,255,255,.35)"/>${marcas}${ejes}</svg>${rpLeyendaEquipos()}</div>`;
+        }
+
+        function rpTabJugadores() {
+            const P = rp.a.jugadores;
+            return `<div class="rp-tabla"><table><thead><tr><th>Jugador</th><th>Goles</th><th>Asist.</th><th>Pases bien</th><th>Medios</th><th>Mal</th><th>Precisión</th><th>Tiros</th><th>Al arco</th><th>Atajadas</th><th>Recup.</th><th>Toques</th><th>Posesión</th></tr></thead><tbody>
+                ${P.map(p => `<tr><td><i class="rp-punto e${p.eq}"></i>${rpEsc(p.nombre)}</td><td><b>${p.goles}</b>${p.enContra ? ` <span title="Goles en contra">(${p.enContra} e/c)</span>` : ''}</td><td><b>${p.asist}</b></td><td>${p.bien}</td><td>${p.medio}</td><td>${p.mal}</td><td>${rpPct(p)}</td><td>${p.tiros}</td><td>${p.alArco}</td><td>${p.atajadas}</td><td>${p.recup}</td><td>${p.toques}</td><td>${p.posPct}%</td></tr>`).join('')}
+                </tbody></table></div>${rpLeyendaEquipos()}
+                <p class="rp-nota" style="margin-top:14px">Precisión: pases que le llegaron a un compañero (bien + medios) sobre el total. Las patadas sin un compañero en esa dirección no cuentan como pase.</p>`;
+        }
+
+        function rpTabPases() {
+            const { a } = rp, sel = rp.selPase || (rp.selPase = 'todos'), ver = rp.verCal || (rp.verCal = { bien: 1, medio: 1, mal: 1 });
+            const L = a.pases.filter(rpFiltra(sel)), n = { bien: 0, medio: 0, mal: 0 }; L.forEach(p => n[p.q]++);
+            const flecha = p => {
+                const c = RP_CAL[p.q], dx = p.x1 - p.x, dy = p.y1 - p.y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d, t = 9;
+                return `<g class="rp-marca" data-ver="${p.f}" data-tip="${rpEsc(`${c.signo} ${c.txt}\n${rpJug(p.clave).nombre}${p.a ? ' → ' + rpJug(p.a).nombre : ''}\n${rpMin(rp.j.t[p.f])}`)}" stroke="${c.color}" fill="none" stroke-width="2.2" stroke-linecap="round" opacity=".88">
+                    <line x1="${p.x}" y1="${p.y}" x2="${p.x1}" y2="${p.y1}" stroke="transparent" stroke-width="12"/><line x1="${p.x}" y1="${p.y}" x2="${p.x1}" y2="${p.y1}" stroke-dasharray="${c.trazo}"/>
+                    <path d="M${p.x1 - t * ux - t * .6 * uy},${p.y1 - t * uy + t * .6 * ux}L${p.x1},${p.y1}L${p.x1 - t * ux + t * .6 * uy},${p.y1 - t * uy - t * .6 * ux}"/><circle cx="${p.x}" cy="${p.y}" r="2.5" fill="${c.color}" stroke="none"/></g>`;
+            };
+            const max = Math.max(1, ...a.jugadores.map(p => p.bien + p.medio + p.mal));
+            const porJug = a.jugadores.filter(p => p.bien + p.medio + p.mal).map(p => `<div class="rp-jugpase"><span title="${rpEsc(p.nombre)}"><i class="rp-punto e${p.eq}" style="display:inline-block;height:10px;width:10px;margin-right:8px"></i>${rpEsc(p.nombre)}</span><div>${['bien', 'medio', 'mal'].filter(q => p[q]).map(q => `<i data-tip="${rpEsc(`${p.nombre}\n${RP_CAL[q].txt}: ${p[q]}`)}" style="width:${100 * p[q] / max}%;background:${RP_CAL[q].color}"></i>`).join('')}</div><span>✓ ${p.bien}&ensp;~ ${p.medio}&ensp;✕ ${p.mal}</span></div>`).join('');
+            return `<div class="rp-bloque"><h3>Mapa de pases</h3>
+                <p class="rp-nota">Tocá una flecha para ver ese pase. Rojo ataca hacia ${rp.j.geo.arcos[2].x > 0 ? 'la derecha' : 'la izquierda'}.</p>
+                <div class="rp-fila"><select id="rpSelPase" aria-label="Filtrar pases">${rpOpciones(sel, true)}</select>
+                ${['bien', 'medio', 'mal'].map(q => `<button class="rp-btn ${ver[q] ? 'activo' : ''}" data-cal="${q}" aria-pressed="${!!ver[q]}"><svg width="26" height="8" aria-hidden="true"><line x1="1" x2="25" y1="4" y2="4" stroke="${RP_CAL[q].color}" stroke-width="3" stroke-dasharray="${RP_CAL[q].trazo && (q === 'medio' ? '7 3' : '3 3')}"/></svg>${RP_CAL[q].signo} ${RP_CAL[q].txt} (${n[q]})</button>`).join('')}</div>
+                <div style="margin-top:14px">${rpCancha(L.filter(p => ver[p.q]).map(flecha).join(''))}</div>
+                <p class="rp-nota" style="margin-top:12px"><b>Bien hecho:</b> le llegó limpio a un compañero. <b>Medio:</b> llegó, pero un rival la rozó en el camino o se la sacaron enseguida. <b>Mal hecho:</b> iba para un compañero y la agarró un rival o se fue.</p></div>
+                <div class="rp-bloque"><h3>Pases por jugador</h3><div style="margin-top:14px">${porJug || '<p class="rp-vacio">No hubo pases.</p>'}</div></div>
+                <div class="rp-bloque"><h3>Red de pases</h3><p class="rp-nota">Cada círculo está en la posición promedio del jugador. Cuanto más gruesa la línea, más pases se dieron entre ellos.</p>
+                <div class="rp-dos">${[1, 2].map(e => `<div><div class="rp-leyenda"><span><i class="rp-punto e${e}"></i>${rpEsc(rpEquipo(e).nombre)}</span></div>${rpRed(e)}</div>`).join('')}</div></div>`;
+        }
+        function rpRed(e) {
+            const { j, a } = rp, nodos = a.jugadores.filter(p => p.eq === e && p.cuadros > 10 * RP_FPS).map(p => {
+                let x = 0, y = 0, c = 0;
+                j.jugadores.filter(q => q.clave === p.clave).forEach(q => { for (let i = 0; i < j.n; i += 6) if (j.s[i] === 1 && q.x[i] === q.x[i]) { x += q.x[i]; y += q.y[i]; c++; } });
+                return { p, x: c ? x / c : 0, y: c ? y / c : 0 };
+            });
+            for (let v = 0; v < 30; v++) nodos.forEach((A, i) => nodos.forEach((B, k) => { // separa los círculos encimados
+                if (k <= i) return; const dx = B.x - A.x, dy = B.y - A.y || 1, d = Math.hypot(dx, dy); if (d < 95) { const m = (95 - d) / 2 / d; A.x -= dx * m; A.y -= dy * m; B.x += dx * m; B.y += dy * m; }
+            }));
+            const pares = {}; a.pases.forEach(p => { if (p.eq === e && p.a) { const k = p.clave + '\n' + p.a; pares[k] = (pares[k] || 0) + 1; } });
+            let lin = '';
+            nodos.forEach((A, i) => nodos.forEach((B, k) => {
+                if (k <= i) return;
+                const ida = pares[A.p.clave + '\n' + B.p.clave] || 0, vta = pares[B.p.clave + '\n' + A.p.clave] || 0, t = ida + vta; if (!t) return;
+                lin += `<g data-tip="${rpEsc(`${A.p.nombre} → ${B.p.nombre}: ${ida}\n${B.p.nombre} → ${A.p.nombre}: ${vta}`)}"><line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#c8d2e4" stroke-opacity=".6" stroke-width="${Math.min(18, 2 + t * .6)}" stroke-linecap="round"/><text x="${(A.x + B.x) / 2}" y="${(A.y + B.y) / 2 - 12}" fill="#fff" font-size="20" font-weight="700" text-anchor="middle" paint-order="stroke" stroke="#0a142c" stroke-width="5">${t}</text></g>`;
+            }));
+            return rpCancha(lin + nodos.map(N => `<g data-tip="${rpEsc(`${N.p.nombre}\nPases que llegaron: ${N.p.bien + N.p.medio}`)}"><circle cx="${N.x}" cy="${N.y}" r="16" fill="${RP_COLOR[e]}" stroke="#0a142c" stroke-width="3"/><text x="${N.x}" y="${N.y + 36}" fill="#fff" font-size="18" font-weight="600" text-anchor="middle" paint-order="stroke" stroke="#0a142c" stroke-width="5">${rpEsc([...N.p.nombre].slice(0, 16).join(''))}</text></g>`).join(''));
+        }
+
+        function rpTabCalor() {
+            const sel = rp.selCalor || (rp.selCalor = 'pelota');
+            return `<div class="rp-bloque"><h3>Mapa de calor</h3><p class="rp-nota">Dónde pasó más tiempo con la pelota en juego.</p>
+                <div class="rp-fila" style="margin-bottom:14px"><select id="rpSelCalor" aria-label="Mapa de calor de">${rpOpciones(sel, false, true)}</select>
+                <span class="rp-leyenda" style="margin:0 0 0 8px"><span>Menos <i class="rp-escala"></i> Más</span></span></div>
+                <div class="rp-calor"><canvas id="rpCalor"></canvas>${rpCancha('')}</div></div>
+                <div class="rp-bloque"><h3>Cada jugador</h3><p class="rp-nota">Tocá uno para verlo en grande.</p>
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px">${rp.a.jugadores.filter(p => p.cuadros > 10 * RP_FPS).map(p => `<button data-calor="${rpEsc(p.clave)}" style="background:none;border:0;color:#fff;text-align:left;cursor:pointer;padding:0"><span class="rp-calor" style="display:block"><canvas data-mini="${rpEsc(p.clave)}"></canvas>${rpCancha('')}</span><span style="display:block;margin-top:8px;font-family:Poppins,sans-serif;font-size:.9rem;overflow-wrap:anywhere"><i class="rp-punto e${p.eq}" style="width:10px;height:10px;margin-right:8px"></i>${rpEsc(p.nombre)}</span></button>`).join('')}</div></div>`;
+        }
+        function rpCalorEn(c, sel) {
+            const { j } = rp, g = j.geo, L = Math.max(...[1, 2].map(e => Math.abs(g.arcos[e].x))), W = L + 14, H = g.mh + 14;
+            const w = 240, h = Math.round(w * H / W), M = new Float32Array(w * h);
+            const suma = (X, Y) => { for (let i = 0; i < j.n; i += 2) if (j.s[i] === 1 && X[i] === X[i]) { const a = Math.floor((X[i] + W) / (2 * W) * w), b = Math.floor((Y[i] + H) / (2 * H) * h); if (a >= 0 && b >= 0 && a < w && b < h) M[b * w + a]++; } };
+            if (sel === 'pelota') suma(j.bx, j.by); else j.jugadores.filter(rpFiltra(sel)).forEach(p => suma(p.x, p.y));
+            // Desenfoque: tres pasadas de promedio en cada dirección.
+            const R = 6, B = new Float32Array(w * h);
+            const pasar = (A, Z, largo, otras, pl, po) => { for (let o = 0; o < otras; o++) { let s = 0; for (let i = -R; i < largo; i++) { if (i + R < largo) s += A[o * po + (i + R) * pl]; if (i - R - 1 >= 0) s -= A[o * po + (i - R - 1) * pl]; if (i >= 0) Z[o * po + i * pl] = s; } } };
+            for (let v = 0; v < 3; v++) { pasar(M, B, w, h, 1, w); pasar(B, M, h, w, w, 1); }
+            const orden = Float32Array.from(M).sort(), max = orden[Math.floor(orden.length * .995)] || 1;
+            const E = [[0, 60, 15, 20, 0], [.18, 150, 40, 10, 120], [.42, 216, 72, 15, 205], [.66, 255, 154, 31, 235], [.86, 255, 228, 92, 245], [1, 255, 251, 224, 250]];
+            c.width = w; c.height = h; const x = c.getContext('2d'), I = x.createImageData(w, h);
+            for (let i = 0; i < M.length; i++) {
+                const v = Math.min(1, Math.max(0, M[i] / max)) ** .7; let k = 1; while (k < E.length - 1 && v > E[k][0]) k++;
+                const A = E[k - 1], Z = E[k], t = (v - A[0]) / (Z[0] - A[0]);
+                for (let q = 0; q < 4; q++) I.data[i * 4 + q] = A[q + 1] + (Z[q + 1] - A[q + 1]) * t;
+            }
+            x.putImageData(I, 0, 0);
+        }
+        function rpPintarCalor() {
+            rpCalorEn(rpEl('rpCalor'), rp.selCalor);
+            rpEl('rpTab').querySelectorAll('[data-mini]').forEach(c => rpCalorEn(c, c.dataset.mini));
+        }
+
+        function rpTabTiros() {
+            const { a } = rp, sel = rp.selTiro || (rp.selTiro = 'todos'), L = a.tiros.filter(rpFiltra(sel));
+            const n = { gol: 0, arco: 0, afuera: 0 }; L.forEach(t => n[t.r]++);
+            const figura = (r, x, y, col) => r === 'gol' ? `<path d="M${x},${y - 11}l3.2,7 7.6,.8 -5.7,5.1 1.6,7.5 -6.7,-3.8 -6.7,3.8 1.6,-7.5 -5.7,-5.1 7.6,-.8z" fill="${col}" stroke="#fff" stroke-width="1.5"/>` : `<circle cx="${x}" cy="${y}" r="6.5" fill="${r === 'arco' ? col : '#0a142c'}" stroke="${r === 'arco' ? '#0a142c' : col}" stroke-width="2.2"/>`;
+            const txt = { gol: 'Gol', arco: 'Al arco', afuera: 'Afuera' }, orden = ['afuera', 'arco', 'gol'];
+            const marcas = L.slice().sort((p, q) => orden.indexOf(p.r) - orden.indexOf(q.r)).map(t => `<g class="rp-marca" data-ver="${t.f}" data-tip="${rpEsc(`${txt[t.r]}\n${rpJug(t.clave).nombre}\n${rpMin(rp.j.t[t.f])}`)}">${t.r === 'gol' ? `<line x1="${t.x}" y1="${t.y}" x2="${t.x1}" y2="${t.y1}" stroke="${RP_COLOR[t.eq]}" stroke-width="1.6" stroke-opacity=".7"/>` : ''}<circle cx="${t.x}" cy="${t.y}" r="13" fill="transparent"/>${figura(t.r, t.x, t.y, RP_COLOR[t.eq])}</g>`).join('');
+            const ley = (r) => `<span><svg width="24" height="24" viewBox="-12 -13 24 24" aria-hidden="true">${figura(r, 0, 0, '#c8d2e4')}</svg>${txt[r]}: ${n[r]}</span>`;
+            return `<div class="rp-bloque"><h3>Mapa de tiros</h3><p class="rp-nota">Desde dónde se pateó al arco. Tocá un tiro para verlo.</p>
+                <div class="rp-fila"><select id="rpSelTiro" aria-label="Filtrar tiros">${rpOpciones(sel, true)}</select></div>
+                <div class="rp-leyenda">${ley('gol')}${ley('arco')}${ley('afuera')}${[1, 2].map(e => `<span><i class="rp-punto e${e}"></i>${rpEsc(rpEquipo(e).nombre)}</span>`).join('')}</div>
+                ${rpCancha(marcas)}</div>`;
+        }
+
+        /* ---------- Ediciones de la liga ---------- */
+        function rpArmarEdiciones(data) {
+            const cont = rpEl('rpEdiciones'), ligas = data.Historial_Ligas || data.HistorialLigas || [];
+            const eqs = data.Historial_Equipos || data.HistorialEquipos || [], cal = data.Historial_Calendario || data.HistorialCalendario || [];
+            const link = p => String(p.repe_url || p.repeUrl || p.replay_url || '').trim();
+            const grupos = [];
+            const agregar = (nombre, fecha, partidos, buscar) => {
+                const con = partidos.filter(link); if (!con.length) return;
+                grupos.push({
+                    nombre, fecha, partidos: con.map(p => {
+                        const L = buscar(p.local_id), V = buscar(p.visitante_id);
+                        return { jornada: p.jornada || '', url: link(p), gl: parseInt(p.goles_local), gv: parseInt(p.goles_visitante), local: L, visitante: V, titulo: `${nombre} · ${p.jornada || ''}` };
+                    })
+                });
+            };
+            const equipo = e => id => { const q = e(id); return { nombre: (q && q.nombre) || String(id ?? ''), escudo: (q && q.escudo) || '' }; };
+            agregar(configGlobal.nombre_menu_tabla || 'Edición actual', '', data.Calendario || [], equipo(id => buscarEquipo(id, dbLocal)));
+            ligas.slice().reverse().forEach(l => agregar(l.nombre, l.fecha, cal.filter(p => p.liga_id === l.id), equipo(id => eqs.find(q => q.liga_id === l.id && q.id === id))));
+            rpPartidos = grupos.flatMap(g => g.partidos);
+            if (!grupos.length) { cont.innerHTML = '<p class="rp-vacio">Todavía no hay partidos con replay cargado.</p>'; return; }
+            let i = 0;
+            cont.innerHTML = grupos.map((g, k) => {
+                let jor = null;
+                return `<details class="rp-edicion" ${k === 0 ? 'open' : ''}><summary><span>${rpEsc(g.nombre)} ${g.fecha ? `<small>${rpEsc(formatearFecha(g.fecha))}</small>` : ''}</span><small>${g.partidos.length} ${g.partidos.length === 1 ? 'replay' : 'replays'}</small></summary>
+                    ${g.partidos.map(p => {
+                        const cab = p.jornada !== jor ? `<div class="rp-fecha">${rpEsc(p.jornada)}</div>` : ''; jor = p.jornada;
+                        const esc = t => t.escudo ? `<img src="${rpEsc(t.escudo)}" alt="" loading="lazy">` : '';
+                        return `${cab}<div class="rp-partido" data-fila="${i}"><div><span>${rpEsc(p.local.nombre)}</span>${esc(p.local)}</div><div class="score-box">${isNaN(p.gl) ? 'VS' : `${p.gl}-${p.gv}`}</div><div>${esc(p.visitante)}<span>${rpEsc(p.visitante.nombre)}</span></div><button class="rp-btn fuerte" data-partido="${i++}">▶ Ver replay</button></div>`;
+                    }).join('')}</details>`;
+            }).join('');
+        }
+        function rpMarcarLista() {
+            document.querySelectorAll('#rpEdiciones [data-fila]').forEach(f => f.classList.toggle('viendo', rpPartidos[f.dataset.fila] === rp.info));
+        }
+
+        /* ---------- Eventos ---------- */
+        (function () {
+            const vista = rpEl('vistaReplays'), zona = rpEl('rpZona'), sec = rpEl('rpAnalisis'), tip = rpEl('rpTip');
+            const deArchivo = f => f && rpAbrir(async () => new Uint8Array(await f.arrayBuffer()), { titulo: f.name, archivo: f.name });
+            rpEl('rpArchivo').addEventListener('change', e => { deArchivo(e.target.files[0]); e.target.value = ''; });
+            ['dragenter', 'dragover'].forEach(t => vista.addEventListener(t, e => { e.preventDefault(); zona.classList.add('encima'); }));
+            vista.addEventListener('dragleave', e => { if (!vista.contains(e.relatedTarget)) zona.classList.remove('encima'); });
+            vista.addEventListener('drop', e => { e.preventDefault(); zona.classList.remove('encima'); deArchivo(e.dataTransfer.files[0]); });
+            rpEl('rpFormLink').addEventListener('submit', e => {
+                e.preventDefault(); const u = rpEl('rpLink').value.trim();
+                let n = u.split('?')[0].split('/').pop(); try { n = decodeURIComponent(n); } catch (x) { }
+                rpAbrir(() => rpBajar(u), { titulo: n || 'Replay', archivo: n });
+            });
+            rpEl('rpEdiciones').addEventListener('click', e => {
+                const b = e.target.closest('[data-partido]'); if (!b) return;
+                const p = rpPartidos[b.dataset.partido]; rpAbrir(() => rpBajar(p.url), p);
+            });
+            sec.addEventListener('click', e => {
+                const t = s => e.target.closest(s); let b;
+                if (t('#rpPlay') || t('#rpCanvas')) rp.andando ? rpPausar() : rpReproducir();
+                else if (b = t('[data-salto]')) rpIr(rp.f + b.dataset.salto * RP_FPS);
+                else if (b = t('[data-vel]')) { rp.vel = +b.dataset.vel; sec.querySelectorAll('[data-vel]').forEach(x => x.classList.toggle('activo', x === b)); }
+                else if (t('#rpPantalla')) { const v = rpEl('rpVisor'); document.fullscreenElement ? document.exitFullscreen() : v.requestFullscreen ? v.requestFullscreen() : v.webkitRequestFullscreen && v.webkitRequestFullscreen(); }
+                else if (b = t('[data-tab]')) { rp.tab = b.dataset.tab; rpPintarTab(); }
+                else if (b = t('[data-ver]')) rpVer(+b.dataset.ver);
+                else if (b = t('[data-ir]')) { const s = +b.dataset.ir; let f = 0; while (f < rp.j.n - 1 && rp.j.t[f] < s) f++; rpVer(f + 2 * RP_FPS); }
+                else if (b = t('[data-cal]')) { rp.verCal[b.dataset.cal] = rp.verCal[b.dataset.cal] ? 0 : 1; rpPintarTab(); }
+                else if (b = t('[data-calor]')) { rp.selCalor = b.dataset.calor; rpPintarTab(); rpEl('rpTab').scrollIntoView({ block: 'start' }); }
+                else if (t('#rpCruzar')) { const f = rp.f; rpPausar(); rp.cruzado = !rp.cruzado; rpPintar(); rpIr(f); }
+                else if (t('#rpBajarBtn')) {
+                    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rp.bytes], { type: 'application/octet-stream' }));
+                    let n = rp.info.archivo || decodeURI(rp.info.url || '').split('?')[0].split('/').pop() || 'replay.hbr2';
+                    a.download = /\.hbr2$/i.test(n) ? n : n + '.hbr2'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+                }
+                tip.hidden = true;
+            });
+            sec.addEventListener('input', e => { if (e.target.id === 'rpBarra') rpIr(+e.target.value); });
+            sec.addEventListener('change', e => {
+                const v = e.target.value, m = { rpSelPase: 'selPase', rpSelCalor: 'selCalor', rpSelTiro: 'selTiro' }[e.target.id];
+                if (m) { rp[m] = v; rpPintarTab(); rpEl(e.target.id).focus(); }
+                else if (e.target.id === 'rpJuego') { rpPausar(); rp.selPase = rp.selCalor = rp.selTiro = null; rp.cruzado = null; rpMostrarJuego(+v); }
+            });
+            sec.addEventListener('keydown', e => {
+                if (e.target.id !== 'rpCanvas') return;
+                if (e.key === ' ') rp.andando ? rpPausar() : rpReproducir();
+                else if (e.key === 'ArrowRight') rpIr(rp.f + 5 * RP_FPS); else if (e.key === 'ArrowLeft') rpIr(rp.f - 5 * RP_FPS); else return;
+                e.preventDefault();
+            });
+            sec.addEventListener('pointermove', e => {
+                const b = e.pointerType !== 'touch' && e.target.closest('[data-tip]'); tip.hidden = !b; if (!b) return;
+                tip.textContent = b.dataset.tip;
+                tip.style.left = Math.min(innerWidth - tip.offsetWidth - 10, e.clientX + 14) + 'px'; tip.style.top = Math.max(8, e.clientY - tip.offsetHeight - 12) + 'px';
+            });
+            sec.addEventListener('pointerleave', () => { tip.hidden = true; });
+            document.addEventListener('visibilitychange', () => { if (document.hidden) rpPausar(); });
+        })();
 
         window.onload = cargarDatos;
     </script>
