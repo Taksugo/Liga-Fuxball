@@ -4070,6 +4070,7 @@
             });
             j.discos.forEach(d => { const e = rpEnF(d.est, i); if (!e || e.r <= 0) return; const [X, Y] = pos(d); x.beginPath(); x.arc(X, Y, e.r, 0, 2 * Math.PI); if (!e.oculto) { x.fillStyle = e.color; x.fill(); } x.strokeStyle = 'black'; x.stroke(); });
 
+            if (!P) rpDibujarSellos(x, enCancha);
             if (rp.jug && !P) rpDibujarJugada(x, i, enCancha);
             x.resetTransform(); x.translate(c.width / 2, c.height / 2);
             const chico = Math.min(1, c.width / 620); x.scale(chico, chico); // en celulares los carteles no entrarían
@@ -4088,6 +4089,26 @@
                 x.globalAlpha = 1;
             }
             rpTablero(i);
+        }
+        // Al pasar por una jugada, su símbolo aparece un momento al lado del jugador. Dura lo mismo a cualquier velocidad.
+        function rpSelloEnCancha(x, X, Y, tipo, tam = 1, alfa = 1) {
+            x.save(); x.globalAlpha = alfa; x.translate(X, Y); x.scale(tam, tam);
+            x.beginPath(); x.arc(0, 1.5, 13, 0, 7); x.fillStyle = 'rgba(0,0,0,.45)'; x.fill(); x.beginPath(); x.arc(0, 0, 12.5, 0, 7); x.fillStyle = RP_JUGADA[tipo].color; x.fill();
+            x.fillStyle = '#fff'; x.font = "800 17px 'Open Sans', Arial, sans-serif"; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(RP_JUGADA[tipo].signo, 0, 1); x.restore();
+        }
+        function rpDibujarSellos(x, enCancha) {
+            const DURA = 1.35, ENTRA = .3, SALE = .32, porSeg = RP_FPS * (rp.vel || 1), ultima = {};
+            for (const z of rp.a.jugadas) { const s = (rp.f - z.f) / porSeg; if (s < 0) break; if (s < DURA && z !== rp.jug) ultima[z.clave] = [z, s]; }
+            for (const c in ultima) {
+                const [z, s] = ultima[c], o = enCancha.find(e => e.p.clave === c); if (!o) continue;
+                const e = Math.min(1, s / ENTRA), q = Math.max(0, (s - DURA + SALE) / SALE), fuera = q * q, quieto = rpQuieto.matches, X = o.X + 14, Y = o.Y - 16;
+                const salto = quieto ? 1 : 1 + 2.7 * Math.pow(e - 1, 3) + 1.7 * Math.pow(e - 1, 2); // crece, se pasa apenas y se acomoda
+                if (!quieto && s < .55) { // onda que se abre desde el símbolo
+                    const w = s / .55, a = 1 - Math.pow(1 - w, 3);
+                    x.save(); x.globalAlpha = .65 * (1 - w); x.strokeStyle = RP_JUGADA[z.tipo].color; x.lineWidth = 3.5 * (1 - w) + .5; x.beginPath(); x.arc(X, Y, 11 + 17 * a, 0, 7); x.stroke(); x.restore();
+                }
+                rpSelloEnCancha(x, X, Y - (quieto ? 0 : 7 * fuera), z.tipo, Math.max(.01, salto * (quieto ? 1 : 1 - .3 * fuera)), Math.min(1, s / .1) * (1 - fuera));
+            }
         }
         function rpDibujarJugada(x, i, enCancha) {
             const z = rp.jug; if (i < z.f - 1 || i > z.f + 100) return;
@@ -4108,9 +4129,7 @@
                 if (z.alt) flecha([[z.x, z.y], [z.alt.x, z.alt.y]], '#7ee08a', true);
             }
             const o = enCancha.find(e => e.p.clave === z.clave); if (!o) return;
-            const X = o.X + 14, Y = o.Y - 16; x.save(); x.globalAlpha = Math.min(1, (z.f + 100 - i) / 20);
-            x.beginPath(); x.arc(X, Y + 1.5, 13, 0, 7); x.fillStyle = 'rgba(0,0,0,.45)'; x.fill(); x.beginPath(); x.arc(X, Y, 12.5, 0, 7); x.fillStyle = col; x.fill();
-            x.fillStyle = '#fff'; x.font = "800 17px 'Open Sans', Arial, sans-serif"; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(RP_JUGADA[z.tipo].signo, X, Y + 1); x.restore();
+            rpSelloEnCancha(x, o.X + 14, o.Y - 16, z.tipo, 1, Math.min(1, (z.f + 100 - i) / 20));
         }
         function rpTablero(i) {
             const { j } = rp, T = rp.dom && rp.dom.barra.isConnected ? rp.dom : (rp.dom = { gr: rpEl('rpGR'), ga: rpEl('rpGA'), crono: rpEl('rpCrono'), extra: rpEl('rpExtra'), reloj: rpEl('rpReloj'), barra: rpEl('rpBarra'), pausa: rpEl('rpSaltarPausa'), txt: {} });
