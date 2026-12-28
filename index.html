@@ -6,6 +6,8 @@
     <title>Liga FuxBall</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://script.google.com">
+    <link rel="preconnect" href="https://raw.githubusercontent.com">
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,700;1,400&family=Poppins:wght@400;500;600&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
     
     <!-- FAVICON DINÁMICO DESDE GOOGLE SHEETS -->
@@ -33,14 +35,18 @@
         body {
             background-color: var(--bg-void);
             color: var(--text-light);
+            padding-bottom: 80px;
+        }
+
+        /* El fondo va en su propia capa fija: así no se vuelve a pintar al hacer scroll */
+        #fondoPagina {
+            position: fixed; inset: 0; z-index: -1; pointer-events: none; will-change: transform;
             background-image: 
                 radial-gradient(circle at 50% 0%, rgba(0, 82, 255, 0.15) 0%, transparent 50%),
                 radial-gradient(circle at 100% 80%, rgba(255, 245, 0, 0.03) 0%, transparent 40%);
-            background-attachment: fixed;
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
-            padding-bottom: 80px;
             transition: background-image 0.5s ease-in-out;
         }
 
@@ -290,7 +296,7 @@
                         filter 0.35s ease;
         }
         .seccion-vista.view-active { display: block; }
-        .seccion-vista.view-show { opacity: 1; transform: translateY(0); filter: blur(0); }
+        .seccion-vista.view-show { opacity: 1; transform: none; filter: none; }
 
         /* --- MENÚ DOCK HORIZONTAL EXPANSIVO --- */
         .menu-dock-wrapper {
@@ -896,20 +902,23 @@
 
         /* --- REPLAYS --- */
         .rp-wrap { --rp-rojo: #ff5c5c; --rp-azul: #4d8dff; --rp-bien: #00b56a; --rp-medio: #ffd84a; --rp-mal: #ff2d6f; max-width: 1300px; margin: 20px auto; padding: 0 24px; display: flex; flex-direction: column; gap: 30px; }
-        .rp-wrap .panel-esports { background: rgba(8, 17, 40, 0.92); --text-muted: #a9b8d2; }
+        .rp-wrap .panel-esports { background: rgba(8, 17, 40, 0.94); backdrop-filter: none; -webkit-backdrop-filter: none; --text-muted: #a9b8d2; }
         .rp-wrap [hidden] { display: none !important; }
         .rp-wrap button { font-family: 'Rajdhani', sans-serif; }
         .rp-wrap :focus-visible, #btnNavReplays:focus-visible { outline: 2px solid var(--neon-yellow); outline-offset: 2px; }
         .rp-sub { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin: -14px 0 22px; max-width: 70ch; }
-        .rp-zona { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 38px 20px; border: 2px dashed rgba(0, 82, 255, 0.55); border-radius: 16px; background: rgba(0, 82, 255, 0.05); cursor: pointer; transition: border-color .2s, background .2s; }
+        .rp-zona { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 38px 20px; border: 2px dashed rgba(0, 82, 255, 0.55); border-radius: 16px; background: rgba(0, 82, 255, 0.05); cursor: pointer; transition: border-color .3s, background .3s, transform .35s cubic-bezier(.22, 1, .36, 1); }
+        .rp-zona strong { transition: transform .35s cubic-bezier(.22, 1, .36, 1); } .rp-zona:hover strong { transform: translateY(-2px); } .rp-zona.encima { transform: scale(1.015); }
         .rp-zona:hover, .rp-zona.encima, .rp-zona:focus-within { border-color: var(--neon-yellow); background: rgba(255, 245, 0, 0.05); }
         .rp-zona strong { font-family: 'Rajdhani', sans-serif; font-size: 1.5rem; font-weight: 700; }
         .rp-zona span { color: var(--text-muted); font-size: 0.9rem; }
         .rp-zona input { position: absolute; width: 1px; height: 1px; opacity: 0; }
         .rp-link { display: flex; gap: 10px; margin-top: 14px; }
         .rp-link input { flex: 1; min-width: 0; background: rgba(3, 8, 20, 0.6); border: 1px solid var(--border-glow); border-radius: 10px; color: #fff; padding: 12px 14px; font-size: 0.95rem; }
-        .rp-btn { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.12); color: #fff; border-radius: 10px; padding: 9px 16px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: background .2s, border-color .2s, color .2s; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap; }
+        .rp-btn { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.12); color: #fff; border-radius: 10px; padding: 9px 16px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: background .25s, border-color .25s, color .25s, transform .3s cubic-bezier(.22, 1, .36, 1), box-shadow .3s; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap; }
         .rp-btn:hover { background: rgba(0, 82, 255, 0.2); border-color: var(--cyber-blue); }
+        .rp-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 82, 255, .25); }
+        .rp-wrap .rp-btn:active:not(:disabled), .rp-wrap .hb-btn:active { transform: scale(.95); transition-duration: .08s; }
         .rp-btn.fuerte { background: var(--cyber-blue); border-color: var(--cyber-blue); }
         .rp-btn.fuerte:hover { background: #2a6dff; }
         .rp-btn.activo { border-color: var(--neon-yellow); color: var(--neon-yellow); background: rgba(255, 245, 0, 0.07); }
@@ -917,7 +926,7 @@
         .rp-estado { margin-top: 16px; font-size: 0.95rem; }
         .rp-estado.error { color: #ff8fb0; }
         .rp-barra { height: 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.08); overflow: hidden; margin-top: 10px; }
-        .rp-barra i { display: block; height: 100%; width: 0; background: var(--neon-yellow); }
+        .rp-barra i { display: block; height: 100%; background: var(--neon-yellow); transform: scaleX(0); transform-origin: left; transition: transform .3s ease-out; }
 
         .rp-marcador { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 18px; margin-bottom: 18px; }
         .rp-equipo { display: flex; align-items: center; gap: 12px; font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1.5rem; min-width: 0; }
@@ -947,8 +956,8 @@
         @keyframes hb-extra { from { opacity: 0; transform: translateY(-25px); } }
         .hb-cancha { position: relative; }
         .hb-cancha canvas { display: block; margin: 0 auto; cursor: pointer; }
-        .hb-saltar { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); }
-        .hb-btn { background: #244967; color: #fff; border: 0; border-radius: 5px; font-weight: 700; font-size: 15px; min-height: 26px; padding: 3px 12px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
+        .hb-saltar { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; bottom: 14px; opacity: 0; transform: translateY(12px); pointer-events: none; visibility: hidden; } .hb-saltar.si { opacity: 1; transform: none; pointer-events: auto; visibility: visible; }
+        .hb-btn { background: #244967; color: #fff; border: 0; border-radius: 5px; font-weight: 700; font-size: 15px; min-height: 26px; padding: 3px 12px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; transition: background .25s, color .25s, opacity .3s, visibility .3s, transform .3s cubic-bezier(.22, 1, .36, 1); }
         .hb-btn:hover { background: #2f5e85; } .hb-btn.no { background: #3a3f44; color: #b5bdc4; }
         .hb-medio { background: #1a2125; display: flex; gap: 12px; padding: 6px; height: 142px; }
         .hb-chat { flex: 1; min-width: 0; overflow-y: auto; padding: 0 8px; font-size: 14px; line-height: 1.45; scrollbar-width: thin; scrollbar-color: #4b5a66 transparent; }
@@ -957,26 +966,29 @@
         .hb-lado .hb-btn { font-size: 13.5px; }
         .hb-controles { background: #000; display: flex; align-items: center; gap: 8px; padding: 8px; }
         .hb-controles .hb-btn { min-width: 38px; }
-        .hb-vel { min-width: 42px; text-align: center; font-size: 14px; } .hb-reloj { min-width: 46px; text-align: center; font-size: 14px; font-variant-numeric: tabular-nums; }
+        .hb-vel { display: inline-block; min-width: 42px; text-align: center; font-size: 14px; } .hb-reloj { min-width: 46px; text-align: center; font-size: 14px; font-variant-numeric: tabular-nums; }
         .hb-tiempo { position: relative; flex: 1; height: 26px; min-width: 60px; }
         .hb-tiempo input { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 26px; margin: 0; cursor: pointer; background: linear-gradient(90deg, #8a8a8a var(--va, 0%), #3b3b3b var(--va, 0%)) center / 100% 6px no-repeat; }
-        .hb-tiempo input::-webkit-slider-thumb { -webkit-appearance: none; width: 4px; height: 14px; background: #fff; border-radius: 2px; }
+        .hb-tiempo input::-webkit-slider-thumb { -webkit-appearance: none; width: 4px; height: 14px; background: #fff; border-radius: 2px; transition: transform .2s; } .hb-tiempo input:hover::-webkit-slider-thumb, .hb-tiempo input:active::-webkit-slider-thumb { transform: scale(1.6, 1.25); }
         .hb-tiempo input::-moz-range-thumb { width: 4px; height: 14px; background: #fff; border: 0; border-radius: 2px; }
         .hb-tiempo i { position: absolute; top: 10px; width: 2px; height: 6px; pointer-events: none; }
         .rp-visor:fullscreen { display: flex; flex-direction: column; border-radius: 0; }
         .rp-visor:fullscreen .hb-cancha { flex: 1; display: flex; flex-direction: column; justify-content: center; }
 
-        .rp-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 26px 0 22px; background: rgba(10, 20, 44, 0.5); padding: 6px; border-radius: 12px; border: 1px solid var(--border-glow); }
+        .rp-tabs { position: relative; display: flex; flex-wrap: wrap; gap: 6px; margin: 26px 0 22px; background: rgba(10, 20, 44, 0.5); padding: 6px; border-radius: 12px; border: 1px solid var(--border-glow); }
         .rp-tabs button { flex: 1 1 auto; background: transparent; border: 0; color: var(--text-muted); padding: 11px 14px; font-weight: 700; font-size: 1.05rem; border-radius: 8px; cursor: pointer; text-transform: uppercase; }
         .rp-tabs button:hover { color: #fff; background: rgba(0, 82, 255, 0.2); }
-        .rp-tabs button[aria-selected="true"] { background: var(--cyber-blue); color: #fff; }
+        .rp-tabs button { position: relative; z-index: 1; transition: color .25s, background .25s; }
+        .rp-tabs button[aria-selected="true"] { color: #fff; background: none; }
+        .rp-pill { position: absolute; left: 0; top: 0; background: var(--cyber-blue); border-radius: 8px; box-shadow: 0 0 15px rgba(0, 82, 255, .4); transition: transform .42s cubic-bezier(.22, 1, .36, 1), width .42s cubic-bezier(.22, 1, .36, 1), height .3s; }
         .rp-dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 34px; }
         .rp-dos > *, .rp-bloque { min-width: 0; }
         .rp-bloque + .rp-bloque, .rp-dos + .rp-bloque { margin-top: 34px; }
         .rp-dos > .rp-bloque { margin-top: 0; }
         .rp-bloque h3 { font-family: 'Rajdhani', sans-serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
         .rp-nota { color: var(--text-muted); font-size: 0.85rem; line-height: 1.5; margin-bottom: 12px; }
-        .rp-gol { display: grid; grid-template-columns: 52px auto 1fr auto; gap: 12px; align-items: center; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); color: #fff; padding: 10px 6px; cursor: pointer; font-size: 1rem; }
+        .rp-gol { display: grid; grid-template-columns: 52px auto 1fr auto; gap: 12px; align-items: center; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); color: #fff; padding: 10px 6px; cursor: pointer; font-size: 1rem; transition: background .25s, padding .3s cubic-bezier(.22, 1, .36, 1); }
+        .rp-gol:hover { padding-left: 14px; }
         .rp-gol:hover { background: rgba(0, 82, 255, 0.12); }
         .rp-gol .min, .rp-gol .res { font-weight: 700; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
         .rp-gol .min { color: var(--text-muted); }
@@ -1011,21 +1023,24 @@
         .rp-calor svg { position: relative; background: none; }
         .rp-calor { background: #0a142c; border-radius: 12px; }
         .rp-escala { width: 130px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, rgba(150, 40, 10, .25), #d8480f, #ff9a1f, #ffe45c, #fffbe0); }
-        .rp-marca { cursor: pointer; }
+        .rp-marca { cursor: pointer; transition: opacity .3s, filter .2s; }
+        rect[data-ir] { transform-box: view-box; transform-origin: 0 100px; }
+        .rp-mapa .q-bien, .rp-mapa .q-medio, .rp-mapa .q-mal { opacity: .88; }
+        .rp-mapa.sin-bien .q-bien, .rp-mapa.sin-medio .q-medio, .rp-mapa.sin-mal .q-mal { opacity: 0; pointer-events: none; }
         .rp-marca:hover, .rp-marca:focus { filter: brightness(1.35); outline: none; }
         .rp-tip { position: fixed; z-index: 1500; pointer-events: none; background: #050b18; border: 1px solid var(--cyber-blue); border-radius: 8px; padding: 7px 11px; font-size: 0.85rem; max-width: 260px; white-space: pre-line; box-shadow: 0 8px 20px rgba(0, 0, 0, .6); }
         .rp-vacio { color: var(--text-muted); padding: 24px 0; }
 
-        .rp-mosaico { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; grid-auto-flow: dense; }
-        .rp-edicion { border: 1px solid var(--border-glow); border-radius: 16px; background: rgba(16, 29, 61, 0.55); overflow: hidden; transition: border-color .2s; scroll-margin-top: 20px; }
-        .rp-edicion:hover, .rp-edicion[open] { border-color: var(--cyber-blue); }
+        .rp-mosaico { overflow-anchor: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; grid-auto-flow: dense; }
+        .rp-edicion { border: 1px solid var(--border-glow); border-radius: 16px; background: rgba(16, 29, 61, 0.55); overflow: hidden; transition: border-color .3s, box-shadow .35s; }
+        .rp-edicion:hover, .rp-edicion[open] { border-color: var(--cyber-blue); box-shadow: 0 10px 28px rgba(0, 82, 255, .16); }
         .rp-edicion[open] { grid-column: 1 / -1; }
         .rp-edicion summary { position: relative; overflow: hidden; cursor: pointer; list-style: none; min-height: 210px; padding: 24px 26px; display: flex; flex-direction: column; gap: 8px; }
         .rp-edicion[open] summary { min-height: 150px; border-bottom: 1px solid var(--border-glow); }
         .rp-edicion summary::-webkit-details-marker { display: none; }
         .rp-edicion summary > span { position: relative; z-index: 2; }
-        .rp-sello { position: absolute; right: -14px; top: -34px; width: 210px; height: 210px; object-fit: contain; opacity: .2; transform: rotate(20deg); pointer-events: none; z-index: 1; transition: opacity .25s; }
-        .rp-edicion:hover .rp-sello { opacity: .32; }
+        .rp-sello { position: absolute; right: -14px; top: -34px; width: 210px; height: 210px; object-fit: contain; opacity: .2; transform: rotate(20deg); pointer-events: none; z-index: 1; transition: opacity .35s, transform .6s cubic-bezier(.22, 1, .36, 1); }
+        .rp-edicion:hover .rp-sello { opacity: .32; transform: rotate(13deg) scale(1.06); }
         .rp-ed-nombre { font-family: 'Rajdhani', sans-serif; font-weight: 800; font-size: 2rem; line-height: 1.1; }
         .rp-edicion[open] .rp-ed-nombre { color: var(--neon-yellow); }
         .rp-ed-datos { color: var(--text-muted); font-size: .92rem; line-height: 1.6; } .rp-ed-datos b { color: #fff; font-weight: 600; }
@@ -1035,6 +1050,7 @@
         .rp-fecha { padding: 14px 22px 4px; font-family: 'Rajdhani', sans-serif; font-weight: 700; color: var(--text-muted); }
         .rp-partido { display: grid; grid-template-columns: 1fr auto 1fr auto; align-items: center; gap: 14px; padding: 12px 22px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); font-weight: 600; font-size: 0.95rem; }
         .rp-partido:last-child { border-bottom: 0; }
+        .rp-partido { transition: background .25s; } .rp-partido:hover { background: rgba(0, 82, 255, .08); }
         .rp-partido.viendo { background: rgba(255, 245, 0, 0.05); }
         .rp-partido > div { display: flex; align-items: center; gap: 10px; min-width: 0; }
         .rp-partido > div:first-child { justify-content: flex-end; text-align: right; }
@@ -1071,6 +1087,7 @@
             .rp-jugpase > div { grid-column: 1 / -1; grid-row: 2; }
             .rp-tabla td:first-child, .rp-tabla th:first-child { position: sticky; left: 0; background: #0b1631; max-width: 130px; }
         }
+        @media (prefers-reduced-motion: reduce) { .rp-wrap *, .rp-pill { transition: none !important; animation: none !important; } }
 
         /* --- PANTALLA DE CARGA --- */
         #pantallaCarga {
@@ -1101,6 +1118,7 @@
     </style>
 </head>
 <body>
+    <div id="fondoPagina"></div>
 
     <!-- PANTALLA DE CARGA -->
     <div id="pantallaCarga">
@@ -1116,7 +1134,7 @@
     <!-- MENÚ DOCK SUPERIOR IZQUIERDO -->
     <div class="menu-dock-wrapper" id="menuDock">
         <button class="menu-toggle-btn" onclick="toggleMenuDock()">
-            <img id="leagueIconImg" src="https://via.placeholder.com/50?text=LIGA" alt="Liga Icono">
+            <img id="leagueIconImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Liga Icono">
         </button>
         <div class="menu-options-container">
             <button class="nav-item active" id="btnNavRealFuxball" onclick="cambiarVista('realfuxball')">REAL FUXBALL</button>
@@ -1147,7 +1165,7 @@
     </div>
 
     <header>
-        <img id="mainLogo" class="header-logo" src="https://via.placeholder.com/450x120?text=CARGANDO..." alt="Logo Torneo">
+        <img id="mainLogo" class="header-logo" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Logo Torneo">
     </header>
 
     <!-- SECCIÓN: REAL FUXBALL -->
@@ -1281,7 +1299,7 @@
                         <div class="bracket-box champion-box" id="box7"></div>
                     </div>
                     <div class="trophy-wrapper">
-                        <img id="copaImg" class="trophy-img" src="https://via.placeholder.com/200x250?text=COPA" alt="Copa FuxBall">
+                        <img id="copaImg" class="trophy-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Copa FuxBall">
                     </div>
                     <div class="final-score" id="scoreFinal">VS</div>
                 </div>
@@ -1576,7 +1594,10 @@
             document.getElementById('menuDock').classList.toggle('active');
         }
 
+        let timerVista = 0, vistaElegida = 'realfuxball';
+
         function cambiarVista(vista) {
+            vistaElegida = vista;
             const vTabla = document.getElementById('vistaTablaFixture');
             const vCopa = document.getElementById('vistaCopa');
             const vEquipos = document.getElementById('vistaEquipos');
@@ -1595,15 +1616,15 @@
             document.body.classList.toggle('en-replays', vista === 'replays');
 
             if (vista === 'copa') {
-                if (configGlobal.fondocopa_url) document.body.style.backgroundImage = `url('${configGlobal.fondocopa_url}')`;
+                if (configGlobal.fondocopa_url) document.getElementById('fondoPagina').style.backgroundImage = `url('${configGlobal.fondocopa_url}')`;
                 if (configGlobal.logocopa_url) document.getElementById('mainLogo').src = configGlobal.logocopa_url;
                 document.getElementById('mainLogo').classList.remove('header-logo-small');
             } else if (vista === 'realfuxball') {
-                if (configGlobal.fondo_realfuxball_url) document.body.style.backgroundImage = `url('${configGlobal.fondo_realfuxball_url}')`;
+                if (configGlobal.fondo_realfuxball_url) document.getElementById('fondoPagina').style.backgroundImage = `url('${configGlobal.fondo_realfuxball_url}')`;
                 if (configGlobal.escudo_realfuxball_url) document.getElementById('mainLogo').src = configGlobal.escudo_realfuxball_url;
                 document.getElementById('mainLogo').classList.add('header-logo-small');
             } else {
-                if (configGlobal.fondo_url) document.body.style.backgroundImage = `url('${configGlobal.fondo_url}')`;
+                if (configGlobal.fondo_url) document.getElementById('fondoPagina').style.backgroundImage = `url('${configGlobal.fondo_url}')`;
                 if (configGlobal.logo_url) document.getElementById('mainLogo').src = configGlobal.logo_url;
                 document.getElementById('mainLogo').classList.remove('header-logo-small');
             }
@@ -1624,6 +1645,10 @@
             let vistaSiguiente = vistasMap[vista];
 
             if (!vistaSiguiente || vistaActual === vistaSiguiente) {
+                if (vistaSiguiente) { // volvió a la sección en la que ya estaba
+                    clearTimeout(timerVista); vistaSiguiente.classList.add('view-show');
+                    Object.keys(btnsMap).forEach(k => btnsMap[k] && btnsMap[k].classList.toggle('active', k === vista));
+                }
                 document.getElementById('menuDock').classList.remove('active');
                 return;
             }
@@ -1640,8 +1665,9 @@
             document.getElementById('menuDock').classList.remove('active');
             if (vistaActual) vistaActual.classList.remove('view-show');
 
-            setTimeout(() => {
-                if (vistaActual) vistaActual.classList.remove('view-active');
+            clearTimeout(timerVista);
+            timerVista = setTimeout(() => {
+                document.querySelectorAll('.seccion-vista.view-active').forEach(v => v.classList.remove('view-active', 'view-show'));
                 vistaSiguiente.classList.add('view-active');
                 
                 void vistaSiguiente.offsetWidth; 
@@ -1706,9 +1732,9 @@
                 <tr class="${claseDestacado}" style="background: linear-gradient(90deg, ${gradienteColor} 0%, transparent 40%); cursor: default;">
                     <td class="posicion">${pos}</td>
                     <td class="col-club">
-                        ${eq.escudo ? `<img class="bg-watermark" src="${eq.escudo}">` : ''}
+                        ${eq.escudo ? `<img loading="lazy" decoding="async" class="bg-watermark" src="${eq.escudo}">` : ''}
                         <div class="club-content">
-                            <img src="${eq.escudo || 'https://via.placeholder.com/32'}">
+                            <img loading="lazy" decoding="async" src="${eq.escudo || 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTI0IDRsMTcgNnYxM2MwIDExLTcgMTgtMTcgMjFDMTQgNDEgNyAzNCA3IDIzVjEweiIgZmlsbD0iIzFiMmE0ZCIgc3Ryb2tlPSIjNWI2Zjk5IiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4='}">
                             <span>${eq.nombre}</span>
                         </div>
                     </td>
@@ -1753,7 +1779,7 @@
             const equipo = buscarEquipo(equipoId, dbLocal);
             if (!equipo) return;
 
-            document.getElementById('modalEscudo').src = equipo.escudo || 'https://via.placeholder.com/110';
+            document.getElementById('modalEscudo').src = equipo.escudo || 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTI0IDRsMTcgNnYxM2MwIDExLTcgMTgtMTcgMjFDMTQgNDEgNyAzNCA3IDIzVjEweiIgZmlsbD0iIzFiMmE0ZCIgc3Ryb2tlPSIjNWI2Zjk5IiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4=';
             document.getElementById('modalNombre').innerText = equipo.nombre || 'Equipo';
             document.getElementById('modalGanados').innerText = equipo.g || 0;
             document.getElementById('modalEmpatados').innerText = equipo.e || 0;
@@ -1857,9 +1883,9 @@
             if (!videoUrl) return;
             document.getElementById('videoModalResultado').innerText = marcador;
             document.getElementById('videoModalNombreLocal').innerText = localNombre;
-            document.getElementById('videoModalEscudoLocal').src = localEscudo || 'https://via.placeholder.com/44?text=•';
+            document.getElementById('videoModalEscudoLocal').src = localEscudo || 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTI0IDRsMTcgNnYxM2MwIDExLTcgMTgtMTcgMjFDMTQgNDEgNyAzNCA3IDIzVjEweiIgZmlsbD0iIzFiMmE0ZCIgc3Ryb2tlPSIjNWI2Zjk5IiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4=';
             document.getElementById('videoModalNombreVisitante').innerText = visitanteNombre;
-            document.getElementById('videoModalEscudoVisitante').src = visitanteEscudo || 'https://via.placeholder.com/44?text=•';
+            document.getElementById('videoModalEscudoVisitante').src = visitanteEscudo || 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTI0IDRsMTcgNnYxM2MwIDExLTcgMTgtMTcgMjFDMTQgNDEgNyAzNCA3IDIzVjEweiIgZmlsbD0iIzFiMmE0ZCIgc3Ryb2tlPSIjNWI2Zjk5IiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4=';
             
             const container = document.getElementById('videoModalContainer');
             let embedUrl = getYoutubeEmbedUrl(videoUrl);
@@ -1916,18 +1942,37 @@
             return null;
         }
 
+        // Muestra al instante la última copia guardada y, cuando responde la planilla, actualiza solo si algo cambió.
         async function cargarDatos() {
+            const CLAVE = 'fuxballDatos';
+            // Las imágenes de GitHub se piden directo, sin pasar por dos redirecciones.
+            const leer = t => JSON.parse(t.replace(/https:\/\/github\.com\/([^\/"]+)\/([^\/"]+)\/blob\/([^"?]+)\?raw=true/g, 'https://raw.githubusercontent.com/$1/$2/$3'));
+            let mostrado = '';
             try {
-                const response = await fetch(URL_API_SHEETS);
-                const data = await response.json();
-                
+                const copia = localStorage.getItem(CLAVE);
+                if (copia) { const d = leer(copia); if (d && d.Config) { aplicarDatos(d); mostrado = copia; } }
+            } catch (e) { }
+            try {
+                const texto = await (await fetch(URL_API_SHEETS)).text(), data = leer(texto);
+                if (texto === mostrado) return;
+                aplicarDatos(data);
+                if (mostrado) { const menu = document.getElementById('menuDock'), abierto = menu.classList.contains('active'); cambiarVista(vistaElegida); menu.classList.toggle('active', abierto); }
+                try { localStorage.setItem(CLAVE, texto); } catch (e) { }
+            } catch (e) {
+                console.error('Planilla:', e);
+                if (!mostrado) aplicarDatos(null);
+            }
+        }
+
+        function aplicarDatos(data) {
+            try {
                 const config = data.Config ? data.Config.reduce((acc, curr) => ({...acc, [curr.clave]: curr.valor}), {}) : {};
                 configGlobal = config;
 
                 if (config.fondo_realfuxball_url) {
-                    document.body.style.backgroundImage = `url('${config.fondo_realfuxball_url}')`;
+                    document.getElementById('fondoPagina').style.backgroundImage = `url('${config.fondo_realfuxball_url}')`;
                 } else if (config.fondo_url) {
-                    document.body.style.backgroundImage = `url('${config.fondo_url}')`;
+                    document.getElementById('fondoPagina').style.backgroundImage = `url('${config.fondo_url}')`;
                 }
                 if (config.escudo_realfuxball_url) {
                     document.getElementById('mainLogo').src = config.escudo_realfuxball_url;
@@ -1964,7 +2009,7 @@
                 if (jugadoresRealFuxball.length > 0) {
                     listaJugadoresEl.innerHTML = jugadoresRealFuxball.map((j, idx) => `
                         <div class="realfuxball-jugador-item" onclick="abrirFichaJugadorRealFuxball(${idx})">
-                            <img class="realfuxball-jugador-img" src="${j.imagen || 'https://via.placeholder.com/40'}" alt="${j.nombre}">
+                            <img loading="lazy" decoding="async" class="realfuxball-jugador-img" src="${j.imagen || 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTI0IDRsMTcgNnYxM2MwIDExLTcgMTgtMTcgMjFDMTQgNDEgNyAzNCA3IDIzVjEweiIgZmlsbD0iIzFiMmE0ZCIgc3Ryb2tlPSIjNWI2Zjk5IiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4='}" alt="${j.nombre}">
                             <span class="realfuxball-jugador-nombre">${j.nombre}</span>
                             <span class="realfuxball-jugador-mercado">${j.mercado}</span>
                         </div>
@@ -1977,16 +2022,16 @@
                 const rivalesMap = {};
                 rivalesRaw.forEach(r => {
                     const idRival = (r.id_rival || '').toString().trim();
-                    if (idRival) rivalesMap[idRival] = { nombre: r.nombre || idRival, escudo: r.escudo || 'https://via.placeholder.com/26' };
+                    if (idRival) rivalesMap[idRival] = { nombre: r.nombre || idRival, escudo: r.escudo || 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTI0IDRsMTcgNnYxM2MwIDExLTcgMTgtMTcgMjFDMTQgNDEgNyAzNCA3IDIzVjEweiIgZmlsbD0iIzFiMmE0ZCIgc3Ryb2tlPSIjNWI2Zjk5IiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4=' };
                 });
 
                 const ofisRaw = data.Real_FuxBall_Ofis || data.RealFuxBallOfis || [];
-                const escudoPropio = config.escudo_realfuxball_url || config.logo_url || 'https://via.placeholder.com/26';
+                const escudoPropio = config.escudo_realfuxball_url || config.logo_url || 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTI0IDRsMTcgNnYxM2MwIDExLTcgMTgtMTcgMjFDMTQgNDEgNyAzNCA3IDIzVjEweiIgZmlsbD0iIzFiMmE0ZCIgc3Ryb2tlPSIjNWI2Zjk5IiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4=';
                 const partidosListaEl = document.getElementById('realfuxballPartidosLista');
                 if (ofisRaw.length > 0) {
                     partidosListaEl.innerHTML = `<div class="matchweek-card">` + ofisRaw.map(p => {
                         const idRival = (p.id_rival || '').toString().trim();
-                        const rival = rivalesMap[idRival] || { nombre: idRival || 'Rival', escudo: 'https://via.placeholder.com/26' };
+                        const rival = rivalesMap[idRival] || { nombre: idRival || 'Rival', escudo: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTI0IDRsMTcgNnYxM2MwIDExLTcgMTgtMTcgMjFDMTQgNDEgNyAzNCA3IDIzVjEweiIgZmlsbD0iIzFiMmE0ZCIgc3Ryb2tlPSIjNWI2Zjk5IiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4=' };
                         const jugado = (p.ofis_jugado || '').toString().trim().toUpperCase() === 'SI';
                         const scoreHtml = jugado
                             ? `<div class="score-box">${p.goles_fuxball ?? 0}-${p.goles_rival ?? 0}</div>`
@@ -1995,9 +2040,9 @@
                         return `
                             <div class="partido-row">
                                 ${jornadaHtml}
-                                <div class="team-container team-home"><img class="match-crest" src="${escudoPropio}"><span>REAL FUXBALL</span></div>
+                                <div class="team-container team-home"><img loading="lazy" decoding="async" class="match-crest" src="${escudoPropio}"><span>REAL FUXBALL</span></div>
                                 <div class="score-display">${scoreHtml}</div>
-                                <div class="team-container team-away"><span>${rival.nombre}</span><img class="match-crest" src="${rival.escudo}"></div>
+                                <div class="team-container team-away"><span>${rival.nombre}</span><img loading="lazy" decoding="async" class="match-crest" src="${rival.escudo}"></div>
                             </div>
                         `;
                     }).join('') + `</div>`;
@@ -2025,9 +2070,11 @@
                 }
 
                 // Precarga de fondos y logos de otras secciones para transiciones fluidas
-                [config.fondocopa_url, config.logocopa_url, config.fondo_realfuxball_url, config.escudo_realfuxball_url].forEach(url => {
-                    if (url) { const img = new Image(); img.src = url; }
+                const precargar = () => [config.fondo_url, config.logo_url, config.fondocopa_url, config.logocopa_url, config.fondo_realfuxball_url, config.escudo_realfuxball_url].forEach(url => {
+                    if (url) { const img = new Image(); img.decoding = 'async'; img.src = url; }
                 });
+                // Recién cuando la página ya se ve, para no competir con lo que está en pantalla
+                if (window.requestIdleCallback) requestIdleCallback(precargar, { timeout: 4000 }); else setTimeout(precargar, 1500);
 
                 dbTrofeos = {};
                 if (data.Trofeos && data.Trofeos.length > 0) {
@@ -2217,7 +2264,7 @@
                     if (eqId && eqId.trim() !== '' && (team || (typeof eqId === 'string' && eqId.startsWith('http')))) {
                         const escudoUrl = team ? team.escudo : eqId;
                         const eqNombre = team ? team.nombre : 'Campeón';
-                        boxEl.innerHTML = `<img src="${escudoUrl}" alt="${eqNombre}" title="${eqNombre}">`;
+                        boxEl.innerHTML = `<img loading="lazy" decoding="async" src="${escudoUrl}" alt="${eqNombre}" title="${eqNombre}">`;
                         boxEl.classList.add('has-team');
                         boxEl.style.display = 'flex';
                         if (copaImg) copaImg.classList.add('has-champion');
@@ -2231,7 +2278,7 @@
                     if (eqId && (team || (typeof eqId === 'string' && eqId.startsWith('http')))) {
                         const escudoUrl = team ? team.escudo : eqId;
                         const eqNombre = team ? team.nombre : 'Equipo';
-                        boxEl.innerHTML = `<img src="${escudoUrl}" alt="${eqNombre}" title="${eqNombre}">`;
+                        boxEl.innerHTML = `<img loading="lazy" decoding="async" src="${escudoUrl}" alt="${eqNombre}" title="${eqNombre}">`;
                         boxEl.classList.add('has-team');
                     } else {
                         boxEl.innerHTML = '';
@@ -2269,7 +2316,7 @@
 
                 tr.innerHTML = `
                     <td class="posicion">${pos}</td>
-                    <td class="col-club"><img class="bg-watermark" src="${eq.escudo || ''}"><div class="club-content"><img src="${eq.escudo || 'https://via.placeholder.com/32'}"><span>${eq.nombre}</span></div></td>
+                    <td class="col-club"><img loading="lazy" decoding="async" class="bg-watermark" src="${eq.escudo || ''}"><div class="club-content"><img loading="lazy" decoding="async" src="${eq.escudo || 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTI0IDRsMTcgNnYxM2MwIDExLTcgMTgtMTcgMjFDMTQgNDEgNyAzNCA3IDIzVjEweiIgZmlsbD0iIzFiMmE0ZCIgc3Ryb2tlPSIjNWI2Zjk5IiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4='}"><span>${eq.nombre}</span></div></td>
                     <td class="num-tv">${eq.pj}</td><td class="num-tv">${eq.g}</td><td class="num-tv">${eq.e}</td><td class="num-tv">${eq.p}</td>
                     <td class="num-tv" style="color: ${eq.gd >= 0 ? 'var(--win)' : 'var(--lose)'};">${eq.gd > 0 ? '+' : ''}${eq.gd}</td>
                     <td class="pts-destacado">${eq.pts}</td><td><div class="racha-box">${rachaHtml || '-'}</div></td>
@@ -2294,7 +2341,7 @@
                 tr.innerHTML = `
                     <td class="posicion">${pos}</td>
                     <td style="text-align: left; font-weight: 600; color: #fff;">${jug.nombre}</td>
-                    <td class="col-club"><div class="club-content" style="gap: 10px;">${eq.escudo ? `<img src="${eq.escudo}" style="width:24px; height:24px;">` : ''}<span style="font-size:0.9rem; color:var(--text-muted);">${eq.nombre}</span></div></td>
+                    <td class="col-club"><div class="club-content" style="gap: 10px;">${eq.escudo ? `<img loading="lazy" decoding="async" src="${eq.escudo}" style="width:24px; height:24px;">` : ''}<span style="font-size:0.9rem; color:var(--text-muted);">${eq.nombre}</span></div></td>
                     <td class="num-tv">${jug.pj}</td><td class="num-tv" style="color: var(--neon-yellow); font-weight: 800; font-size: 1.15rem;">${jug.goles}</td>
                     <td class="num-tv" style="color: var(--win); font-weight: 700;">${jug.asistencias}</td><td class="num-tv" style="color: #00e5ff; font-weight: 700;">${jug.porterias_invictas}</td>
                 `;
@@ -2316,9 +2363,9 @@
                 listaClubes.forEach(c => {
                     const eqFound = buscarEquipo(c, dbLocal);
                     if (eqFound && eqFound.escudo) {
-                        escudosHtml += `<img src="${eqFound.escudo}" title="${eqFound.nombre}" style="width:22px; height:22px; object-fit:contain;">`;
+                        escudosHtml += `<img loading="lazy" decoding="async" src="${eqFound.escudo}" title="${eqFound.nombre}" style="width:22px; height:22px; object-fit:contain;">`;
                     } else if (c.startsWith('http://') || c.startsWith('https://')) {
-                        escudosHtml += `<img src="${c}" style="width:22px; height:22px; object-fit:contain;">`;
+                        escudosHtml += `<img loading="lazy" decoding="async" src="${c}" style="width:22px; height:22px; object-fit:contain;">`;
                     }
                 });
 
@@ -2362,9 +2409,9 @@
                 tr.innerHTML = `
                     <td class="posicion">${pos}</td>
                     <td class="col-club">
-                        ${eq.escudo ? `<img class="bg-watermark" src="${eq.escudo}">` : ''}
+                        ${eq.escudo ? `<img loading="lazy" decoding="async" class="bg-watermark" src="${eq.escudo}">` : ''}
                         <div class="club-content">
-                            <img src="${eq.escudo || 'https://via.placeholder.com/32'}">
+                            <img loading="lazy" decoding="async" src="${eq.escudo || 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTI0IDRsMTcgNnYxM2MwIDExLTcgMTgtMTcgMjFDMTQgNDEgNyAzNCA3IDIzVjEweiIgZmlsbD0iIzFiMmE0ZCIgc3Ryb2tlPSIjNWI2Zjk5IiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4='}">
                             <span>${eq.nombre}</span>
                         </div>
                     </td>
@@ -2466,12 +2513,12 @@
             if (ids.length > 0) {
                 ids.forEach(trofeoId => {
                     if (!trofeoId) return;
-                    const trofeo = dbTrofeos[trofeoId] || { nombre: trofeoId, imagen: 'https://via.placeholder.com/50?text=🏆' };
+                    const trofeo = dbTrofeos[trofeoId] || { nombre: trofeoId, imagen: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTI0IDRsMTcgNnYxM2MwIDExLTcgMTgtMTcgMjFDMTQgNDEgNyAzNCA3IDIzVjEweiIgZmlsbD0iIzFiMmE0ZCIgc3Ryb2tlPSIjNWI2Zjk5IiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4=' };
                     
                     const itemDiv = document.createElement('div');
                     itemDiv.className = 'trofeo-item';
                     itemDiv.innerHTML = `
-                        <img class="trofeo-img" src="${trofeo.imagen || 'https://via.placeholder.com/50?text=🏆'}" alt="${trofeo.nombre}">
+                        <img loading="lazy" decoding="async" class="trofeo-img" src="${trofeo.imagen || 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTI0IDRsMTcgNnYxM2MwIDExLTcgMTgtMTcgMjFDMTQgNDEgNyAzNCA3IDIzVjEweiIgZmlsbD0iIzFiMmE0ZCIgc3Ryb2tlPSIjNWI2Zjk5IiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4='}" alt="${trofeo.nombre}">
                         <div class="trofeo-tooltip">${trofeo.nombre}</div>
                     `;
                     container.appendChild(itemDiv);
@@ -2496,18 +2543,18 @@
                 const card = document.createElement('div'); card.className = 'matchweek-card';
                 card.innerHTML = `<div class="matchweek-header">${jornadaNombre}</div>`;
                 jornadas[jornadaNombre].forEach(partido => {
-                    const eqL = buscarEquipo(partido.local_id, equiposData) || { id: partido.local_id, nombre: partido.local_id, escudo: 'https://via.placeholder.com/26' };
-                    const eqV = buscarEquipo(partido.visitante_id, equiposData) || { id: partido.visitante_id, nombre: partido.visitante_id, escudo: 'https://via.placeholder.com/26' };
+                    const eqL = buscarEquipo(partido.local_id, equiposData) || { id: partido.local_id, nombre: partido.local_id, escudo: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTI0IDRsMTcgNnYxM2MwIDExLTcgMTgtMTcgMjFDMTQgNDEgNyAzNCA3IDIzVjEweiIgZmlsbD0iIzFiMmE0ZCIgc3Ryb2tlPSIjNWI2Zjk5IiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4=' };
+                    const eqV = buscarEquipo(partido.visitante_id, equiposData) || { id: partido.visitante_id, nombre: partido.visitante_id, escudo: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTI0IDRsMTcgNnYxM2MwIDExLTcgMTgtMTcgMjFDMTQgNDEgNyAzNCA3IDIzVjEweiIgZmlsbD0iIzFiMmE0ZCIgc3Ryb2tlPSIjNWI2Zjk5IiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4=' };
                     let scoreHtml = `<div class="vs-box">VS</div>`;
                     if(partido.jugado === "SI" || partido.jugado === true) scoreHtml = `<div class="score-box">${partido.goles_local}-${partido.goles_visitante}</div>`;
                     const row = document.createElement('div'); row.className = 'partido-row';
                     row.innerHTML = `
                         <div class="team-container team-home" onclick="mostrarFicha('${eqL.id}')">
-                            <span>${eqL.nombre}</span><img class="match-crest" src="${eqL.escudo}">
+                            <span>${eqL.nombre}</span><img loading="lazy" decoding="async" class="match-crest" src="${eqL.escudo}">
                         </div>
                         <div class="score-display">${scoreHtml}</div>
                         <div class="team-container team-away" onclick="mostrarFicha('${eqV.id}')">
-                            <img class="match-crest" src="${eqV.escudo}"><span>${eqV.nombre}</span>
+                            <img loading="lazy" decoding="async" class="match-crest" src="${eqV.escudo}"><span>${eqV.nombre}</span>
                         </div>
                     `;
                     card.appendChild(row);
@@ -2688,9 +2735,9 @@
             container.innerHTML = '';
             
             // IMÁGENES DESDE CONFIG DE GOOGLE SHEETS
-            const imgGoleador = configGlobal.goleador_url || 'https://via.placeholder.com/300x200?text=Máximo+Goleador';
-            const imgAsistidor = configGlobal.asistidor_url || 'https://via.placeholder.com/300x200?text=Máximo+Asistidor';
-            const imgArquero = configGlobal.arquero_url || 'https://via.placeholder.com/300x200?text=Mejor+Arquero';
+            const imgGoleador = configGlobal.goleador_url || 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTI0IDRsMTcgNnYxM2MwIDExLTcgMTgtMTcgMjFDMTQgNDEgNyAzNCA3IDIzVjEweiIgZmlsbD0iIzFiMmE0ZCIgc3Ryb2tlPSIjNWI2Zjk5IiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4=';
+            const imgAsistidor = configGlobal.asistidor_url || 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTI0IDRsMTcgNnYxM2MwIDExLTcgMTgtMTcgMjFDMTQgNDEgNyAzNCA3IDIzVjEweiIgZmlsbD0iIzFiMmE0ZCIgc3Ryb2tlPSIjNWI2Zjk5IiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4=';
+            const imgArquero = configGlobal.arquero_url || 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTI0IDRsMTcgNnYxM2MwIDExLTcgMTgtMTcgMjFDMTQgNDEgNyAzNCA3IDIzVjEweiIgZmlsbD0iIzFiMmE0ZCIgc3Ryb2tlPSIjNWI2Zjk5IiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4=';
 
             Object.values(historialDB).reverse().forEach((liga, idx) => {
                 Object.values(liga.equipos).forEach(eq => { eq.gd = eq.gf - eq.gc; });
@@ -2753,9 +2800,9 @@
                         <tr style="background: linear-gradient(90deg, ${gradienteColor} 0%, transparent 50%); cursor: default;">
                             <td class="posicion">${pos}</td>
                             <td class="col-club">
-                                <img class="bg-watermark" src="${eq.escudo || ''}">
+                                <img loading="lazy" decoding="async" class="bg-watermark" src="${eq.escudo || ''}">
                                 <div class="club-content">
-                                    <img src="${eq.escudo || 'https://via.placeholder.com/32'}">
+                                    <img loading="lazy" decoding="async" src="${eq.escudo || 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTI0IDRsMTcgNnYxM2MwIDExLTcgMTgtMTcgMjFDMTQgNDEgNyAzNCA3IDIzVjEweiIgZmlsbD0iIzFiMmE0ZCIgc3Ryb2tlPSIjNWI2Zjk5IiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4='}">
                                     <span>${eq.nombre}</span>
                                 </div>
                             </td>
@@ -2782,8 +2829,8 @@
                 Object.keys(jornadasHist).forEach(jornadaNombre => {
                     fixtureHtml += `<div class="matchweek-card"><div class="matchweek-header">${jornadaNombre}</div>`;
                     jornadasHist[jornadaNombre].forEach(partido => {
-                        const eqL = liga.equipos[partido.local_id] || { nombre: partido.local_id, escudo: 'https://via.placeholder.com/26' };
-                        const eqV = liga.equipos[partido.visitante_id] || { nombre: partido.visitante_id, escudo: 'https://via.placeholder.com/26' };
+                        const eqL = liga.equipos[partido.local_id] || { nombre: partido.local_id, escudo: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTI0IDRsMTcgNnYxM2MwIDExLTcgMTgtMTcgMjFDMTQgNDEgNyAzNCA3IDIzVjEweiIgZmlsbD0iIzFiMmE0ZCIgc3Ryb2tlPSIjNWI2Zjk5IiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4=' };
+                        const eqV = liga.equipos[partido.visitante_id] || { nombre: partido.visitante_id, escudo: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTI0IDRsMTcgNnYxM2MwIDExLTcgMTgtMTcgMjFDMTQgNDEgNyAzNCA3IDIzVjEweiIgZmlsbD0iIzFiMmE0ZCIgc3Ryb2tlPSIjNWI2Zjk5IiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4=' };
                         let scoreHtml = `<div class="vs-box">VS</div>`;
                         if (partido.jugado === "SI" || partido.jugado === true) {
                             scoreHtml = `<div class="score-box">${partido.goles_local}-${partido.goles_visitante}</div>`;
@@ -2798,9 +2845,9 @@
 
                         fixtureHtml += `
                             <div class="partido-row">
-                                <div class="team-container team-home"><span>${eqL.nombre}</span><img class="match-crest" src="${eqL.escudo}"></div>
+                                <div class="team-container team-home"><span>${eqL.nombre}</span><img loading="lazy" decoding="async" class="match-crest" src="${eqL.escudo}"></div>
                                 <div class="score-display">${scoreHtml}</div>
-                                <div class="team-container team-away"><img class="match-crest" src="${eqV.escudo}"><span>${eqV.nombre}</span></div>
+                                <div class="team-container team-away"><img loading="lazy" decoding="async" class="match-crest" src="${eqV.escudo}"><span>${eqV.nombre}</span></div>
                                 ${repeBtnHtml}
                             </div>
                         `;
@@ -2811,7 +2858,7 @@
 
                 accordionItem.innerHTML = `
                     <div class="accordion-header" onclick="toggleAccordion(this)">
-                        ${ganadorLiga && ganadorLiga.escudo ? `<img class="accordion-header-watermark" src="${ganadorLiga.escudo}">` : ''}
+                        ${ganadorLiga && ganadorLiga.escudo ? `<img loading="lazy" decoding="async" class="accordion-header-watermark" src="${ganadorLiga.escudo}">` : ''}
                         <span style="position: relative; z-index: 2;">${liga.nombre} ${liga.fecha ? `<small style="font-size:0.9rem; color:var(--text-muted); margin-left:10px;">(${formatearFecha(liga.fecha)})</small>` : ''}</span>
                         <span class="accordion-icon" style="position: relative; z-index: 2;">▼</span>
                     </div>
@@ -2827,17 +2874,17 @@
                                 <div class="mejores-card">
                                     <h4>MÁXIMO GOLEADOR</h4>
                                     <div class="player-name">${liga.goleador || '-'}</div>
-                                    <div class="player-img-container"><img src="${imgGoleador}" alt="Máximo Goleador"></div>
+                                    <div class="player-img-container"><img loading="lazy" decoding="async" src="${imgGoleador}" alt="Máximo Goleador"></div>
                                 </div>
                                 <div class="mejores-card">
                                     <h4>MÁXIMO ASISTIDOR</h4>
                                     <div class="player-name">${liga.asistidor || '-'}</div>
-                                    <div class="player-img-container"><img src="${imgAsistidor}" alt="Máximo Asistidor"></div>
+                                    <div class="player-img-container"><img loading="lazy" decoding="async" src="${imgAsistidor}" alt="Máximo Asistidor"></div>
                                 </div>
                                 <div class="mejores-card">
                                     <h4>MEJOR ARQUERO</h4>
                                     <div class="player-name">${liga.arquero || '-'}</div>
-                                    <div class="player-img-container"><img src="${imgArquero}" alt="Mejor Arquero"></div>
+                                    <div class="player-img-container"><img loading="lazy" decoding="async" src="${imgArquero}" alt="Mejor Arquero"></div>
                                 </div>
                             </div>
                         </div>
@@ -3013,14 +3060,17 @@
             try {
                 lector.setSpeed(1);
                 paso(); anotar();
-                let previo = lector.getCurrentFrameNo();
+                let previo = lector.getCurrentFrameNo(), turno = performance.now();
                 rpReloj += 500 / RP_FPS;
                 for (let i = 0; !fin && i < total + 60; i++) {
                     rpReloj += 1000 / RP_FPS;
                     const f = paso; f();
                     const ahora = lector.getCurrentFrameNo();
                     if (ahora !== previo) { anotar(); previo = ahora; }
-                    if (i % 1500 === 1499 && avisar) { avisar(i / total); const r = rpReloj; await new Promise(o => setTimeout(o, 0)); rpReloj = r; }
+                    if (avisar && i % 60 === 59 && performance.now() - turno > 10) { // suelta el navegador seguido, para que nada se trabe
+                        if (avisar(i / total) === false) throw new Error('cancelado');
+                        const r = rpReloj; await new Promise(o => setTimeout(o, 0)); rpReloj = r; turno = performance.now();
+                    }
                 }
                 cerrar();
             } finally { try { lector.destroy(); } catch (e) { } }
@@ -3187,6 +3237,10 @@
         const rpEl = id => document.getElementById(id);
         const rpEsc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         const rpMin = s => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+        const rpQuieto = matchMedia('(prefers-reduced-motion: reduce)');
+        const RP_CURVA = 'cubic-bezier(.22, 1, .36, 1)';
+        const rpAnim = (el, cuadros, ms, demora = 0) => rpQuieto.matches || !el || !el.animate ? null : el.animate(cuadros, { duration: ms, delay: demora, easing: RP_CURVA, fill: 'backwards' });
+        const rpDesliz = () => rpQuieto.matches ? 'auto' : 'smooth';
         const RP_COLOR = { 1: 'var(--rp-rojo)', 2: 'var(--rp-azul)' };
         const RP_CAL = {
             bien: { txt: 'Bien hecho', signo: '✓', color: 'var(--rp-bien)', trazo: '' },
@@ -3216,9 +3270,12 @@
         }
 
         function rpEstado(txt, error, avance) {
-            const e = rpEl('rpEstado');
-            e.hidden = !txt; e.classList.toggle('error', !!error);
-            e.innerHTML = rpEsc(txt) + (avance == null ? '' : `<div class="rp-barra"><i style="width:${Math.round(avance * 100)}%"></i></div>`);
+            const e = rpEl('rpEstado'), estaba = !e.hidden;
+            e.hidden = !txt; e.classList.toggle('error', !!error); if (!txt) return;
+            if (!e.firstChild) e.innerHTML = '<span></span><div class="rp-barra"><i></i></div>';
+            if (e.firstChild.textContent !== txt) e.firstChild.textContent = txt;
+            e.lastChild.hidden = avance == null; e.lastChild.firstChild.style.transform = `scaleX(${avance || 0})`;
+            if (!estaba) rpAnim(e, [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], 260);
         }
 
         /* Los links "blob" de GitHub abren una página: se convierten al archivo directo. */
@@ -3260,21 +3317,22 @@
             try {
                 const [bytes, api] = await Promise.all([obtener(), rpPreparar()]);
                 if (turno !== rpCarga) return;
-                const juegos = await rpSimular(bytes, api, a => { if (turno === rpCarga) rpEstado('Analizando el partido...', false, .1 + a * .9); });
+                const juegos = await rpSimular(bytes, api, a => { if (turno !== rpCarga) return false; rpEstado('Analizando el partido...', false, .1 + a * .9); });
                 if (turno !== rpCarga) return;
                 if (!juegos.length) throw new Error('Este replay no tiene ningún partido jugado.');
                 let mayor = 0; juegos.forEach((g, i) => { if (g.n > juegos[mayor].n) mayor = i; });
-                rpEstado('');
+                rpEstado(''); const primera = rpEl('rpAnalisis').hidden;
                 rp = { info, juegos, bytes, tab: 'resumen', vel: 1 };
                 rpMostrarJuego(mayor);
                 rpMarcarLista(); rpReproducir();
-                rpEl('rpAnalisis').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+                rpAnim(rpEl('rpAnalisis'), [{ opacity: primera ? 0 : .35, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], 480);
+                rpEl('rpAnalisis').scrollIntoView({ behavior: rpDesliz(), block: 'start' });
             } catch (e) {
                 if (turno !== rpCarga) return;
                 console.error('Replay:', e);
                 const propio = e instanceof Error && /^(Ese|El |Este|No se)/.test(e.message);
                 rpEstado(propio ? e.message : 'No se pudo leer este replay. Puede estar dañado o ser de una versión vieja de HaxBall.', true);
-                rpEl('rpEstado').scrollIntoView({ block: 'center' });
+                rpEl('rpEstado').scrollIntoView({ behavior: rpDesliz(), block: 'center' });
             }
         }
 
@@ -3297,7 +3355,7 @@
 
         function rpPintar() {
             const { j, a, info } = rp, q = [1, 2].map(rpEquipo);
-            const logo = t => t.escudo ? `<img src="${rpEsc(t.escudo)}" alt="">` : '';
+            const logo = t => t.escudo ? `<img loading="lazy" decoding="async" src="${rpEsc(t.escudo)}" alt="">` : '';
             const avisos = [];
             if (j.inicial[0] + j.inicial[1] > 0) avisos.push(`La grabación empieza con el partido ${j.inicial[0]}-${j.inicial[1]}: lo que pasó antes no está en el replay.`);
             if (info.local) {
@@ -3315,12 +3373,11 @@
                 ${avisos.map(t => `<div class="rp-aviso">${rpEsc(t)}</div>`).join('')}
                 <div class="rp-fila" style="margin-bottom: 14px;">
                     ${rp.juegos.length > 1 ? `<select id="rpJuego" aria-label="Partido dentro del replay">${rp.juegos.map((g, i) => `<option value="${i}" ${i === rp.i ? 'selected' : ''}>Partido ${i + 1} (${rpMin(g.t[g.n - 1] - g.tInicial)})</option>`).join('')}</select>` : ''}
-                    ${info.local ? '<button class="rp-btn" id="rpCruzar" title="Usalo si los equipos quedaron al revés">Intercambiar equipos</button>' : ''}
                     <button class="rp-btn" id="rpBajarBtn">Descargar replay</button>
                 </div>
                 <div class="rp-visor" id="rpVisor">
                     <div class="hb-tablero" id="rpTablero"><div><i style="background:#e56e56"></i><b id="rpGR">0</b><span>-</span><b id="rpGA">0</b><i style="background:#5689e5"></i></div><div><span id="rpExtra">OVERTIME!</span><b id="rpCrono">00:00</b></div></div>
-                    <div class="hb-cancha"><canvas id="rpCanvas" tabindex="0" aria-label="Reproductor del partido. Espacio para pausar, flechas para adelantar o atrasar 5 segundos."></canvas><button class="hb-btn hb-saltar" id="rpSaltarPausa" hidden></button></div>
+                    <div class="hb-cancha"><canvas id="rpCanvas" tabindex="0" aria-label="Reproductor del partido. Espacio para pausar, flechas para adelantar o atrasar 5 segundos."></canvas><button class="hb-btn hb-saltar" id="rpSaltarPausa"></button></div>
                     <div class="hb-abajo" id="rpAbajo">
                         <div class="hb-medio"><div class="hb-chat" id="rpChat" tabindex="0" aria-label="Chat de la sala"></div>
                             <div class="hb-lado">${[['sonido', 'Sonido'], ['tribuna', 'Tribuna'], ['chat', 'Sonido del chat']].map(o => `<button class="hb-btn ${rpOpc[o[0]] ? '' : 'no'}" data-opc="${o[0]}" aria-pressed="${!!rpOpc[o[0]]}">${o[1]}: ${rpOpc[o[0]] ? 'sí' : 'no'}</button>`).join('')}<button class="hb-btn" id="rpPantalla">Pantalla completa</button></div></div>
@@ -3333,11 +3390,11 @@
                     </div>
                 </div>
                 <div class="rp-tabs" role="tablist">
-                    ${[['resumen', 'Resumen'], ['jugadores', 'Jugadores'], ['pases', 'Pases'], ['calor', 'Mapa de calor'], ['tiros', 'Tiros']].map(t => `<button role="tab" data-tab="${t[0]}" aria-selected="${t[0] === rp.tab}">${t[1]}</button>`).join('')}
+                    ${[['resumen', 'Resumen'], ['jugadores', 'Jugadores'], ['pases', 'Pases'], ['calor', 'Mapa de calor'], ['tiros', 'Tiros']].map(t => `<button role="tab" data-tab="${t[0]}" aria-selected="${t[0] === rp.tab}">${t[1]}</button>`).join('')}<i class="rp-pill" id="rpPill"></i>
                 </div>
                 <div id="rpTab"></div>`;
             rpPrepararCanvas();
-            rpPintarTab();
+            rpPintarTab(); rpPildora(true); rpEntrada();
         }
 
         /* ---------- Reproductor ----------
@@ -3452,11 +3509,13 @@
 
         function rpPrepararCanvas() {
             const c = rpEl('rpCanvas'), j = rp.j;
-            rp.cam = null; rp.pat = null; rp.nombres = {}; rp.caras = {};
+            rp.cam = null; rp.pat = null; rp.capa = null; rp.nombres = {}; rp.caras = {};
             let fin = 0; j.carteles = j.textos.map(t => { const ini = Math.max(t.f, fin); fin = ini + RP_DUR; return { q: t.q, ini }; });
             rpTexturas().then(im => { if (!rp || rpEl('rpCanvas') !== c) return; const x = c.getContext('2d'), P = i => i ? x.createPattern(i, 'repeat') : null; rp.pat = { cesped: P(im.cesped), piso: P(im.piso), borde: P(im.borde), escribe: im.escribe }; rpDibujar(); });
             if (rp.obs) rp.obs.disconnect();
             if (window.ResizeObserver) { rp.obs = new ResizeObserver(() => rpMedir()); rp.obs.observe(rpEl('rpVisor')); }
+            if (rp.vista) rp.vista.disconnect(); rp.seVe = true; rp.gris = null;
+            if (window.IntersectionObserver) { rp.vista = new IntersectionObserver(l => { if (rp) rp.seVe = l[l.length - 1].isIntersecting; }); rp.vista.observe(rpEl('rpVisor')); }
             rpMedir(); rpChatDesdeCero();
         }
         function rpMedir() {
@@ -3470,7 +3529,7 @@
             const pw = Math.round(w * d), ph = Math.round(h * d);
             c.style.width = w + 'px'; c.style.height = h + 'px';
             if (c.width !== pw || c.height !== ph) { c.width = pw; c.height = ph; }
-            rp.zoom = z * d; rpDibujar();
+            rp.zoom = z * d; rpDibujar(); rpPildora(true);
         }
 
         function rpNombre(t) {
@@ -3524,13 +3583,18 @@
             rp.cam.x = tope(rp.cam.x, vw, g.w); rp.cam.y = tope(rp.cam.y, vh, g.h);
 
             x.resetTransform(); x.translate(c.width / 2, c.height / 2); x.scale(z, z); x.translate(-rp.cam.x, -rp.cam.y);
-            x.lineWidth = 3; rpFondo(x, c, g);
-            g.lineas.forEach(l => {
+            // La cancha no cambia: se dibuja una vez y se reutiliza mientras la cámara esté quieta.
+            const clave = [c.width, c.height, z, rp.cam.x, rp.cam.y, !!rp.pat].join(), listo = rp.capa && rp.capa.clave === clave;
+            if (listo) { x.save(); x.resetTransform(); x.drawImage(rp.capa, 0, 0); x.restore(); }
+            x.lineWidth = 3; if (!listo) rpFondo(x, c, g);
+            if (!listo) g.lineas.forEach(l => {
                 x.beginPath(); x.strokeStyle = l.color;
                 if (!isFinite(l.c)) { x.moveTo(l.x0, l.y0); x.lineTo(l.x1, l.y1); }
                 else { const mx = (l.x1 - l.x0) / 2, my = (l.y1 - l.y0) / 2, cx = l.x0 + mx - my * l.c, cy = l.y0 + my + mx * l.c; x.arc(cx, cy, Math.hypot(l.x0 - cx, l.y0 - cy), Math.atan2(l.y0 - cy, l.x0 - cx), Math.atan2(l.y1 - cy, l.x1 - cx)); }
                 x.stroke();
             });
+            if (!listo && rp.claveVista === clave) { const k = rp.capa || (rp.capa = document.createElement('canvas')); k.width = c.width; k.height = c.height; k.getContext('2d', { alpha: false }).drawImage(c, 0, 0); k.clave = clave; }
+            rp.claveVista = clave;
             const pos = d => d.i === 0 ? [BX, BY] : d.px ? [entre(d.px, 60), entre(d.py, 60)] : [d.x, d.y];
             g.juntas.forEach(u => { const a = j.discos.find(d => d.i === u.a), b = j.discos.find(d => d.i === u.b); if (!a || !b) return; const A = pos(a), B = pos(b); x.beginPath(); x.strokeStyle = u.color; x.moveTo(A[0], A[1]); x.lineTo(B[0], B[1]); x.stroke(); });
 
@@ -3558,7 +3622,7 @@
 
             x.resetTransform(); x.translate(c.width / 2, c.height / 2);
             const chico = Math.min(1, c.width / 620); x.scale(chico, chico); // en celulares los carteles no entrarían
-            c.style.filter = P ? 'grayscale(70%)' : '';
+            const gris = P ? 'grayscale(70%)' : ''; if (rp.gris !== gris) c.style.filter = rp.gris = gris;
             if (P) {
                 const q = P.c[Math.min(P.c.length - 1, Math.floor(rp.enPausa))];
                 if (q !== 120) { x.fillStyle = 'white'; x.fillRect(-.5 * q / 120 * 200, 100, q / 120 * 200, 20); }
@@ -3575,14 +3639,14 @@
             rpTablero(i);
         }
         function rpTablero(i) {
-            const { j } = rp, poner = (id, t) => { const e = rpEl(id); if (e.textContent !== String(t)) e.textContent = t; };
+            const { j } = rp, T = rp.dom && rp.dom.barra.isConnected ? rp.dom : (rp.dom = { gr: rpEl('rpGR'), ga: rpEl('rpGA'), crono: rpEl('rpCrono'), extra: rpEl('rpExtra'), reloj: rpEl('rpReloj'), barra: rpEl('rpBarra'), pausa: rpEl('rpSaltarPausa'), txt: {} });
+            const poner = (k, t, salta) => { if (T.txt[k] === t) return; const habia = k in T.txt; T.txt[k] = t; T[k].textContent = t; if (salta && habia && rp.andando) rpAnim(T[k], [{ transform: 'scale(1.6)' }, { transform: 'none' }], 420); };
             const s = Math.floor(j.t[i]), dos = v => String(v).padStart(2, '0'), lim = 60 * j.limite;
-            poner('rpGR', j.gr[i]); poner('rpGA', j.ga[i]); poner('rpCrono', dos(Math.floor(s / 60)) + ':' + dos(s % 60));
-            rpEl('rpCrono').classList.toggle('apura', lim > 0 && s < lim && s > lim - 30);
-            rpEl('rpExtra').classList.toggle('si', lim > 0 && s >= lim && j.gr[i] === j.ga[i] && j.s[i] < 2);
-            poner('rpReloj', rpMin(i / RP_FPS));
-            const b = rpEl('rpBarra'); if (!rp.arrastra) b.value = i; b.style.setProperty('--va', 100 * i / Math.max(1, j.n - 1) + '%');
-            const pp = rpEl('rpSaltarPausa'); pp.hidden = !rp.pausa; if (rp.pausa) poner('rpSaltarPausa', `Saltar pausa (${rpMin((rp.pausa.c.length - rp.enPausa) / RP_FPS)})`);
+            poner('gr', j.gr[i], true); poner('ga', j.ga[i], true); poner('crono', dos(Math.floor(s / 60)) + ':' + dos(s % 60)); poner('reloj', rpMin(i / RP_FPS));
+            T.crono.classList.toggle('apura', lim > 0 && s < lim && s > lim - 30);
+            T.extra.classList.toggle('si', lim > 0 && s >= lim && j.gr[i] === j.ga[i] && j.s[i] < 2);
+            if (Math.abs(i - (T.i ?? -99)) >= 6 || !rp.andando) { T.i = i; if (!rp.arrastra) T.barra.value = i; T.barra.style.setProperty('--va', 100 * i / Math.max(1, j.n - 1) + '%'); }
+            T.pausa.classList.toggle('si', !!rp.pausa); if (rp.pausa) poner('pausa', `Saltar pausa (${rpMin((rp.pausa.c.length - rp.enPausa) / RP_FPS)})`);
         }
 
         /* ---------- Chat ---------- */
@@ -3601,10 +3665,13 @@
             let q = 0; while (q < rp.j.sonidos.length && rpClaveT(rp.j.sonidos[q]) <= ahora) q++; rp.iSon = q;
         }
         function rpEventos() { // lo que pasó entre el cuadro anterior y este
-            const { j } = rp, ahora = rpAhora(), caja = rpEl('rpChat'); let nuevos = false;
-            const abajo = caja.scrollHeight - caja.scrollTop - caja.clientHeight < 30, sonados = new Set();
-            for (; rp.iChat < j.chat.length && rpClaveT(j.chat[rp.iChat]) <= ahora; rp.iChat++) { caja.appendChild(rpMensaje(j.chat[rp.iChat])); nuevos = true; while (caja.children.length > 120) caja.firstChild.remove(); }
-            if (nuevos && abajo) caja.scrollTop = 1e6;
+            const { j } = rp, ahora = rpAhora(), sonados = new Set();
+            if (rp.iChat < j.chat.length && rpClaveT(j.chat[rp.iChat]) <= ahora) {
+                const caja = rpEl('rpChat'), abajo = caja.scrollHeight - caja.scrollTop - caja.clientHeight < 30;
+                for (; rp.iChat < j.chat.length && rpClaveT(j.chat[rp.iChat]) <= ahora; rp.iChat++) { const m = caja.appendChild(rpMensaje(j.chat[rp.iChat])); rpAnim(m, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], 220); }
+                while (caja.children.length > 120) caja.firstChild.remove();
+                if (abajo) caja.scrollTop = 1e6;
+            }
             for (; rp.iSon < j.sonidos.length && rpClaveT(j.sonidos[rp.iSon]) <= ahora; rp.iSon++) sonados.add(j.sonidos[rp.iSon].q);
             sonados.forEach(q => rpAudio.tocar(q));
         }
@@ -3629,7 +3696,7 @@
             const ms = Math.min(100, rp.ultimo ? ahora - rp.ultimo : 16); rp.ultimo = ahora;
             rpAvanzar(ms / 1000 * RP_FPS * rp.vel);
             const fin = !rp.pausa && rp.f >= rp.j.n - 1; if (fin) rp.f = rp.j.n - 1;
-            rpEventos(); rpAudio.tribuna(ms, Math.min(rp.j.n - 1, Math.floor(rp.f))); rpDibujar(ms);
+            rpEventos(); rpAudio.tribuna(ms, Math.min(rp.j.n - 1, Math.floor(rp.f))); if (rp.seVe) rpDibujar(ms);
             if (fin) rpPausar(); else rp.raf = requestAnimationFrame(rpBucle);
         }
         function rpReproducir() {
@@ -3645,7 +3712,7 @@
         }
         function rpBotonPlay() {
             const b = rpEl('rpPlay'); if (!b) return;
-            b.innerHTML = rp.andando ? RP_ICO.pausa : RP_ICO.play; b.setAttribute('aria-label', rp.andando ? 'Pausar' : 'Reproducir');
+            b.innerHTML = rp.andando ? RP_ICO.pausa : RP_ICO.play; rpAnim(b.firstChild, [{ transform: 'scale(.4)', opacity: 0 }, { transform: 'none', opacity: 1 }], 220); b.setAttribute('aria-label', rp.andando ? 'Pausar' : 'Reproducir');
         }
         function rpIr(f) {
             rp.f = Math.max(0, Math.min(rp.j.n - 1, f)); rp.pausa = null; rp.enPausa = 0; rp.pasoPausa = -1; rp.cam = null;
@@ -3653,7 +3720,7 @@
         }
         function rpVer(f) { // salta un poco antes de la jugada y reproduce
             rpIr(f - 2 * RP_FPS); rp.pasoPausa = Math.floor(rp.f); rpReproducir();
-            rpEl('rpVisor').scrollIntoView({ block: 'center' });
+            rpEl('rpVisor').scrollIntoView({ behavior: rpDesliz(), block: 'center' });
         }
         const rpIco = d => `<svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
         const RP_ICO = { play: rpIco('M3 1.5v13l11-6.5z'), pausa: rpIco('M2.5 2h4v12h-4zM9.5 2h4v12h-4z'), inicio: rpIco('M2 2h2.6v12H2zM14 2v12L5.4 8z') };
@@ -3674,9 +3741,38 @@
         const rpFiltra = sel => x => sel === 'todos' || (sel.length === 1 ? x.eq === +sel : x.clave === sel);
         const rpPct = p => { const t = p.bien + p.medio + p.mal; return t ? Math.round(100 * (p.bien + p.medio) / t) + '%' : '–'; };
 
+        function rpPildora(ya) { // el fondo azul que se desliza entre pestañas
+            const p = rpEl('rpPill'), b = p && p.parentElement.querySelector('[aria-selected="true"]'); if (!b) return;
+            if (ya) p.style.transition = 'none';
+            p.style.width = b.offsetWidth + 'px'; p.style.height = b.offsetHeight + 'px'; p.style.transform = `translate(${b.offsetLeft}px, ${b.offsetTop}px)`;
+            if (ya) { p.offsetWidth; p.style.transition = ''; }
+        }
+        async function rpCambiarTab(cual) {
+            if (cual === rp.tab) return;
+            const bs = [...rpEl('rpAnalisis').querySelectorAll('[data-tab]')], n = t => bs.findIndex(b => b.dataset.tab === t), lado = n(cual) > n(rp.tab) ? 1 : -1;
+            const z = rpEl('rpTab'), yo = rp, h0 = z.offsetHeight; rp.tab = cual;
+            bs.forEach(b => b.setAttribute('aria-selected', b.dataset.tab === cual)); rpPildora();
+            z.getAnimations().forEach(a => a.cancel());
+            const sale = rpAnim(z, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-18 * lado}px)` }], 120);
+            if (sale) { try { await sale.finished; } catch (e) { return; } }
+            if (rp !== yo || rp.tab !== cual || rpEl('rpTab') !== z) return;
+            rpPintarTab();
+            z.style.overflow = 'clip';
+            const entra = rpAnim(z, [{ height: h0 + 'px', opacity: 0, transform: `translateX(${22 * lado}px)` }, { height: z.offsetHeight + 'px', opacity: 1, transform: 'none' }], 380);
+            if (entra) entra.onfinish = entra.oncancel = () => { z.style.overflow = ''; }; else z.style.overflow = '';
+            rpEntrada();
+        }
+        function rpEntrada() { // las barras crecen y las filas van apareciendo
+            const z = rpEl('rpTab'), todos = q => [...z.querySelectorAll(q)];
+            todos('.rp-comp i').forEach((b, i) => { b.style.transformOrigin = i & 1 ? 'right' : 'left'; rpAnim(b, [{ transform: 'scaleX(0)' }, { transform: 'none' }], 620, 60 + (i >> 1) * 45); });
+            todos('.rp-jugpase i:not(.rp-punto)').forEach(b => { b.style.transformOrigin = 'left'; rpAnim(b, [{ transform: 'scaleX(0)' }, { transform: 'none' }], 560, 80); });
+            todos('.rp-gol, .rp-tabla tbody tr').forEach((f, i) => rpAnim(f, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], 340, Math.min(i, 14) * 28));
+            todos('rect[data-ir]').forEach((b, i) => rpAnim(b, [{ transform: 'scaleY(0)' }, { transform: 'none' }], 480, 80 + i * 10));
+            todos('.rp-mapa .rp-marca').forEach((b, i, t) => rpAnim(b, [{ opacity: 0 }, {}], 300, 60 + 320 * i / t.length));
+        }
+
         function rpPintarTab() {
             const z = rpEl('rpTab');
-            rpEl('rpAnalisis').querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === rp.tab));
             z.innerHTML = { resumen: rpTabResumen, jugadores: rpTabJugadores, pases: rpTabPases, calor: rpTabCalor, tiros: rpTabTiros }[rp.tab]();
             if (rp.tab === 'calor') rpPintarCalor();
         }
@@ -3717,7 +3813,7 @@
             const L = a.pases.filter(rpFiltra(sel)), n = { bien: 0, medio: 0, mal: 0 }; L.forEach(p => n[p.q]++);
             const flecha = p => {
                 const c = RP_CAL[p.q], dx = p.x1 - p.x, dy = p.y1 - p.y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d, t = 9;
-                return `<g class="rp-marca" data-ver="${p.f}" data-tip="${rpEsc(`${c.signo} ${c.txt}\n${rpJug(p.clave).nombre}${p.a ? ' → ' + rpJug(p.a).nombre : ''}\n${rpMin(rp.j.t[p.f])}`)}" stroke="${c.color}" fill="none" stroke-width="2.2" stroke-linecap="round" opacity=".88">
+                return `<g class="rp-marca q-${p.q}" data-ver="${p.f}" data-tip="${rpEsc(`${c.signo} ${c.txt}\n${rpJug(p.clave).nombre}${p.a ? ' → ' + rpJug(p.a).nombre : ''}\n${rpMin(rp.j.t[p.f])}`)}" stroke="${c.color}" fill="none" stroke-width="2.2" stroke-linecap="round">
                     <line x1="${p.x}" y1="${p.y}" x2="${p.x1}" y2="${p.y1}" stroke="transparent" stroke-width="12"/><line x1="${p.x}" y1="${p.y}" x2="${p.x1}" y2="${p.y1}" stroke-dasharray="${c.trazo}"/>
                     <path d="M${p.x1 - t * ux - t * .6 * uy},${p.y1 - t * uy + t * .6 * ux}L${p.x1},${p.y1}L${p.x1 - t * ux + t * .6 * uy},${p.y1 - t * uy - t * .6 * ux}"/><circle cx="${p.x}" cy="${p.y}" r="2.5" fill="${c.color}" stroke="none"/></g>`;
             };
@@ -3727,7 +3823,7 @@
                 <p class="rp-nota">Tocá una flecha para ver ese pase. Rojo ataca hacia ${rp.j.geo.arcos[2].x > 0 ? 'la derecha' : 'la izquierda'}.</p>
                 <div class="rp-fila"><select id="rpSelPase" aria-label="Filtrar pases">${rpOpciones(sel, true)}</select>
                 ${['bien', 'medio', 'mal'].map(q => `<button class="rp-btn ${ver[q] ? 'activo' : ''}" data-cal="${q}" aria-pressed="${!!ver[q]}"><svg width="26" height="8" aria-hidden="true"><line x1="1" x2="25" y1="4" y2="4" stroke="${RP_CAL[q].color}" stroke-width="3" stroke-dasharray="${RP_CAL[q].trazo && (q === 'medio' ? '7 3' : '3 3')}"/></svg>${RP_CAL[q].signo} ${RP_CAL[q].txt} (${n[q]})</button>`).join('')}</div>
-                <div style="margin-top:14px">${rpCancha(L.filter(p => ver[p.q]).map(flecha).join(''))}</div>
+                <div class="rp-mapa ${['bien', 'medio', 'mal'].filter(q => !ver[q]).map(q => 'sin-' + q).join(' ')}" id="rpMapaPases" style="margin-top:14px">${rpCancha(L.map(flecha).join(''))}</div>
                 <p class="rp-nota" style="margin-top:12px"><b>Bien hecho:</b> le llegó limpio a un compañero. <b>Medio:</b> llegó, pero un rival la rozó en el camino o se la sacaron enseguida. <b>Mal hecho:</b> iba para un compañero y la agarró un rival o se fue.</p></div>
                 <div class="rp-bloque"><h3>Pases por jugador</h3><div style="margin-top:14px">${porJug || '<p class="rp-vacio">No hubo pases.</p>'}</div></div>
                 <div class="rp-bloque"><h3>Red de pases</h3><p class="rp-nota">Cada círculo está en la posición promedio del jugador. Cuanto más gruesa la línea, más pases se dieron entre ellos.</p>
@@ -3761,7 +3857,11 @@
                 <div class="rp-bloque"><h3>Cada jugador</h3><p class="rp-nota">Tocá uno para verlo en grande.</p>
                 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px">${rp.a.jugadores.filter(p => p.cuadros > 10 * RP_FPS).map(p => `<button data-calor="${rpEsc(p.clave)}" style="background:none;border:0;color:#fff;text-align:left;cursor:pointer;padding:0"><span class="rp-calor" style="display:block"><canvas data-mini="${rpEsc(p.clave)}"></canvas>${rpCancha('')}</span><span style="display:block;margin-top:8px;font-family:Poppins,sans-serif;font-size:.9rem;overflow-wrap:anywhere"><i class="rp-punto e${p.eq}" style="width:10px;height:10px;margin-right:8px"></i>${rpEsc(p.nombre)}</span></button>`).join('')}</div></div>`;
         }
-        function rpCalorEn(c, sel) {
+        function rpCalorEn(c, sel) { // cada mapa se calcula una sola vez
+            const L = rp.j.calores || (rp.j.calores = {}), m = L[sel] || (L[sel] = rpCalcularCalor(document.createElement('canvas'), sel));
+            c.width = m.width; c.height = m.height; c.getContext('2d').drawImage(m, 0, 0);
+        }
+        function rpCalcularCalor(c, sel) {
             const { j } = rp, g = j.geo, L = Math.max(...[1, 2].map(e => Math.abs(g.arcos[e].x))), W = L + 14, H = g.mh + 14;
             const w = 240, h = Math.round(w * H / W), M = new Float32Array(w * h);
             const suma = (X, Y) => { for (let i = 0; i < j.n; i += 2) if (j.s[i] === 1 && X[i] === X[i]) { const a = Math.floor((X[i] + W) / (2 * W) * w), b = Math.floor((Y[i] + H) / (2 * H) * h); if (a >= 0 && b >= 0 && a < w && b < h) M[b * w + a]++; } };
@@ -3779,10 +3879,19 @@
                 for (let q = 0; q < 4; q++) I.data[i * 4 + q] = A[q + 1] + (Z[q + 1] - A[q + 1]) * t;
             }
             x.putImageData(I, 0, 0);
+            return c;
+        }
+        function rpFundirCalor() { // funde del mapa anterior al nuevo
+            const c = rpEl('rpCalor'), v = document.createElement('canvas'); v.width = c.width; v.height = c.height; v.getContext('2d').drawImage(c, 0, 0);
+            c.parentElement.querySelectorAll('.vieja').forEach(e => e.remove());
+            rpCalorEn(c, rp.selCalor); v.className = 'vieja'; c.after(v);
+            const a = rpAnim(v, [{ opacity: 1 }, { opacity: 0 }], 420); rpAnim(c, [{ opacity: 0 }, { opacity: 1 }], 420);
+            if (a) a.onfinish = () => v.remove(); else v.remove();
         }
         function rpPintarCalor() {
             rpCalorEn(rpEl('rpCalor'), rp.selCalor);
-            rpEl('rpTab').querySelectorAll('[data-mini]').forEach(c => rpCalorEn(c, c.dataset.mini));
+            const L = [...rpEl('rpTab').querySelectorAll('[data-mini]')]; // de a uno por cuadro, para no trabar la animación
+            (function sigue() { const c = L.shift(); if (!c || !c.isConnected) return; rpCalorEn(c, c.dataset.mini); rpAnim(c, [{ opacity: 0 }, { opacity: 1 }], 320); requestAnimationFrame(sigue); })();
         }
 
         function rpTabTiros() {
@@ -3795,7 +3904,7 @@
             return `<div class="rp-bloque"><h3>Mapa de tiros</h3><p class="rp-nota">Desde dónde se pateó al arco. Tocá un tiro para verlo.</p>
                 <div class="rp-fila"><select id="rpSelTiro" aria-label="Filtrar tiros">${rpOpciones(sel, true)}</select></div>
                 <div class="rp-leyenda">${ley('gol')}${ley('arco')}${ley('afuera')}${[1, 2].map(e => `<span><i class="rp-punto e${e}"></i>${rpEsc(rpEquipo(e).nombre)}</span>`).join('')}</div>
-                ${rpCancha(marcas)}</div>`;
+                <div class="rp-mapa">${rpCancha(marcas)}</div></div>`;
         }
 
         /* ---------- Ediciones de la liga ---------- */
@@ -3830,12 +3939,13 @@
             const hoy = data.Calendario || [];
             agregar(configGlobal.nombre_menu_tabla || 'Edición actual', '', hoy, data.Equipos || [], equipo(id => buscarEquipo(id, dbLocal)), hoy.every(p => p.jugado === 'SI' || p.jugado === true));
             rpPartidos = grupos.flatMap(g => g.partidos);
+            const antes = cont.querySelector('details[open] .rp-ed-nombre'), abierta = antes && antes.textContent;
             if (!grupos.length) { cont.innerHTML = '<p class="rp-vacio">Todavía no hay partidos con replay cargado.</p>'; return; }
             let i = 0;
             cont.innerHTML = `<div class="rp-mosaico">${grupos.map(g => {
                 let jor = null; const c = g.campeon;
                 return `<details class="rp-edicion"><summary>
-                        ${c && c.escudo ? `<img class="rp-sello" src="${rpEsc(c.escudo)}" alt="">` : ''}
+                        ${c && c.escudo ? `<img loading="lazy" decoding="async" class="rp-sello" src="${rpEsc(c.escudo)}" alt="">` : ''}
                         <span class="rp-ed-nombre">${rpEsc(g.nombre)}</span>
                         <span class="rp-ed-datos">${g.fecha ? rpEsc(formatearFecha(g.fecha)) : ''}${c ? `${g.fecha ? '<br>' : ''}Campeón: <b>${rpEsc(c.nombre)}</b>` : ''}</span>
                         <span class="rp-ed-pie"><span>${g.partidos.length} ${g.partidos.length === 1 ? 'replay' : 'replays'}</span></span></summary>
@@ -3845,14 +3955,25 @@
                         return `${cab}<div class="rp-partido" data-fila="${i}"><div><span>${rpEsc(p.local.nombre)}</span>${esc(p.local)}</div><div class="score-box">${isNaN(p.gl) ? 'VS' : `${p.gl}-${p.gv}`}</div><div>${esc(p.visitante)}<span>${rpEsc(p.visitante.nombre)}</span></div><button class="rp-btn fuerte" data-partido="${i++}">▶ Ver replay</button></div>`;
                     }).join('')}</details>`;
             }).join('')}</div>`;
-            cont.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => {
-                if (!d.open) return;
-                cont.querySelectorAll('details[open]').forEach(o => { if (o !== d) o.open = false; });
-                const y = d.getBoundingClientRect().top; if (y < 0 || y > innerHeight * .6) d.scrollIntoView({ block: 'start' });
-            }));
+            if (abierta) { const d = [...cont.querySelectorAll('details')].find(e => e.querySelector('.rp-ed-nombre').textContent === abierta); if (d) d.open = true; }
+            rpMarcarLista();
+        }
+        // Abre o cierra un cuadro y desliza a los demás desde donde estaban.
+        function rpAlternar(d) {
+            const L = [...rpEl('rpEdiciones').querySelectorAll('.rp-edicion')], antes = L.map(c => c.getBoundingClientRect()), abrir = !d.open, otra = L.find(c => c.open && c !== d);
+            L.forEach(c => { c.getAnimations().forEach(a => a.cancel()); if (abrir) c.open = false; }); d.open = abrir; const fin = d.getBoundingClientRect();
+            L.forEach((c, i) => {
+                const a = antes[i], b = c.getBoundingClientRect(), t = `translate(${a.left - b.left}px, ${a.top - b.top}px)`;
+                if (c === d && abrir) rpAnim(c, [{ transform: t, clipPath: `inset(0 ${Math.max(0, b.width - a.width)}px ${Math.max(0, b.height - a.height)}px 0 round 16px)` }, { transform: 'none', clipPath: 'inset(0 0 0 0 round 16px)' }], 520);
+                else if (c === d || c === otra) rpAnim(c, [{ transform: t, opacity: .25 }, { transform: 'none', opacity: 1 }], 440);
+                else if (Math.abs(a.left - b.left) + Math.abs(a.top - b.top) > 1) rpAnim(c, [{ transform: t }, { transform: 'none' }], 480);
+            });
+            if (!abrir) return;
+            [...d.children].slice(1).forEach((f, i) => rpAnim(f, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], 380, 90 + Math.min(i, 12) * 28));
+if (fin.top < 0 || fin.top > innerHeight * .6) window.scrollTo({ top: scrollY + fin.top - 20, behavior: rpDesliz() });
         }
         function rpMarcarLista() {
-            document.querySelectorAll('#rpEdiciones [data-fila]').forEach(f => f.classList.toggle('viendo', rpPartidos[f.dataset.fila] === rp.info));
+            document.querySelectorAll('#rpEdiciones [data-fila]').forEach(f => f.classList.toggle('viendo', !!rp && rpPartidos[f.dataset.fila].url === rp.info.url));
         }
 
         /* ---------- Eventos ---------- */
@@ -3868,7 +3989,9 @@
                 let n = u.split('?')[0].split('/').pop(); try { n = decodeURIComponent(n); } catch (x) { }
                 rpAbrir(() => rpBajar(u), { titulo: n || 'Replay', archivo: n });
             });
+            document.body.appendChild(tip); // afuera de la sección, para que siga bien al mouse
             rpEl('rpEdiciones').addEventListener('click', e => {
+                const cab = e.target.closest('summary'); if (cab) { e.preventDefault(); rpAlternar(cab.parentElement); return; }
                 const b = e.target.closest('[data-partido]'); if (!b) return;
                 const p = rpPartidos[b.dataset.partido]; rpAbrir(() => rpBajar(p.url), p);
             });
@@ -3880,17 +4003,16 @@
                 else if (b = t('[data-opc]')) {
                     const o = b.dataset.opc; rpOpc[o] = !rpOpc[o]; b.classList.toggle('no', !rpOpc[o]); b.setAttribute('aria-pressed', rpOpc[o]);
                     b.textContent = b.textContent.split(':')[0] + ': ' + (rpOpc[o] ? 'sí' : 'no');
-                    if (rpAudio.salida) rpAudio.salida.gain.value = rpOpc.sonido ? 1 : 0;
+                    if (rpAudio.salida) rpAudio.salida.gain.setTargetAtTime(rpOpc.sonido ? 1 : 0, rpAudio.ctx.currentTime, .05);
                     try { localStorage.setItem('rpSonidos', JSON.stringify(rpOpc)); } catch (x) { }
                 }
-                else if (b = t('[data-vel]')) { rp.vel = RP_VEL[Math.max(0, Math.min(RP_VEL.length - 1, RP_VEL.indexOf(rp.vel) + +b.dataset.vel))]; rpEl('rpVel').textContent = rp.vel + 'x'; }
+                else if (b = t('[data-vel]')) { rp.vel = RP_VEL[Math.max(0, Math.min(RP_VEL.length - 1, RP_VEL.indexOf(rp.vel) + +b.dataset.vel))]; rpEl('rpVel').textContent = rp.vel + 'x'; rpAnim(rpEl('rpVel'), [{ transform: `translateY(${-6 * b.dataset.vel}px)`, opacity: .2 }, { transform: 'none', opacity: 1 }], 220); }
                 else if (t('#rpPantalla')) { const v = rpEl('rpVisor'); document.fullscreenElement ? document.exitFullscreen() : v.requestFullscreen ? v.requestFullscreen() : v.webkitRequestFullscreen && v.webkitRequestFullscreen(); }
-                else if (b = t('[data-tab]')) { rp.tab = b.dataset.tab; rpPintarTab(); }
+                else if (b = t('[data-tab]')) rpCambiarTab(b.dataset.tab);
                 else if (b = t('[data-ver]')) rpVer(+b.dataset.ver);
                 else if (b = t('[data-ir]')) { const s = +b.dataset.ir; let f = 0; while (f < rp.j.n - 1 && rp.j.t[f] < s) f++; rpVer(f + 2 * RP_FPS); }
-                else if (b = t('[data-cal]')) { rp.verCal[b.dataset.cal] = rp.verCal[b.dataset.cal] ? 0 : 1; rpPintarTab(); }
-                else if (b = t('[data-calor]')) { rp.selCalor = b.dataset.calor; rpPintarTab(); rpEl('rpTab').scrollIntoView({ block: 'start' }); }
-                else if (t('#rpCruzar')) { const f = rp.f, a = rp.andando; rpPausar(); rp.cruzado = !rp.cruzado; rpPintar(); rpIr(f); if (a) rpReproducir(); }
+                else if (b = t('[data-cal]')) { const q = b.dataset.cal, si = rp.verCal[q] = rp.verCal[q] ? 0 : 1; b.classList.toggle('activo', !!si); b.setAttribute('aria-pressed', !!si); rpEl('rpMapaPases').classList.toggle('sin-' + q, !si); }
+                else if (b = t('[data-calor]')) { rp.selCalor = b.dataset.calor; rpEl('rpSelCalor').value = rp.selCalor; rpFundirCalor(); rpEl('rpTab').scrollIntoView({ behavior: rpDesliz(), block: 'start' }); }
                 else if (t('#rpBajarBtn')) {
                     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rp.bytes], { type: 'application/octet-stream' }));
                     let n = rp.info.archivo || decodeURI(rp.info.url || '').split('?')[0].split('/').pop() || 'replay.hbr2';
@@ -3903,7 +4025,8 @@
             document.addEventListener('fullscreenchange', () => rpMedir());
             sec.addEventListener('change', e => {
                 const v = e.target.value, m = { rpSelPase: 'selPase', rpSelCalor: 'selCalor', rpSelTiro: 'selTiro' }[e.target.id];
-                if (m) { rp[m] = v; rpPintarTab(); rpEl(e.target.id).focus(); }
+                if (m === 'selCalor') { rp[m] = v; rpFundirCalor(); }
+                else if (m) { rp[m] = v; rpPintarTab(); rpEl(e.target.id).focus({ preventScroll: true }); rpEntrada(); }
                 else if (e.target.id === 'rpJuego') { rpPausar(); rp.selPase = rp.selCalor = rp.selTiro = null; rp.cruzado = null; rpMostrarJuego(+v); }
             });
             sec.addEventListener('keydown', e => {
