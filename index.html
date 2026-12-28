@@ -6,7 +6,7 @@
     <title>Liga FuxBall</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,700;1,400&family=Poppins:wght@400;500;600&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
     
     <!-- FAVICON DINÁMICO DESDE GOOGLE SHEETS -->
     <link rel="icon" id="dynamicFavicon" href="">
@@ -932,15 +932,39 @@
         .rp-aviso { background: rgba(255, 245, 0, 0.05); border: 1px solid rgba(255, 245, 0, 0.25); border-radius: 10px; padding: 10px 14px; font-size: 0.9rem; margin-bottom: 16px; }
         .rp-fila { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
-        .rp-visor { background: #030814; border: 1px solid var(--border-glow); border-radius: 14px; overflow: hidden; position: relative; }
-        .rp-visor canvas { display: block; width: 100%; cursor: pointer; }
-        .rp-visor:fullscreen { display: flex; flex-direction: column; border: 0; border-radius: 0; }
-        .rp-visor:fullscreen canvas { flex: 1; min-height: 0; object-fit: contain; }
-        .rp-controles { padding: 10px 14px 14px; }
-        .rp-tiempo { position: relative; height: 34px; }
-        .rp-tiempo input { position: absolute; left: 0; right: 0; top: 8px; width: 100%; margin: 0; accent-color: var(--neon-yellow); cursor: pointer; height: 18px; z-index: 1; }
-        .rp-tiempo i { position: absolute; top: 0; width: 4px; height: 10px; margin-left: -2px; border-radius: 2px; }
-        .rp-reloj { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1.2rem; font-variant-numeric: tabular-nums; margin-right: auto; padding-left: 6px; }
+        /* Visor con el aspecto de HaxBall */
+        .rp-visor { background: #2d343c; border-radius: 10px; overflow: hidden; color: #fff; }
+        .rp-visor, .rp-visor * { font-family: 'Open Sans', sans-serif; }
+        .rp-visor button:focus-visible, .rp-visor canvas:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+        .hb-tablero { display: flex; justify-content: space-between; align-items: center; width: 450px; max-width: 100%; margin: 0 auto; height: 38px; padding: 0 12px; }
+        .hb-tablero > div { display: flex; align-items: center; gap: 8px; }
+        .hb-tablero b, .hb-tablero > div > span { font: 900 20px 'Arial Black', 'Arial Bold', Gadget, sans-serif; font-variant-numeric: tabular-nums; }
+        .hb-tablero b { min-width: 24px; text-align: center; }
+        .hb-tablero i { width: 23px; height: 23px; border-radius: 5px; }
+        #rpCrono { letter-spacing: 2px; } #rpCrono.apura { animation: hb-apura .3s infinite alternate linear; }
+        @keyframes hb-apura { to { color: #ff8080; } }
+        #rpExtra { visibility: hidden; margin-right: 12px; } #rpExtra.si { visibility: visible; animation: hb-extra .4s linear; }
+        @keyframes hb-extra { from { opacity: 0; transform: translateY(-25px); } }
+        .hb-cancha { position: relative; }
+        .hb-cancha canvas { display: block; margin: 0 auto; cursor: pointer; }
+        .hb-saltar { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); }
+        .hb-btn { background: #244967; color: #fff; border: 0; border-radius: 5px; font-weight: 700; font-size: 15px; min-height: 26px; padding: 3px 12px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
+        .hb-btn:hover { background: #2f5e85; } .hb-btn.no { background: #3a3f44; color: #b5bdc4; }
+        .hb-medio { background: #1a2125; display: flex; gap: 12px; padding: 6px; height: 142px; }
+        .hb-chat { flex: 1; min-width: 0; overflow-y: auto; padding: 0 8px; font-size: 14px; line-height: 1.45; scrollbar-width: thin; scrollbar-color: #4b5a66 transparent; }
+        .hb-chat p { overflow-wrap: anywhere; } .hb-chat p.aviso { color: #8ed2ab; }
+        .hb-lado { display: flex; flex-direction: column; gap: 6px; width: 180px; flex-shrink: 0; }
+        .hb-lado .hb-btn { font-size: 13.5px; }
+        .hb-controles { background: #000; display: flex; align-items: center; gap: 8px; padding: 8px; }
+        .hb-controles .hb-btn { min-width: 38px; }
+        .hb-vel { min-width: 42px; text-align: center; font-size: 14px; } .hb-reloj { min-width: 46px; text-align: center; font-size: 14px; font-variant-numeric: tabular-nums; }
+        .hb-tiempo { position: relative; flex: 1; height: 26px; min-width: 60px; }
+        .hb-tiempo input { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 26px; margin: 0; cursor: pointer; background: linear-gradient(90deg, #8a8a8a var(--va, 0%), #3b3b3b var(--va, 0%)) center / 100% 6px no-repeat; }
+        .hb-tiempo input::-webkit-slider-thumb { -webkit-appearance: none; width: 4px; height: 14px; background: #fff; border-radius: 2px; }
+        .hb-tiempo input::-moz-range-thumb { width: 4px; height: 14px; background: #fff; border: 0; border-radius: 2px; }
+        .hb-tiempo i { position: absolute; top: 10px; width: 2px; height: 6px; pointer-events: none; }
+        .rp-visor:fullscreen { display: flex; flex-direction: column; border-radius: 0; }
+        .rp-visor:fullscreen .hb-cancha { flex: 1; display: flex; flex-direction: column; justify-content: center; }
 
         .rp-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 26px 0 22px; background: rgba(10, 20, 44, 0.5); padding: 6px; border-radius: 12px; border: 1px solid var(--border-glow); }
         .rp-tabs button { flex: 1 1 auto; background: transparent; border: 0; color: var(--text-muted); padding: 11px 14px; font-weight: 700; font-size: 1.05rem; border-radius: 8px; cursor: pointer; text-transform: uppercase; }
@@ -992,15 +1016,22 @@
         .rp-tip { position: fixed; z-index: 1500; pointer-events: none; background: #050b18; border: 1px solid var(--cyber-blue); border-radius: 8px; padding: 7px 11px; font-size: 0.85rem; max-width: 260px; white-space: pre-line; box-shadow: 0 8px 20px rgba(0, 0, 0, .6); }
         .rp-vacio { color: var(--text-muted); padding: 24px 0; }
 
-        .rp-edicion { border: 1px solid var(--border-glow); border-radius: 14px; background: rgba(10, 20, 44, 0.35); }
-        .rp-edicion + .rp-edicion { margin-top: 14px; }
-        .rp-edicion summary { cursor: pointer; padding: 18px 22px; font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1.35rem; display: flex; justify-content: space-between; align-items: center; gap: 12px; list-style: none; }
+        .rp-mosaico { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; grid-auto-flow: dense; }
+        .rp-edicion { border: 1px solid var(--border-glow); border-radius: 16px; background: rgba(16, 29, 61, 0.55); overflow: hidden; transition: border-color .2s; scroll-margin-top: 20px; }
+        .rp-edicion:hover, .rp-edicion[open] { border-color: var(--cyber-blue); }
+        .rp-edicion[open] { grid-column: 1 / -1; }
+        .rp-edicion summary { position: relative; overflow: hidden; cursor: pointer; list-style: none; min-height: 210px; padding: 24px 26px; display: flex; flex-direction: column; gap: 8px; }
+        .rp-edicion[open] summary { min-height: 150px; border-bottom: 1px solid var(--border-glow); }
         .rp-edicion summary::-webkit-details-marker { display: none; }
-        .rp-edicion summary small { color: var(--text-muted); font-family: 'Poppins', sans-serif; font-weight: 400; font-size: 0.85rem; }
-        .rp-edicion summary::after { content: '▼'; font-size: .8rem; color: var(--text-muted); transition: transform .25s; }
-        .rp-edicion[open] summary { color: var(--neon-yellow); border-bottom: 1px solid var(--border-glow); }
-        .rp-edicion[open] summary::after { transform: rotate(180deg); }
-        .rp-edicion summary > span { flex: 1; }
+        .rp-edicion summary > span { position: relative; z-index: 2; }
+        .rp-sello { position: absolute; right: -14px; top: -34px; width: 210px; height: 210px; object-fit: contain; opacity: .2; transform: rotate(20deg); pointer-events: none; z-index: 1; transition: opacity .25s; }
+        .rp-edicion:hover .rp-sello { opacity: .32; }
+        .rp-ed-nombre { font-family: 'Rajdhani', sans-serif; font-weight: 800; font-size: 2rem; line-height: 1.1; }
+        .rp-edicion[open] .rp-ed-nombre { color: var(--neon-yellow); }
+        .rp-ed-datos { color: var(--text-muted); font-size: .92rem; line-height: 1.6; } .rp-ed-datos b { color: #fff; font-weight: 600; }
+        .rp-ed-pie { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: .95rem; }
+        .rp-ed-pie::after { content: '▼'; font-size: .8rem; color: var(--text-muted); transition: transform .25s; }
+        .rp-edicion[open] .rp-ed-pie::after { transform: rotate(180deg); }
         .rp-fecha { padding: 14px 22px 4px; font-family: 'Rajdhani', sans-serif; font-weight: 700; color: var(--text-muted); }
         .rp-partido { display: grid; grid-template-columns: 1fr auto 1fr auto; align-items: center; gap: 14px; padding: 12px 22px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); font-weight: 600; font-size: 0.95rem; }
         .rp-partido:last-child { border-bottom: 0; }
@@ -1018,7 +1049,12 @@
             .nav-item { flex-shrink: 0; }
         }
         @media (max-width: 860px) {
-            .rp-dos { grid-template-columns: minmax(0, 1fr); }
+            .rp-dos, .rp-mosaico { grid-template-columns: minmax(0, 1fr); }
+            .rp-edicion summary { min-height: 170px; }
+            .hb-medio { height: auto; flex-direction: column; } .hb-chat { height: 110px; flex: none; }
+            .hb-lado { width: auto; flex-direction: row; flex-wrap: wrap; } .hb-lado .hb-btn { flex: 1 1 40%; min-height: 34px; }
+            .hb-controles { flex-wrap: wrap; } .hb-controles .hb-btn { min-height: 34px; } .hb-tiempo { flex-basis: 100%; order: 9; }
+            .hb-tablero b, .hb-tablero > div > span { font-size: 16px; } #rpExtra { margin-right: 4px; }
             .rp-wrap { padding: 0 12px; }
             .rp-wrap .panel-esports { padding: 22px 14px; }
             .rp-marcador { gap: 10px; }
@@ -2849,13 +2885,18 @@
             return {
                 nombre: st.name, tipo: st.bgType, color: rpHex(st.bgColor),
                 mw: st.bgWidth || Math.abs(arcoDe(2).x) || st.width, mh: st.bgHeight || st.height,
-                circulo: st.bgKickOffRadius || 0, esquina: st.bgCornerRadius || 0,
+                circulo: st.bgKickOffRadius || 0, esquina: st.bgCornerRadius || 0, lineaGol: st.bgGoalLine || 0,
+                bw: st.bgWidth, bh: st.bgHeight, w: st.width, h: st.height, vistaMax: st.maxViewWidth || 0,
+                juntas: st.joints.filter(u => u.color >= 0 && u.d0 < st.discs.length && u.d1 < st.discs.length).map(u => ({ a: u.d0, b: u.d1, color: rpHex(u.color) })),
                 arcos: { 1: arcoDe(1), 2: arcoDe(2) },
                 lineas: st.segments.filter(s => s.vis).map(s => ({ x0: s.v0.pos.x, y0: s.v0.pos.y, x1: s.v1.pos.x, y1: s.v1.pos.y, c: s.curveF, color: rpHex(s.color) }))
             };
         }
 
         /* Lee los bytes del replay y devuelve los partidos que contiene. */
+        // Los mismos avisos en verde que muestra HaxBall en el chat.
+        const rpPor = p => p ? ' by ' + p.name : '';
+
         async function rpSimular(bytes, api, avisar) {
             if (bytes.length < 12 || String.fromCharCode(...bytes.subarray(0, 4)) !== 'HBR2') {
                 const web = String.fromCharCode(...bytes.subarray(0, 200)).trim().startsWith('<');
@@ -2865,13 +2906,32 @@
             let paso = null, fin = false, lector, total = 0;
             let actual = null, refJuego = null;
             const juegos = [];
+            let previos = []; // chat de la sala antes de que arranque el partido
+            const nombre = id => lector.state.getPlayer(id);
+            const momento = () => { const u = actual.pausas[actual.pausas.length - 1]; return { f: actual.n, p: u && u.f === actual.n ? u.c.length : 0 }; };
+            const decir = m => { abrir(); if (actual) actual.chat.push({ ...momento(), ...m }); else { previos.push({ f: -1, p: 0, ...m }); if (previos.length > 60) previos.shift(); } };
+            const aviso = txt => decir({ txt, aviso: true });
+            const sonar = q => { abrir(); if (actual) actual.sonidos.push({ ...momento(), q }); };
             const evento = (tipo, id) => {
                 if (!actual) return;
                 const j = lector.state.getPlayer(id);
                 if (j && j.team && (j.team.id === 1 || j.team.id === 2)) actual.ev.push({ f: actual.n, tipo, id, eq: j.team.id });
             };
             lector = api.Replay.read(bytes, {
-                onPlayerBallKick: id => { abrir(); evento('K', id); },
+                onPlayerBallKick: id => { abrir(); evento('K', id); sonar('kick'); },
+                onTeamGoal: eq => { sonar('goal'); if (actual) actual.textos.push({ f: actual.n, q: eq === 1 ? 'golRojo' : 'golAzul' }); },
+                onGameEnd: eq => { abrir(); if (actual) actual.textos.push({ f: actual.n, q: eq === 1 ? 'ganaRojo' : 'ganaAzul' }); aviso((eq === 1 ? 'Red' : 'Blue') + ' team won the match'); },
+                onTimeIsUp: () => { abrir(); if (actual) actual.textos.push({ f: actual.n, q: 'tiempo' }); },
+                onPlayerChat: (id, txt) => { const p = nombre(id); decir({ txt: (p ? p.name : '?') + ': ' + txt }); sonar('chat'); },
+                onAnnouncement: (txt, color, estilo, sonido) => { decir({ txt, color: color >= 0 ? rpHex(color) : '', estilo }); if (sonido === 1) sonar('chat'); else if (sonido === 2) sonar('highlight'); },
+                onPlayerJoin: p => { aviso(p.name + ' has joined'); sonar('join'); },
+                onPlayerLeave: (p, motivo, ban, por) => { aviso(p.name + (motivo == null ? ' has left' : ' was ' + (ban ? 'banned' : 'kicked') + rpPor(nombre(por)) + (motivo ? ' (' + motivo + ')' : ''))); sonar('leave'); },
+                onPlayerTeamChange: (id, eq, por) => { const p = nombre(id); if (p) aviso(p.name + ' was moved to ' + ['Spectators', 'Red', 'Blue'][eq] + rpPor(nombre(por))); },
+                onGameStart: por => aviso('Game started' + rpPor(nombre(por))),
+                onGameStop: por => { if (nombre(por)) aviso('Game stopped' + rpPor(nombre(por))); },
+                onGamePauseChange: (si, por) => { if (si) aviso('Game paused' + rpPor(nombre(por))); },
+                onStadiumChange: (st, por) => { if (st.isCustom) aviso('Stadium "' + st.name + '" loaded' + rpPor(nombre(por))); },
+                onPlayerChatIndicatorChange: (id, v) => { abrir(); if (actual) actual.burbujas.push({ ...momento(), id, v }); },
                 onCollisionDiscVsDisc: (d1, p1, d2, p2) => {
                     abrir();
                     if (d1 === 0 && p2 != null) evento('C', p2);
@@ -2892,12 +2952,13 @@
                 actual = {
                     n: 0, cap, geo: rpGeometria(lector.state.stadium), limite: g.timeLimit,
                     t: F(), s: new Uint8Array(cap), gr: new Uint8Array(cap), ga: new Uint8Array(cap),
-                    bx: F(), by: F(), vx: F(), vy: F(), pelota: [], jugadores: [], idx: {}, ev: [],
-                    inicial: [g.redScore, g.blueScore], tInicial: g.timeElapsed, discos: [], colores: {}
+                    bx: F(), by: F(), vx: F(), vy: F(), pausas: [], chat: previos, sonidos: [], textos: [], burbujas: [], jugadores: [], idx: {}, ev: [],
+                    inicial: [g.redScore, g.blueScore], tInicial: g.timeElapsed, discos: [], colores: { 1: [], 2: [] }
                 };
+                previos = [];
                 const ds = g.physicsState.discs;
-                for (let i = 1; i < ds.length; i++) if (ds[i].playerId == null) {
-                    actual.discos.push({ i, r: ds[i].radius, color: rpHex(ds[i].color), oculto: (ds[i].color | 0) === -1, x: ds[i].pos.x, y: ds[i].pos.y, px: null, py: null });
+                for (let i = 0; i < ds.length; i++) if (ds[i].playerId == null) {
+                    actual.discos.push({ i, est: [], x: ds[i].pos.x, y: ds[i].pos.y, px: null, py: null });
                 }
             }
             function cerrar() {
@@ -2907,15 +2968,23 @@
             function anotar() {
                 abrir();
                 const g = refJuego, a = actual;
-                if (!a || g.pauseGameTickCounter > 0 || a.n >= a.cap) return;
-                const n = a.n, ds = g.physicsState.discs, b = ds[0];
+                if (!a || a.n >= a.cap) return;
+                const n = a.n;
+                if (g.pauseGameTickCounter > 0) { // la pausa se guarda aparte, para no ensuciar las estadísticas
+                    let u = a.pausas[a.pausas.length - 1];
+                    if (!u || u.f !== n) a.pausas.push(u = { f: n, c: [] });
+                    u.c.push(g.pauseGameTickCounter);
+                    return;
+                }
+                const ds = g.physicsState.discs, b = ds[0];
                 a.t[n] = g.timeElapsed; a.s[n] = g.state; a.gr[n] = g.redScore; a.ga[n] = g.blueScore;
                 a.bx[n] = b.pos.x; a.by[n] = b.pos.y; a.vx[n] = b.speed.x; a.vy[n] = b.speed.y;
-                const ult = a.pelota[a.pelota.length - 1];
-                if (!ult || ult.c !== b.color || ult.r !== b.radius) a.pelota.push({ f: n, c: b.color, r: b.radius, color: rpHex(b.color) });
                 for (const d of a.discos) {
-                    const p = ds[d.i] && ds[d.i].pos;
+                    const o = ds[d.i], p = o && o.pos;
                     if (!p) continue;
+                    const e = d.est[d.est.length - 1];
+                    if (!e || e.c !== o.color || e.r !== o.radius) d.est.push({ f: n, c: o.color, r: o.radius, color: rpHex(o.color), oculto: (o.color | 0) === -1 });
+                    if (d.i === 0) continue;
                     if (!d.px && (Math.abs(p.x - d.x) > .01 || Math.abs(p.y - d.y) > .01)) { d.px = new Float32Array(a.cap).fill(d.x); d.py = new Float32Array(a.cap).fill(d.y); }
                     if (d.px) { d.px[n] = p.x; d.py[n] = p.y; }
                 }
@@ -2924,16 +2993,19 @@
                     const clave = j.id + '_' + j.team.id;
                     let r = a.idx[clave];
                     if (!r) {
-                        r = a.idx[clave] = { id: j.id, eq: j.team.id, nombre: j.name, x: new Float32Array(a.cap).fill(NaN), y: new Float32Array(a.cap).fill(NaN), k: new Uint8Array(a.cap), radio: j.disc.radius };
+                        r = a.idx[clave] = { id: j.id, eq: j.team.id, nombre: j.name, x: new Float32Array(a.cap).fill(NaN), y: new Float32Array(a.cap).fill(NaN), k: new Uint8Array(a.cap), av: [], radio: j.disc.radius };
                         a.jugadores.push(r);
                     }
-                    r.nombre = j.name; r.avatar = j.headlessAvatar || j.avatar || String(j.avatarNumber ?? '');
-                    r.x[n] = j.disc.pos.x; r.y[n] = j.disc.pos.y; r.k[n] = (j.input & 16) ? 1 : 0;
+                    r.nombre = j.name;
+                    const av = j.headlessAvatar ?? j.avatar ?? String(j.avatarNumber ?? ''), ua = r.av[r.av.length - 1];
+                    if (!ua || ua.txt !== av) r.av.push({ f: n, txt: av });
+                    r.x[n] = j.disc.pos.x; r.y[n] = j.disc.pos.y; r.k[n] = (j.isKicking && j.kickRateMinTickCounter <= 0 && j.kickRateMaxTickCounter >= 0) ? 1 : 0;
                 }
-                if (n % 60 === 0) for (const e of [1, 2]) {
-                    const c = lector.state.teamColors[e];
-                    if (c && c.inner && c.inner.length) a.colores[e] = { angulo: c.angle, texto: rpHex(c.text), franjas: c.inner.map(rpHex) };
-                    else a.colores[e] = { angulo: 0, texto: '#ffffff', franjas: [e === 1 ? '#e56e56' : '#5689e5'] };
+                if (n % 15 === 0) for (const e of [1, 2]) {
+                    const c = lector.state.teamColors[e], hay = c && c.inner && c.inner.length;
+                    const v = { angulo: hay ? c.angle : 0, texto: hay ? rpHex(c.text) : '#ffffff', franjas: hay ? c.inner.map(rpHex) : [e === 1 ? '#e56e56' : '#5689e5'] };
+                    const L = a.colores[e], u = L[L.length - 1], id = JSON.stringify(v);
+                    if (!u || u.id !== id) L.push({ f: n, id, ...v });
                 }
                 a.n++;
             }
@@ -3183,7 +3255,7 @@
 
         async function rpAbrir(obtener, info) {
             const turno = ++rpCarga;
-            rpPausar();
+            rpPausar(); rpAudio.iniciar(); rpTexturas();
             rpEstado('Cargando replay...', false, .03);
             try {
                 const [bytes, api] = await Promise.all([obtener(), rpPreparar()]);
@@ -3195,7 +3267,7 @@
                 rpEstado('');
                 rp = { info, juegos, bytes, tab: 'resumen', vel: 1 };
                 rpMostrarJuego(mayor);
-                rpMarcarLista();
+                rpMarcarLista(); rpReproducir();
                 rpEl('rpAnalisis').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
             } catch (e) {
                 if (turno !== rpCarga) return;
@@ -3210,7 +3282,7 @@
             const j = rp.juegos[i];
             rp.i = i; rp.j = j;
             rp.a = j.analisis || (j.analisis = rpAnalizar(j));
-            rp.f = 0; rp.andando = false;
+            rp.f = 0; rp.andando = false; rp.pausa = null; rp.enPausa = 0; rp.pasoPausa = -1;
             // ¿Quién fue rojo? Se deduce comparando el resultado del replay con el de la planilla.
             const inf = rp.info, e = rp.a.eq;
             if (rp.cruzado == null) rp.cruzado = !!(inf.local && e[1].goles === inf.gv && e[2].goles === inf.gl && inf.gl !== inf.gv);
@@ -3224,7 +3296,7 @@
         const rpJug = clave => (rp.a.jugadores.find(p => p.clave === clave) || { nombre: clave ? clave.slice(2) : 'Desconocido', eq: 1 });
 
         function rpPintar() {
-            const { j, a, info } = rp, q = [1, 2].map(rpEquipo), dur = j.t[j.n - 1];
+            const { j, a, info } = rp, q = [1, 2].map(rpEquipo);
             const logo = t => t.escudo ? `<img src="${rpEsc(t.escudo)}" alt="">` : '';
             const avisos = [];
             if (j.inicial[0] + j.inicial[1] > 0) avisos.push(`La grabación empieza con el partido ${j.inicial[0]}-${j.inicial[1]}: lo que pasó antes no está en el replay.`);
@@ -3237,7 +3309,7 @@
             s.innerHTML = `
                 <div class="rp-marcador">
                     <div class="rp-equipo uno"><span>${rpEsc(q[0].nombre)}</span>${logo(q[0])}<i class="rp-punto e1" title="Rojo"></i></div>
-                    <div class="rp-resultado"><b id="rpResultado">${a.eq[1].goles} - ${a.eq[2].goles}</b><small>${rpEsc(info.titulo)}</small></div>
+                    <div class="rp-resultado"><b>${a.eq[1].goles} - ${a.eq[2].goles}</b><small>${rpEsc(info.titulo)}</small></div>
                     <div class="rp-equipo dos"><i class="rp-punto e2" title="Azul"></i>${logo(q[1])}<span>${rpEsc(q[1].nombre)}</span></div>
                 </div>
                 ${avisos.map(t => `<div class="rp-aviso">${rpEsc(t)}</div>`).join('')}
@@ -3247,19 +3319,16 @@
                     <button class="rp-btn" id="rpBajarBtn">Descargar replay</button>
                 </div>
                 <div class="rp-visor" id="rpVisor">
-                    <canvas id="rpCanvas" tabindex="0" aria-label="Reproductor del partido. Espacio para pausar, flechas para adelantar o atrasar."></canvas>
-                    <div class="rp-controles">
-                        <div class="rp-tiempo">
-                            ${a.goles.map(g => `<i style="left:calc(8px + (100% - 16px) * ${g.f / j.n});background:${RP_COLOR[g.eq]}"></i>`).join('')}
-                            <input type="range" id="rpBarra" min="0" max="${j.n - 1}" value="0" step="1" aria-label="Momento del partido">
-                        </div>
-                        <div class="rp-fila">
-                            <button class="rp-btn fuerte" id="rpPlay" style="min-width: 118px;">▶ Reproducir</button>
-                            <button class="rp-btn" data-salto="-5" aria-label="Atrasar 5 segundos">−5 s</button>
-                            <button class="rp-btn" data-salto="5" aria-label="Adelantar 5 segundos">+5 s</button>
-                            <span class="rp-reloj" id="rpReloj">0:00 / ${rpMin(dur)}</span>
-                            ${[.5, 1, 2, 4].map(v => `<button class="rp-btn ${v === rp.vel ? 'activo' : ''}" data-vel="${v}" aria-label="Velocidad ${v}">${v}x</button>`).join('')}
-                            <button class="rp-btn" id="rpPantalla">Pantalla completa</button>
+                    <div class="hb-tablero" id="rpTablero"><div><i style="background:#e56e56"></i><b id="rpGR">0</b><span>-</span><b id="rpGA">0</b><i style="background:#5689e5"></i></div><div><span id="rpExtra">OVERTIME!</span><b id="rpCrono">00:00</b></div></div>
+                    <div class="hb-cancha"><canvas id="rpCanvas" tabindex="0" aria-label="Reproductor del partido. Espacio para pausar, flechas para adelantar o atrasar 5 segundos."></canvas><button class="hb-btn hb-saltar" id="rpSaltarPausa" hidden></button></div>
+                    <div class="hb-abajo" id="rpAbajo">
+                        <div class="hb-medio"><div class="hb-chat" id="rpChat" tabindex="0" aria-label="Chat de la sala"></div>
+                            <div class="hb-lado">${[['sonido', 'Sonido'], ['tribuna', 'Tribuna'], ['chat', 'Sonido del chat']].map(o => `<button class="hb-btn ${rpOpc[o[0]] ? '' : 'no'}" data-opc="${o[0]}" aria-pressed="${!!rpOpc[o[0]]}">${o[1]}: ${rpOpc[o[0]] ? 'sí' : 'no'}</button>`).join('')}<button class="hb-btn" id="rpPantalla">Pantalla completa</button></div></div>
+                        <div class="hb-controles">
+                            <button class="hb-btn" id="rpInicio" aria-label="Volver al inicio">${RP_ICO.inicio}</button><button class="hb-btn" id="rpPlay" aria-label="Reproducir">${RP_ICO.play}</button>
+                            <span class="hb-vel" id="rpVel">${rp.vel}x</span><button class="hb-btn" data-vel="-1" aria-label="Más lento">-</button><button class="hb-btn" data-vel="1" aria-label="Más rápido">+</button>
+                            <span class="hb-reloj" id="rpReloj">0:00</span>
+                            <div class="hb-tiempo"><input type="range" id="rpBarra" min="0" max="${j.n - 1}" value="0" step="1" aria-label="Momento del partido">${a.goles.map(g => `<i style="left:${100 * g.f / j.n}%;background:${g.eq === 1 ? '#e56e56' : '#5689e5'}"></i>`).join('')}</div>
                         </div>
                     </div>
                 </div>
@@ -3271,105 +3340,323 @@
             rpPintarTab();
         }
 
-        /* ---------- Reproductor ---------- */
-        function rpPrepararCanvas() {
-            const g = rp.j.geo, c = rpEl('rpCanvas');
-            const fondo = Math.max(...[1, 2].map(e => Math.abs(g.arcos[e].x)));
-            const ancho = Math.max(g.mw, fondo) + 45, alto = g.mh + 40;
-            rp.vista = { ancho, alto };
-            const px = Math.min(1600, Math.max(900, Math.round(c.clientWidth * (window.devicePixelRatio || 1))));
-            c.width = px; c.height = Math.round(px * alto / ancho);
-            const f = document.createElement('canvas'); f.width = c.width; f.height = c.height;
-            const x = f.getContext('2d'), z = c.width / (2 * ancho);
-            x.fillStyle = g.color; x.fillRect(0, 0, f.width, f.height);
-            x.setTransform(z, 0, 0, z, c.width / 2, c.height / 2);
-            if (g.tipo === 1) {
-                x.save(); x.beginPath(); x.rect(-g.mw, -g.mh, 2 * g.mw, 2 * g.mh); x.clip();
-                x.fillStyle = 'rgba(255,255,255,.05)';
-                for (let i = -g.mw; i < g.mw; i += 120) x.fillRect(i, -g.mh, 60, 2 * g.mh);
-                x.restore();
-            }
-            if (g.tipo === 1 || g.tipo === 2) {
-                x.strokeStyle = g.tipo === 1 ? '#c7e6bd' : '#e9cc6e'; x.lineWidth = 3;
-                x.strokeRect(-g.mw, -g.mh, 2 * g.mw, 2 * g.mh);
-                x.beginPath(); x.moveTo(0, -g.mh); x.lineTo(0, g.mh); x.stroke();
-                if (g.circulo) { x.beginPath(); x.arc(0, 0, g.circulo, 0, 7); x.stroke(); }
-            }
-            x.lineWidth = 3;
-            g.lineas.forEach(l => {
-                x.strokeStyle = l.color; x.beginPath();
-                if (!isFinite(l.c) || l.c === 0 && l.x0 === l.x1 && l.y0 === l.y1) { x.moveTo(l.x0, l.y0); x.lineTo(l.x1, l.y1); }
-                else {
-                    const mx = (l.x1 - l.x0) / 2, my = (l.y1 - l.y0) / 2, cx = l.x0 + mx - my * l.c, cy = l.y0 + my + mx * l.c;
-                    x.arc(cx, cy, Math.hypot(l.x0 - cx, l.y0 - cy), Math.atan2(l.y0 - cy, l.x0 - cx), Math.atan2(l.y1 - cy, l.x1 - cx));
+        /* ---------- Reproductor ----------
+           Copia cómo dibuja y suena el visor oficial de HaxBall (dibujado original de basro,
+           publicado con licencia MIT en node-haxball; las texturas y los sonidos salen de ahí). */
+        const RP_ARCH = 'gh/wxyz-abcd/node-haxball@4d4b88f1e5e25d484d27819ee6a4699720bda164/examples_web/src/';
+        const RP_VEL = [.5, .75, 1, 2, 3];
+        const rpFuente = "900 70px 'Arial Black','Arial Bold',Gadget,sans-serif";
+        const rpEnF = (l, f) => { let r = l[0]; for (const e of l) if (e.f <= f) r = e; else break; return r; };
+        const rpClaveT = m => m.f * 1e6 + m.p;
+        const rpAhora = () => rp.pausa ? rp.pausa.f * 1e6 + Math.floor(rp.enPausa) : Math.floor(rp.f) * 1e6 + (rp.pasoPausa === Math.floor(rp.f) ? 999999 : 0);
+
+        const rpOpc = { sonido: true, tribuna: true, chat: true };
+        try { Object.assign(rpOpc, JSON.parse(localStorage.getItem('rpSonidos') || '{}')); } catch (e) { }
+
+        let rpImgs = null;
+        function rpTexturas() {
+            const una = n => new Promise(ok => {
+                const probar = (bases) => { if (!bases.length) return ok(null); const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = () => probar(bases.slice(1)); i.src = bases[0] + 'images/' + n + '.png'; };
+                probar(rpBases());
+            });
+            return rpImgs || (rpImgs = Promise.all(['grass', 'concrete', 'concrete2', 'typing'].map(una)).then(([cesped, piso, borde, escribe]) => {
+                if (!cesped || !piso || !borde) rpImgs = null; // para reintentar la próxima vez
+                return { cesped, piso, borde, escribe };
+            }));
+        }
+        const rpBases = () => ['https://cdn.jsdelivr.net/' + RP_ARCH, 'https://raw.githubusercontent.com/' + RP_ARCH.replace('gh/', '').replace('@', '/')];
+
+        const rpAudio = {
+            ctx: null, salida: null, buf: {}, vol: 0, meta: 0, resto: 0, acum: 0,
+            iniciar() { // tiene que salir de un clic, si no el navegador lo bloquea
+                try {
+                    if (!this.ctx) {
+                        const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+                        this.ctx = new C(); this.salida = this.ctx.createGain(); this.salida.connect(this.ctx.destination);
+                        this.salida.gain.value = rpOpc.sonido ? 1 : 0;
+                        ['kick.ogg', 'goal.ogg', 'crowd.ogg', 'chat.ogg', 'highlight.wav', 'join.ogg', 'leave.ogg'].forEach(async n => {
+                            for (const b of rpBases()) try {
+                                const r = await fetch(b + 'sounds/' + n); if (!r.ok) continue;
+                                this.buf[n.split('.')[0]] = await this.ctx.decodeAudioData(await r.arrayBuffer());
+                                if (n === 'crowd.ogg') { // la tribuna suena siempre en bucle: lo que cambia es el volumen
+                                    this.gTrib = this.ctx.createGain(); this.gTrib.gain.value = 0; this.gTrib.connect(this.salida);
+                                    const s = this.ctx.createBufferSource(); s.buffer = this.buf.crowd; s.loop = true; s.connect(this.gTrib); s.start();
+                                }
+                                return;
+                            } catch (e) { }
+                        });
+                    }
+                    this.ctx.resume();
+                } catch (e) { }
+            },
+            tocar(n) {
+                if (!this.ctx || !this.buf[n] || !rpOpc.sonido) return;
+                if (!rpOpc.chat && (n === 'chat' || n === 'highlight')) return;
+                const s = this.ctx.createBufferSource(); s.buffer = this.buf[n]; s.connect(this.salida); s.start();
+            },
+            alentar(v) { this.meta = v; this.resto = 1000 / 6; },
+            // Mismas cuentas que HaxBall: a pleno en el gol, a 0.3 cuando un equipo queda mano a mano.
+            tribuna(ms, i) {
+                const j = rp.j, bx = j.bx[i], by = j.by[i];
+                if (!rp.pausa) {
+                    if (j.s[i] === 2) this.alentar(1);
+                    else if (j.s[i] === 1) {
+                        let ultR = null, ultA = null, cR = null, cA = null, dR = 0, dA = 0;
+                        for (const p of j.jugadores) {
+                            const x = p.x[i]; if (x !== x) continue;
+                            const d = (x - bx) ** 2 + (p.y[i] - by) ** 2;
+                            if (p.eq === 1) { if (ultR === null || x > ultR) ultR = x; if (cR === null || d < dR) { cR = x; dR = d; } }
+                            else { if (ultA === null || x > ultA) ultA = x; if (cA === null || d < dA) { cA = x; dA = d; } }
+                        }
+                        if (ultR !== null && ultA !== null) {
+                            if (cR > ultA && bx > ultA && bx > 20) this.alentar(.3);
+                            if (cA < ultR && bx < ultR && bx < -20) this.alentar(.3);
+                        }
+                    }
                 }
+                for (this.acum += ms; this.acum >= 17; this.acum -= 17) {
+                    this.vol += (this.meta - this.vol) * .025; this.resto -= 17;
+                    if (this.resto <= 0) this.resto = this.meta = 0;
+                }
+                if (this.gTrib) this.gTrib.gain.value = rpOpc.tribuna ? this.vol : 0;
+            },
+            callar() { this.vol = this.meta = this.resto = 0; if (this.gTrib) this.gTrib.gain.setTargetAtTime(0, this.ctx.currentTime, .08); }
+        };
+
+        /* Curvas y carteles de HaxBall: entran por un lado, frenan en el medio y salen por el otro. */
+        function rpCurva(v, x) {
+            const n = v.length - 1;
+            if (x <= v[0]) return v[1]; if (x >= v[n]) return v[n - 2];
+            let k = 0; while (x > v[k + 5]) k += 5;
+            const t = (x - v[k]) / (v[k + 5] - v[k]), c = t * t, q = c * t;
+            return (2 * q - 3 * c + 1) * v[k + 1] + (q - 2 * c + t) * v[k + 2] + (3 * c - 2 * q) * v[k + 3] + (q - c) * v[k + 4];
+        }
+        const RP_ALFA = [0, 0, 2, 1, 0, .35, 1, 0, 1, 0, .7, 1, 0, 0, 0, 1], RP_LADO = [0, -1, 3, 0, 0, .35, 0, 0, 0, 0, .65, 0, 0, 1, 3, 1];
+        const RP_CARTEL = {
+            golRojo: ['#e56e56', 'Red', 'Scores!'], golAzul: ['#098bc3', 'Blue', 'Scores!'], ganaRojo: ['#e56e56', 'Red is', 'Victorious!'],
+            ganaAzul: ['#098bc3', 'Blue is', 'Victorious!'], tiempo: ['#ffffff', 'Time is', 'Up!'], pausa: ['#ffffff', 'Game', 'Paused']
+        };
+        const rpCarteles = {};
+        function rpCartel(q) {
+            if (rpCarteles[q]) return rpCarteles[q];
+            const [color, ...lineas] = RP_CARTEL[q];
+            return rpCarteles[q] = lineas.map(t => {
+                const c = document.createElement('canvas'), x = c.getContext('2d'); x.font = rpFuente;
+                c.width = Math.ceil(x.measureText(t).width) + 7; c.height = 90;
+                x.font = rpFuente; x.textAlign = 'left'; x.textBaseline = 'middle';
+                x.fillStyle = 'black'; x.fillText(t, 7, 52); x.fillStyle = color; x.fillText(t, 0, 45);
+                return c;
+            });
+        }
+        const RP_DUR = (2.31 + .1155) * RP_FPS;
+
+        function rpPrepararCanvas() {
+            const c = rpEl('rpCanvas'), j = rp.j;
+            rp.cam = null; rp.pat = null; rp.nombres = {}; rp.caras = {};
+            let fin = 0; j.carteles = j.textos.map(t => { const ini = Math.max(t.f, fin); fin = ini + RP_DUR; return { q: t.q, ini }; });
+            rpTexturas().then(im => { if (!rp || rpEl('rpCanvas') !== c) return; const x = c.getContext('2d'), P = i => i ? x.createPattern(i, 'repeat') : null; rp.pat = { cesped: P(im.cesped), piso: P(im.piso), borde: P(im.borde), escribe: im.escribe }; rpDibujar(); });
+            if (rp.obs) rp.obs.disconnect();
+            if (window.ResizeObserver) { rp.obs = new ResizeObserver(() => rpMedir()); rp.obs.observe(rpEl('rpVisor')); }
+            rpMedir(); rpChatDesdeCero();
+        }
+        function rpMedir() {
+            const v = rpEl('rpVisor'), c = rpEl('rpCanvas'); if (!v || !c || !rp) return;
+            const g = rp.j.geo, W = v.clientWidth, llena = document.fullscreenElement === v;
+            const H = llena ? Math.max(160, v.clientHeight - rpEl('rpAbajo').offsetHeight - rpEl('rpTablero').offsetHeight - 12) : Math.max(260, Math.min(640, innerHeight * .74));
+            // En canchas grandes no se achica todo: la cámara sigue a la pelota, igual que en HaxBall.
+            const minimo = W < 700 ? .42 : .9;
+            const z = Math.max(llena ? Math.min(W / (2 * g.w), H / (2 * g.h)) : W / (2 * g.w), minimo);
+            const w = Math.min(W, 2 * g.w * z), h = Math.min(H, 2 * g.h * z), d = window.devicePixelRatio || 1;
+            const pw = Math.round(w * d), ph = Math.round(h * d);
+            c.style.width = w + 'px'; c.style.height = h + 'px';
+            if (c.width !== pw || c.height !== ph) { c.width = pw; c.height = ph; }
+            rp.zoom = z * d; rpDibujar();
+        }
+
+        function rpNombre(t) {
+            if (rp.nombres[t]) return rp.nombres[t];
+            const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 160; c.height = 34;
+            x.font = '26px sans-serif'; x.fillStyle = 'white';
+            if (x.measureText(t).width > 160) { x.textAlign = 'left'; x.translate(2, 29); } else { x.textAlign = 'center'; x.translate(80, 29); }
+            x.fillText(t, 0, 0);
+            return rp.nombres[t] = c;
+        }
+        function rpCara(col, txt) {
+            const k = col.id + txt; if (rp.caras[k]) return rp.caras[k];
+            const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = 64;
+            x.save(); x.translate(32, 32); x.rotate(Math.PI * col.angulo / 128);
+            const w = 64 / col.franjas.length; col.franjas.forEach((f, i) => { x.fillStyle = f; x.fillRect(-32 + i * w, -32, w + 4, 64); });
+            x.restore();
+            x.fillStyle = col.texto; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.font = "900 34px 'Arial Black','Arial Bold',Gadget,sans-serif";
+            x.fillText(txt, 32, 44);
+            return rp.caras[k] = x.createPattern(c, 'no-repeat');
+        }
+        function rpFondo(x, c, g) {
+            const liso = () => { x.save(); x.resetTransform(); x.fillStyle = g.color; x.fillRect(0, 0, c.width, c.height); x.restore(); };
+            const marco = () => { const r = g.esquina, w = g.bw, h = g.bh; x.beginPath(); x.moveTo(w - r, -h); x.arcTo(w, -h, w, -h + r, r); x.lineTo(w, h - r); x.arcTo(w, h, w - r, h, r); x.lineTo(-w + r, h); x.arcTo(-w, h, -w, h - r, r); x.lineTo(-w, -h + r); x.arcTo(-w, -h, -w + r, -h, r); x.closePath(); };
+            const llenar = (p, alt) => { x.save(); x.scale(2, 2); x.fillStyle = p || alt; x.fill(); x.restore(); };
+            const p = rp.pat || {}, w = g.bw, h = g.bh;
+            x.imageSmoothingEnabled = false;
+            if (g.tipo === 1) {
+                liso(); x.strokeStyle = '#C7E6BD'; marco(); llenar(p.cesped, 'rgba(255,255,255,.04)');
+                x.moveTo(0, -h); x.lineTo(0, h); x.stroke(); x.beginPath(); x.arc(0, 0, g.circulo, 0, 2 * Math.PI); x.stroke();
+            } else if (g.tipo === 2) {
+                x.beginPath(); x.rect(rp.cam.x - 1e4, rp.cam.y - 1e4, 2e4, 2e4); llenar(p.borde, '#555555');
+                x.strokeStyle = '#E9CC6E'; marco(); llenar(p.piso, '#686868'); x.stroke();
+                x.beginPath(); x.moveTo(0, -h); x.setLineDash([15, 15]); x.lineTo(0, h); x.stroke(); x.setLineDash([]);
+                const dx = g.lineaGol < g.esquina ? 0 : w - g.lineaGol;
+                [['#85ACF3', dx, false], ['#E18977', -dx, true]].forEach(([col, X, inv]) => { x.beginPath(); x.strokeStyle = col; x.arc(0, 0, g.circulo, -Math.PI / 2, Math.PI / 2, inv); if (X) { x.moveTo(X, -h); x.lineTo(X, h); } x.stroke(); });
+            } else liso();
+            x.imageSmoothingEnabled = true;
+        }
+        function rpDibujar(ms = 0) {
+            const c = rpEl('rpCanvas'); if (!c || !rp || !rp.zoom || !c.width) return;
+            const x = c.getContext('2d', { alpha: false }), { j } = rp, g = j.geo, P = rp.pausa;
+            const i = P ? Math.max(0, P.f - 1) : Math.min(j.n - 1, Math.floor(rp.f)), sg = P ? i : Math.min(j.n - 1, i + 1), r = P ? 0 : rp.f - Math.floor(rp.f);
+            const entre = (A, max) => { const d = A[sg] - A[i]; return d !== d || Math.abs(d) > max ? A[i] : A[i] + d * r; };
+            const BX = entre(j.bx, 60), BY = entre(j.by, 60);
+
+            // Cámara: persigue a la pelota de a poco y no se sale de los límites de la cancha.
+            let z = rp.zoom, vw = c.width / z; if (g.vistaMax > 0 && g.vistaMax < vw) { vw = g.vistaMax; z = c.width / vw; }
+            const vh = c.height / z;
+            if (!rp.cam) rp.cam = { x: BX, y: BY }; else { const t = Math.min(1, ms * .06) * .04; rp.cam.x += (BX - rp.cam.x) * t; rp.cam.y += (BY - rp.cam.y) * t; }
+            const tope = (v, vista, lim) => vista > 2 * lim ? 0 : Math.max(-lim + vista / 2, Math.min(lim - vista / 2, v));
+            rp.cam.x = tope(rp.cam.x, vw, g.w); rp.cam.y = tope(rp.cam.y, vh, g.h);
+
+            x.resetTransform(); x.translate(c.width / 2, c.height / 2); x.scale(z, z); x.translate(-rp.cam.x, -rp.cam.y);
+            x.lineWidth = 3; rpFondo(x, c, g);
+            g.lineas.forEach(l => {
+                x.beginPath(); x.strokeStyle = l.color;
+                if (!isFinite(l.c)) { x.moveTo(l.x0, l.y0); x.lineTo(l.x1, l.y1); }
+                else { const mx = (l.x1 - l.x0) / 2, my = (l.y1 - l.y0) / 2, cx = l.x0 + mx - my * l.c, cy = l.y0 + my + mx * l.c; x.arc(cx, cy, Math.hypot(l.x0 - cx, l.y0 - cy), Math.atan2(l.y0 - cy, l.x0 - cx), Math.atan2(l.y1 - cy, l.x1 - cx)); }
                 x.stroke();
             });
-            rp.fondo = f; rp.z = z;
-            rpDibujar();
-        }
-        function rpDibujar() {
-            const c = rpEl('rpCanvas'); if (!c || !rp) return;
-            const x = c.getContext('2d'), { j, z } = rp;
-            const i = Math.min(j.n - 1, Math.floor(rp.f)), sg = Math.min(j.n - 1, i + 1), r = rp.f - i;
-            const mezcla = (A, max) => { const d = A[sg] - A[i]; return Math.abs(d) > max || d !== d ? A[i] : A[i] + d * r; };
-            x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(rp.fondo, 0, 0);
-            x.setTransform(z, 0, 0, z, c.width / 2, c.height / 2);
-            x.lineWidth = 2; x.strokeStyle = '#000';
-            j.discos.forEach(d => { if (d.oculto || d.r <= 0) return; x.fillStyle = d.color; x.beginPath(); x.arc(d.px ? d.px[i] : d.x, d.py ? d.py[i] : d.y, d.r, 0, 7); x.fill(); x.stroke(); });
-            x.textAlign = 'center'; x.textBaseline = 'middle';
-            for (const p of j.jugadores) {
-                if (p.x[i] !== p.x[i]) continue;
-                const X = mezcla(p.x, 40), Y = mezcla(p.y, 40), col = j.colores[p.eq] || { franjas: [p.eq === 1 ? '#e56e56' : '#5689e5'], angulo: 0, texto: '#fff' }, R = p.radio;
-                x.save(); x.translate(X, Y); x.beginPath(); x.arc(0, 0, R, 0, 7); x.save(); x.clip();
-                x.rotate(col.angulo * Math.PI * 2 / 256);
-                const w = 2 * R / col.franjas.length;
-                col.franjas.forEach((f, q) => { x.fillStyle = f; x.fillRect(-R + q * w, -R, w + .5, 2 * R); });
-                x.restore();
-                x.lineWidth = 2.5; x.strokeStyle = p.k[i] ? '#fff' : '#000'; x.stroke();
-                if (p.avatar) { x.fillStyle = col.texto; x.font = '700 14px Rajdhani, Arial, sans-serif'; x.fillText([...p.avatar].slice(0, 2).join(''), 0, 1, 2 * R - 4); }
-                x.font = '600 12px Poppins, Arial, sans-serif'; x.lineWidth = 3; x.strokeStyle = 'rgba(0,0,0,.7)'; x.fillStyle = '#fff';
-                x.strokeText(p.nombre, 0, R + 11, 120); x.fillText(p.nombre, 0, R + 11, 120);
-                x.restore();
+            const pos = d => d.i === 0 ? [BX, BY] : d.px ? [entre(d.px, 60), entre(d.py, 60)] : [d.x, d.y];
+            g.juntas.forEach(u => { const a = j.discos.find(d => d.i === u.a), b = j.discos.find(d => d.i === u.b); if (!a || !b) return; const A = pos(a), B = pos(b); x.beginPath(); x.strokeStyle = u.color; x.moveTo(A[0], A[1]); x.lineTo(B[0], B[1]); x.stroke(); });
+
+            const enCancha = j.jugadores.filter(p => p.x[i] === p.x[i]).map(p => ({ p, X: entre(p.x, 40), Y: entre(p.y, 40) }));
+            // Flechitas para lo que quedó fuera de la vista.
+            const flecha = (X, Y, col) => {
+                const L = vw / 2 - 25, A = vh / 2 - 25, fx = rp.cam.x + Math.max(-L, Math.min(L, X - rp.cam.x)), fy = rp.cam.y + Math.max(-A, Math.min(A, Y - rp.cam.y)), dx = X - fx, dy = Y - fy;
+                if (dx * dx + dy * dy <= 900) return;
+                [[2, 'rgba(0,0,0,0.5)'], [-2, col]].forEach(([o, f]) => { x.save(); x.fillStyle = f; x.translate(fx + o, fy + o); x.rotate(Math.atan2(dy, dx)); x.beginPath(); x.moveTo(15, 0); x.lineTo(0, 7); x.lineTo(0, -7); x.closePath(); x.fill(); x.restore(); });
+            };
+            const pel = j.discos[0]; if (pel) flecha(BX, BY, rpEnF(pel.est, i).color);
+            enCancha.forEach(o => flecha(o.X, o.Y, o.p.eq === 1 ? '#e56e56' : '#5689e5'));
+
+            const ahora = rpAhora(), escribe = {};
+            for (const b of j.burbujas) { if (rpClaveT(b) > ahora) break; escribe[b.id] = b.v; }
+            const im = rp.pat && rp.pat.escribe;
+            enCancha.forEach(o => { if (im && escribe[o.p.id]) x.drawImage(im, o.X - im.width / 2, o.Y - 35); x.drawImage(rpNombre(o.p.nombre), 0, 0, 160, 34, o.X - 40, o.Y + 16, 80, 17); });
+            x.lineWidth = 2;
+            enCancha.forEach(({ p, X, Y }) => {
+                x.beginPath(); x.arc(X, Y, p.radio, 0, 2 * Math.PI);
+                x.save(); x.translate(X, Y); x.scale(p.radio / 32, p.radio / 32); x.translate(-32, -32); x.fillStyle = rpCara(rpEnF(j.colores[p.eq], i), rpEnF(p.av, i).txt); x.fill(); x.restore();
+                x.strokeStyle = p.k[i] && !P ? 'white' : 'black'; x.stroke();
+            });
+            j.discos.forEach(d => { const e = rpEnF(d.est, i); if (!e || e.r <= 0) return; const [X, Y] = pos(d); x.beginPath(); x.arc(X, Y, e.r, 0, 2 * Math.PI); if (!e.oculto) { x.fillStyle = e.color; x.fill(); } x.strokeStyle = 'black'; x.stroke(); });
+
+            x.resetTransform(); x.translate(c.width / 2, c.height / 2);
+            const chico = Math.min(1, c.width / 620); x.scale(chico, chico); // en celulares los carteles no entrarían
+            c.style.filter = P ? 'grayscale(70%)' : '';
+            if (P) {
+                const q = P.c[Math.min(P.c.length - 1, Math.floor(rp.enPausa))];
+                if (q !== 120) { x.fillStyle = 'white'; x.fillRect(-.5 * q / 120 * 200, 100, q / 120 * 200, 20); }
+                rpCartel('pausa').forEach((t, k) => x.drawImage(t, -.5 * t.width, -35 + 70 * k - 45));
+            } else {
+                const T = j.carteles.find(t => rp.f >= t.ini && rp.f < t.ini + RP_DUR);
+                if (T) rpCartel(T.q).forEach((t, k) => {
+                    const v = (rp.f - T.ini) / RP_FPS / 2.31 - .05 * k;
+                    x.globalAlpha = Math.max(0, Math.min(1, rpCurva(RP_ALFA, v)));
+                    x.drawImage(t, (k & 1 ? -1 : 1) * 180 * rpCurva(RP_LADO, v) - .5 * t.width, -35 + 70 * k - 45);
+                });
+                x.globalAlpha = 1;
             }
-            let b = j.pelota[0]; for (const q of j.pelota) if (q.f <= i) b = q; else break;
-            x.fillStyle = b.color; x.strokeStyle = '#000'; x.lineWidth = 2;
-            x.beginPath(); x.arc(mezcla(j.bx, 60), mezcla(j.by, 60), b.r, 0, 7); x.fill(); x.stroke();
-            const gol = rp.a.goles.find(g => i >= g.f && i < g.f + 150);
-            if (gol) {
-                const t = 'GOL DE ' + (gol.autor && !gol.contra ? rpJug(gol.autor).nombre : rpEquipo(gol.eq).nombre);
-                x.font = '700 40px Rajdhani, Arial, sans-serif'; x.lineWidth = 8; x.strokeStyle = 'rgba(0,0,0,.75)'; x.fillStyle = '#fff500';
-                x.strokeText(t, 0, -rp.vista.alto * .55, rp.vista.ancho * 1.8); x.fillText(t, 0, -rp.vista.alto * .55, rp.vista.ancho * 1.8);
-            }
-            const barra = rpEl('rpBarra'); if (document.activeElement !== barra || rp.andando) barra.value = i;
-            rpEl('rpReloj').textContent = rpMin(j.t[i]) + ' / ' + rpMin(j.t[j.n - 1]);
-            const res = rp.f > 0 ? `${j.gr[i]} - ${j.ga[i]}` : `${rp.a.eq[1].goles} - ${rp.a.eq[2].goles}`;
-            if (rpEl('rpResultado').textContent !== res) rpEl('rpResultado').textContent = res;
+            rpTablero(i);
         }
+        function rpTablero(i) {
+            const { j } = rp, poner = (id, t) => { const e = rpEl(id); if (e.textContent !== String(t)) e.textContent = t; };
+            const s = Math.floor(j.t[i]), dos = v => String(v).padStart(2, '0'), lim = 60 * j.limite;
+            poner('rpGR', j.gr[i]); poner('rpGA', j.ga[i]); poner('rpCrono', dos(Math.floor(s / 60)) + ':' + dos(s % 60));
+            rpEl('rpCrono').classList.toggle('apura', lim > 0 && s < lim && s > lim - 30);
+            rpEl('rpExtra').classList.toggle('si', lim > 0 && s >= lim && j.gr[i] === j.ga[i] && j.s[i] < 2);
+            poner('rpReloj', rpMin(i / RP_FPS));
+            const b = rpEl('rpBarra'); if (!rp.arrastra) b.value = i; b.style.setProperty('--va', 100 * i / Math.max(1, j.n - 1) + '%');
+            const pp = rpEl('rpSaltarPausa'); pp.hidden = !rp.pausa; if (rp.pausa) poner('rpSaltarPausa', `Saltar pausa (${rpMin((rp.pausa.c.length - rp.enPausa) / RP_FPS)})`);
+        }
+
+        /* ---------- Chat ---------- */
+        function rpMensaje(m) {
+            const p = document.createElement('p'); p.textContent = m.txt;
+            if (m.aviso) p.className = 'aviso';
+            else if (m.color) { p.style.color = m.color; }
+            if (m.estilo === 1 || m.estilo === 4) p.style.fontWeight = '700';
+            if (m.estilo === 2 || m.estilo === 5) p.style.fontStyle = 'italic';
+            if (m.estilo >= 3) p.style.fontSize = '12px';
+            return p;
+        }
+        function rpChatDesdeCero() {
+            const caja = rpEl('rpChat'), ahora = rpAhora(); let k = 0; while (k < rp.j.chat.length && rpClaveT(rp.j.chat[k]) <= ahora) k++;
+            rp.iChat = k; caja.replaceChildren(...rp.j.chat.slice(Math.max(0, k - 80), k).map(rpMensaje)); caja.scrollTop = 1e6;
+            let q = 0; while (q < rp.j.sonidos.length && rpClaveT(rp.j.sonidos[q]) <= ahora) q++; rp.iSon = q;
+        }
+        function rpEventos() { // lo que pasó entre el cuadro anterior y este
+            const { j } = rp, ahora = rpAhora(), caja = rpEl('rpChat'); let nuevos = false;
+            const abajo = caja.scrollHeight - caja.scrollTop - caja.clientHeight < 30, sonados = new Set();
+            for (; rp.iChat < j.chat.length && rpClaveT(j.chat[rp.iChat]) <= ahora; rp.iChat++) { caja.appendChild(rpMensaje(j.chat[rp.iChat])); nuevos = true; while (caja.children.length > 120) caja.firstChild.remove(); }
+            if (nuevos && abajo) caja.scrollTop = 1e6;
+            for (; rp.iSon < j.sonidos.length && rpClaveT(j.sonidos[rp.iSon]) <= ahora; rp.iSon++) sonados.add(j.sonidos[rp.iSon].q);
+            sonados.forEach(q => rpAudio.tocar(q));
+        }
+
+        /* ---------- Avance ---------- */
+        function rpAvanzar(d) {
+            const { j } = rp;
+            while (d > 0) {
+                if (rp.pausa) {
+                    const q = Math.min(d, rp.pausa.c.length - rp.enPausa); rp.enPausa += q; d -= q;
+                    if (rp.enPausa < rp.pausa.c.length) return;
+                    rpSalirPausa(); continue;
+                }
+                const P = j.pausas.find(p => p.f <= rp.f + d && (p.f > rp.f || p.f === rp.f && rp.pasoPausa !== p.f) && p.f >= rp.f);
+                if (P) { d -= P.f - rp.f; rp.f = P.f; rp.pausa = P; rp.enPausa = 0; continue; }
+                rp.f += d; d = 0;
+            }
+        }
+        function rpSalirPausa() { rp.pasoPausa = rp.pausa.f; rp.f = rp.pausa.f; rp.pausa = null; rp.enPausa = 0; }
         function rpBucle(ahora) {
             if (!rp || !rp.andando) return;
-            const dt = Math.min(100, ahora - (rp.ultimo || ahora)); rp.ultimo = ahora;
-            rp.f += dt / 1000 * RP_FPS * rp.vel;
-            if (rp.f >= rp.j.n - 1) { rp.f = rp.j.n - 1; rpPausar(); }
-            rpDibujar();
-            if (rp.andando) rp.raf = requestAnimationFrame(rpBucle);
+            const ms = Math.min(100, rp.ultimo ? ahora - rp.ultimo : 16); rp.ultimo = ahora;
+            rpAvanzar(ms / 1000 * RP_FPS * rp.vel);
+            const fin = !rp.pausa && rp.f >= rp.j.n - 1; if (fin) rp.f = rp.j.n - 1;
+            rpEventos(); rpAudio.tribuna(ms, Math.min(rp.j.n - 1, Math.floor(rp.f))); rpDibujar(ms);
+            if (fin) rpPausar(); else rp.raf = requestAnimationFrame(rpBucle);
         }
         function rpReproducir() {
             if (rp.andando) return;
-            if (rp.f >= rp.j.n - 1) rp.f = 0;
-            rp.andando = true; rp.ultimo = 0; rpEl('rpPlay').textContent = '❚❚ Pausar';
+            rpAudio.iniciar();
+            if (rp.f >= rp.j.n - 1) rpIr(0);
+            rp.andando = true; rp.ultimo = 0; rpBotonPlay();
             rp.raf = requestAnimationFrame(rpBucle);
         }
         function rpPausar() {
             if (!rp || !rp.andando) return;
-            rp.andando = false; cancelAnimationFrame(rp.raf);
-            const b = rpEl('rpPlay'); if (b) b.textContent = '▶ Reproducir';
+            rp.andando = false; cancelAnimationFrame(rp.raf); rpAudio.callar(); rpBotonPlay();
         }
-        function rpIr(f) { rp.f = Math.max(0, Math.min(rp.j.n - 1, f)); rpDibujar(); }
+        function rpBotonPlay() {
+            const b = rpEl('rpPlay'); if (!b) return;
+            b.innerHTML = rp.andando ? RP_ICO.pausa : RP_ICO.play; b.setAttribute('aria-label', rp.andando ? 'Pausar' : 'Reproducir');
+        }
+        function rpIr(f) {
+            rp.f = Math.max(0, Math.min(rp.j.n - 1, f)); rp.pausa = null; rp.enPausa = 0; rp.pasoPausa = -1; rp.cam = null;
+            rpAudio.callar(); rpChatDesdeCero(); rpDibujar();
+        }
         function rpVer(f) { // salta un poco antes de la jugada y reproduce
-            rpIr(f - 2 * RP_FPS); rpReproducir();
+            rpIr(f - 2 * RP_FPS); rp.pasoPausa = Math.floor(rp.f); rpReproducir();
             rpEl('rpVisor').scrollIntoView({ block: 'center' });
         }
+        const rpIco = d => `<svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
+        const RP_ICO = { play: rpIco('M3 1.5v13l11-6.5z'), pausa: rpIco('M2.5 2h4v12h-4zM9.5 2h4v12h-4z'), inicio: rpIco('M2 2h2.6v12H2zM14 2v12L5.4 8z') };
 
         /* ---------- Gráficos ---------- */
         function rpCancha(dentro, extra = '') {
@@ -3512,35 +3799,57 @@
         }
 
         /* ---------- Ediciones de la liga ---------- */
+        // Campeón: el primero de la tabla, con las mismas reglas que usa el Historial.
+        function rpCampeon(equipos, partidos) {
+            const T = {}; equipos.forEach(e => { T[e.id] = { e, pts: 0, gd: 0, pj: 0 }; });
+            partidos.forEach(p => {
+                if (p.jugado !== 'SI' && p.jugado !== true) return;
+                const l = parseInt(p.goles_local), v = parseInt(p.goles_visitante);
+                [[p.local_id, l, v], [p.visitante_id, v, l]].forEach(([id, a, b]) => { const t = T[id]; if (t) { t.pj++; t.gd += a - b; t.pts += a > b ? 3 : a === b ? 1 : 0; } });
+            });
+            const o = Object.values(T).sort((a, b) => b.pts - a.pts || b.gd - a.gd)[0];
+            return o && o.pj ? o.e : null;
+        }
         function rpArmarEdiciones(data) {
             const cont = rpEl('rpEdiciones'), ligas = data.Historial_Ligas || data.HistorialLigas || [];
             const eqs = data.Historial_Equipos || data.HistorialEquipos || [], cal = data.Historial_Calendario || data.HistorialCalendario || [];
             const link = p => String(p.repe_url || p.repeUrl || p.replay_url || '').trim();
             const grupos = [];
-            const agregar = (nombre, fecha, partidos, buscar) => {
+            const agregar = (nombre, fecha, partidos, equipos, buscar, termino) => {
                 const con = partidos.filter(link); if (!con.length) return;
                 grupos.push({
-                    nombre, fecha, partidos: con.map(p => {
+                    nombre, fecha, campeon: termino ? rpCampeon(equipos, partidos) : null, partidos: con.map(p => {
                         const L = buscar(p.local_id), V = buscar(p.visitante_id);
                         return { jornada: p.jornada || '', url: link(p), gl: parseInt(p.goles_local), gv: parseInt(p.goles_visitante), local: L, visitante: V, titulo: `${nombre} · ${p.jornada || ''}` };
                     })
                 });
             };
             const equipo = e => id => { const q = e(id); return { nombre: (q && q.nombre) || String(id ?? ''), escudo: (q && q.escudo) || '' }; };
-            agregar(configGlobal.nombre_menu_tabla || 'Edición actual', '', data.Calendario || [], equipo(id => buscarEquipo(id, dbLocal)));
-            ligas.slice().reverse().forEach(l => agregar(l.nombre, l.fecha, cal.filter(p => p.liga_id === l.id), equipo(id => eqs.find(q => q.liga_id === l.id && q.id === id))));
+            // De la primera edición a la última; la que se está jugando va al final.
+            ligas.forEach(l => { const E = eqs.filter(q => q.liga_id === l.id); agregar(l.nombre, l.fecha, cal.filter(p => p.liga_id === l.id), E, equipo(id => E.find(q => q.id === id)), true); });
+            const hoy = data.Calendario || [];
+            agregar(configGlobal.nombre_menu_tabla || 'Edición actual', '', hoy, data.Equipos || [], equipo(id => buscarEquipo(id, dbLocal)), hoy.every(p => p.jugado === 'SI' || p.jugado === true));
             rpPartidos = grupos.flatMap(g => g.partidos);
             if (!grupos.length) { cont.innerHTML = '<p class="rp-vacio">Todavía no hay partidos con replay cargado.</p>'; return; }
             let i = 0;
-            cont.innerHTML = grupos.map((g, k) => {
-                let jor = null;
-                return `<details class="rp-edicion" ${k === 0 ? 'open' : ''}><summary><span>${rpEsc(g.nombre)} ${g.fecha ? `<small>${rpEsc(formatearFecha(g.fecha))}</small>` : ''}</span><small>${g.partidos.length} ${g.partidos.length === 1 ? 'replay' : 'replays'}</small></summary>
+            cont.innerHTML = `<div class="rp-mosaico">${grupos.map(g => {
+                let jor = null; const c = g.campeon;
+                return `<details class="rp-edicion"><summary>
+                        ${c && c.escudo ? `<img class="rp-sello" src="${rpEsc(c.escudo)}" alt="">` : ''}
+                        <span class="rp-ed-nombre">${rpEsc(g.nombre)}</span>
+                        <span class="rp-ed-datos">${g.fecha ? rpEsc(formatearFecha(g.fecha)) : ''}${c ? `${g.fecha ? '<br>' : ''}Campeón: <b>${rpEsc(c.nombre)}</b>` : ''}</span>
+                        <span class="rp-ed-pie"><span>${g.partidos.length} ${g.partidos.length === 1 ? 'replay' : 'replays'}</span></span></summary>
                     ${g.partidos.map(p => {
                         const cab = p.jornada !== jor ? `<div class="rp-fecha">${rpEsc(p.jornada)}</div>` : ''; jor = p.jornada;
                         const esc = t => t.escudo ? `<img src="${rpEsc(t.escudo)}" alt="" loading="lazy">` : '';
                         return `${cab}<div class="rp-partido" data-fila="${i}"><div><span>${rpEsc(p.local.nombre)}</span>${esc(p.local)}</div><div class="score-box">${isNaN(p.gl) ? 'VS' : `${p.gl}-${p.gv}`}</div><div>${esc(p.visitante)}<span>${rpEsc(p.visitante.nombre)}</span></div><button class="rp-btn fuerte" data-partido="${i++}">▶ Ver replay</button></div>`;
                     }).join('')}</details>`;
-            }).join('');
+            }).join('')}</div>`;
+            cont.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => {
+                if (!d.open) return;
+                cont.querySelectorAll('details[open]').forEach(o => { if (o !== d) o.open = false; });
+                const y = d.getBoundingClientRect().top; if (y < 0 || y > innerHeight * .6) d.scrollIntoView({ block: 'start' });
+            }));
         }
         function rpMarcarLista() {
             document.querySelectorAll('#rpEdiciones [data-fila]').forEach(f => f.classList.toggle('viendo', rpPartidos[f.dataset.fila] === rp.info));
@@ -3566,15 +3875,22 @@
             sec.addEventListener('click', e => {
                 const t = s => e.target.closest(s); let b;
                 if (t('#rpPlay') || t('#rpCanvas')) rp.andando ? rpPausar() : rpReproducir();
-                else if (b = t('[data-salto]')) rpIr(rp.f + b.dataset.salto * RP_FPS);
-                else if (b = t('[data-vel]')) { rp.vel = +b.dataset.vel; sec.querySelectorAll('[data-vel]').forEach(x => x.classList.toggle('activo', x === b)); }
+                else if (t('#rpInicio')) rpIr(0);
+                else if (t('#rpSaltarPausa')) { rpSalirPausa(); rpEventos(); rpDibujar(); }
+                else if (b = t('[data-opc]')) {
+                    const o = b.dataset.opc; rpOpc[o] = !rpOpc[o]; b.classList.toggle('no', !rpOpc[o]); b.setAttribute('aria-pressed', rpOpc[o]);
+                    b.textContent = b.textContent.split(':')[0] + ': ' + (rpOpc[o] ? 'sí' : 'no');
+                    if (rpAudio.salida) rpAudio.salida.gain.value = rpOpc.sonido ? 1 : 0;
+                    try { localStorage.setItem('rpSonidos', JSON.stringify(rpOpc)); } catch (x) { }
+                }
+                else if (b = t('[data-vel]')) { rp.vel = RP_VEL[Math.max(0, Math.min(RP_VEL.length - 1, RP_VEL.indexOf(rp.vel) + +b.dataset.vel))]; rpEl('rpVel').textContent = rp.vel + 'x'; }
                 else if (t('#rpPantalla')) { const v = rpEl('rpVisor'); document.fullscreenElement ? document.exitFullscreen() : v.requestFullscreen ? v.requestFullscreen() : v.webkitRequestFullscreen && v.webkitRequestFullscreen(); }
                 else if (b = t('[data-tab]')) { rp.tab = b.dataset.tab; rpPintarTab(); }
                 else if (b = t('[data-ver]')) rpVer(+b.dataset.ver);
                 else if (b = t('[data-ir]')) { const s = +b.dataset.ir; let f = 0; while (f < rp.j.n - 1 && rp.j.t[f] < s) f++; rpVer(f + 2 * RP_FPS); }
                 else if (b = t('[data-cal]')) { rp.verCal[b.dataset.cal] = rp.verCal[b.dataset.cal] ? 0 : 1; rpPintarTab(); }
                 else if (b = t('[data-calor]')) { rp.selCalor = b.dataset.calor; rpPintarTab(); rpEl('rpTab').scrollIntoView({ block: 'start' }); }
-                else if (t('#rpCruzar')) { const f = rp.f; rpPausar(); rp.cruzado = !rp.cruzado; rpPintar(); rpIr(f); }
+                else if (t('#rpCruzar')) { const f = rp.f, a = rp.andando; rpPausar(); rp.cruzado = !rp.cruzado; rpPintar(); rpIr(f); if (a) rpReproducir(); }
                 else if (t('#rpBajarBtn')) {
                     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rp.bytes], { type: 'application/octet-stream' }));
                     let n = rp.info.archivo || decodeURI(rp.info.url || '').split('?')[0].split('/').pop() || 'replay.hbr2';
@@ -3582,7 +3898,9 @@
                 }
                 tip.hidden = true;
             });
-            sec.addEventListener('input', e => { if (e.target.id === 'rpBarra') rpIr(+e.target.value); });
+            sec.addEventListener('input', e => { if (e.target.id === 'rpBarra') { rp.arrastra = true; rpIr(+e.target.value); } });
+            sec.addEventListener('pointerup', () => { if (rp) rp.arrastra = false; });
+            document.addEventListener('fullscreenchange', () => rpMedir());
             sec.addEventListener('change', e => {
                 const v = e.target.value, m = { rpSelPase: 'selPase', rpSelCalor: 'selCalor', rpSelTiro: 'selTiro' }[e.target.id];
                 if (m) { rp[m] = v; rpPintarTab(); rpEl(e.target.id).focus(); }
