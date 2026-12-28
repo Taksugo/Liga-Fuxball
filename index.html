@@ -956,6 +956,12 @@
         @keyframes hb-extra { from { opacity: 0; transform: translateY(-25px); } }
         .hb-cancha { position: relative; }
         .hb-cancha canvas { display: block; margin: 0 auto; cursor: pointer; }
+        .rp-wrap .hb-camara { position: absolute; left: 8px; bottom: 6px; z-index: 4; max-width: calc(100% - 16px); }
+        .rp-wrap .hb-camara .rp-lista-btn { min-width: 44px; min-height: 36px; padding: 5px 10px; gap: 8px; background: rgba(26, 33, 37, .82); border: 0; border-radius: 5px; font: 700 13.5px 'Open Sans', Arial, sans-serif; } .rp-wrap .hb-camara .rp-lista-btn:hover, .rp-wrap .hb-camara .rp-lista-btn[aria-expanded="true"] { background: #244967; }
+        .hb-camara .rp-lista-btn svg { margin: 0; } .rp-wrap .hb-camara .rp-lista-btn[aria-expanded="true"] svg { transform: none; } .hb-camara .rp-lista-btn span { max-width: 150px; } .hb-camara .rp-lista-btn span:empty { display: none; }
+        .rp-wrap .hb-camara .rp-lista-menu { top: auto; bottom: calc(100% + 6px); min-width: 190px; max-width: min(300px, 80vw); max-height: var(--alto-cam, 300px); background: #1a2125; border-color: #3b4a56; border-radius: 6px; padding: 5px; transform-origin: 0 100%; }
+        .rp-wrap .hb-camara .rp-lista-menu button { font: 600 14px 'Open Sans', Arial, sans-serif; padding: 7px 10px; border-radius: 4px; gap: 9px; } .hb-camara .grupo { border-top: 1px solid #333f48; margin-top: 4px; padding-top: 4px; } .hb-camara .rp-punto { flex-shrink: 0; }
+        .hb-camara .fuera span { opacity: .6; } .hb-camara small { margin-left: auto; color: #a7b3bd; font-weight: 400; font-size: 12px; }
         .hb-saltar { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; bottom: 14px; opacity: 0; transform: translateY(12px); pointer-events: none; visibility: hidden; } .hb-saltar.si { opacity: 1; transform: none; pointer-events: auto; visibility: visible; }
         .hb-btn { background: #244967; color: #fff; border: 0; border-radius: 5px; font-weight: 700; font-size: 15px; min-height: 26px; padding: 3px 12px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; transition: background .25s, color .25s, opacity .3s, visibility .3s, transform .3s cubic-bezier(.22, 1, .36, 1); }
         .hb-btn:hover { background: #2f5e85; } .hb-btn.no { background: #3a3f44; color: #b5bdc4; }
@@ -1120,6 +1126,7 @@
             .hb-lado { width: auto; flex-direction: row; flex-wrap: wrap; } .hb-lado .hb-btn { flex: 1 1 40%; min-height: 34px; }
             .hb-gol::before { width: 17px; height: 17px; left: 2.5px; top: 5px; }
             .hb-controles { flex-wrap: wrap; } .hb-controles .hb-btn { min-height: 34px; } .hb-tiempo { flex-basis: 100%; order: 9; }
+            .rp-wrap .hb-camara .rp-lista-menu:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(340px, calc(100vw - 72px)); max-width: none; } .hb-camara .grupo { min-width: 0; } .rp-wrap .hb-camara .rp-lista-menu button { padding: 6px 8px; min-height: 34px; font-size: 13px; } .hb-camara small { display: none; }
             .hb-tablero b, .hb-tablero > div > span { font-size: 16px; } #rpExtra { margin-right: 4px; }
             .rp-wrap { padding: 0 12px; }
             .rp-wrap .panel-esports { padding: 22px 14px; }
@@ -3665,7 +3672,8 @@
                 </div>
                 <div class="rp-visor" id="rpVisor">
                     <div class="hb-tablero" id="rpTablero"><div><i style="background:#e56e56"></i><b id="rpGR">0</b><span>-</span><b id="rpGA">0</b><i style="background:#5689e5"></i></div><div><span id="rpExtra">OVERTIME!</span><b id="rpCrono">00:00</b></div></div>
-                    <div class="hb-cancha"><canvas id="rpCanvas" tabindex="0" aria-label="Reproductor del partido. Espacio para pausar, flechas para adelantar o atrasar 5 segundos."></canvas><button class="hb-btn hb-saltar" id="rpSaltarPausa"></button></div>
+                    <div class="hb-cancha"><canvas id="rpCanvas" tabindex="0" aria-label="Reproductor del partido. Espacio para pausar, flechas para adelantar o atrasar 5 segundos."></canvas><button class="hb-btn hb-saltar" id="rpSaltarPausa"></button>
+                        <div class="rp-lista hb-camara" id="rpSelCam"><button type="button" class="rp-lista-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Cámara: Normal" title="Cámaras"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M4 6h10a2 2 0 0 1 2 2v2.6l4.4-2.9A1 1 0 0 1 22 8.5v7a1 1 0 0 1-1.6.8L16 13.4V16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/></svg><span></span></button><div class="rp-lista-menu" role="listbox" aria-label="Cámara" hidden></div></div></div>
                     <div class="hb-explica" id="rpExplica" aria-live="polite" hidden></div>
                     <div class="hb-abajo" id="rpAbajo">
                         <div class="hb-medio"><div class="hb-chat" id="rpChat" tabindex="0" aria-label="Chat de la sala"></div>
@@ -3798,7 +3806,7 @@
 
         function rpPrepararCanvas() {
             const c = rpEl('rpCanvas'), j = rp.j;
-            rp.cam = null; rp.pat = null; rp.capa = null; rp.nombres = {}; rp.caras = {};
+            rp.cam = null; rp.camara = 'normal'; rp.acerca = 1; rp.pat = null; rp.capa = null; rp.nombres = {}; rp.caras = {};
             let fin = 0; j.carteles = j.textos.map(t => { const ini = Math.max(t.f, fin); fin = ini + RP_DUR; return { q: t.q, ini }; });
             rpTexturas().then(im => { if (!rp || rpEl('rpCanvas') !== c) return; const x = c.getContext('2d'), P = i => i ? x.createPattern(i, 'repeat') : null; rp.pat = { cesped: P(im.cesped), piso: P(im.piso), borde: P(im.borde), escribe: im.escribe }; rpDibujar(); });
             if (rp.obs) rp.obs.disconnect();
@@ -3818,6 +3826,7 @@
             const pw = Math.round(w * d), ph = Math.round(h * d);
             c.style.width = w + 'px'; c.style.height = h + 'px';
             if (c.width !== pw || c.height !== ph) { c.width = pw; c.height = ph; }
+            rpEl('rpSelCam').style.setProperty('--alto-cam', Math.max(130, Math.round(h - 22)) + 'px');
             rp.zoom = z * d; rpDibujar(); rpPildora(true);
         }
 
@@ -3857,6 +3866,25 @@
             } else liso();
             x.imageSmoothingEnabled = true;
         }
+        /* ---------- Cámaras ---------- */
+        const RP_ACERCA = 1.7;
+        const rpEnCancha = (nombre, i) => rp.j.jugadores.find(p => p.clave.slice(2) === nombre.slice(2) && p.x[i] === p.x[i]); // aunque haya cambiado de equipo
+        function rpMenuCamara() {
+            const i = Math.min(rp.j.n - 1, Math.floor(rp.f)), op = (v, t, clase = '') => `<button type="button" role="option" tabindex="-1" class="${clase}" data-op="${rpEsc(v)}" aria-selected="${v === rp.camara}">${t}</button>`;
+            rpEl('rpSelCam').lastElementChild.innerHTML = op('normal', 'Normal') + op('pelota', 'Pelota') + [1, 2].map(e => {
+                const L = rp.a.jugadores.filter(p => p.eq === e); if (!L.length) return '';
+                return `<div class="grupo" role="group" aria-label="${rpEsc(rpEquipo(e).nombre)}">${L.map(p => { const esta = rpEnCancha(p.clave, i); return op(p.clave, `<i class="rp-punto e${e}"></i><span>${rpEsc(p.nombre)}</span>${esta ? '' : '<small>afuera</small>'}`, esta ? '' : 'fuera'); }).join('')}</div>`;
+            }).join('');
+        }
+        function rpElegirCamara(v) {
+            const l = rpEl('rpSelCam'), b = l.firstElementChild, nombre = v === 'normal' ? 'Normal' : v === 'pelota' ? 'Pelota' : rpJug(v).nombre;
+            rp.camara = v; b.setAttribute('aria-label', 'Cámara: ' + nombre); b.lastElementChild.textContent = v === 'normal' ? '' : nombre;
+            rpAbrirLista(l, false); b.focus({ preventScroll: true });
+            if (rp.andando) return;
+            const de = rp; let antes = performance.now(); const fin = antes + 1100; // en pausa también se mueve hasta su lugar
+            const paso = t => { if (rp !== de || rp.andando || rp.camara !== v) return; rpDibujar(Math.max(0, t - antes)); antes = t; if (t < fin) requestAnimationFrame(paso); };
+            requestAnimationFrame(paso);
+        }
         function rpDibujar(ms = 0) {
             const c = rpEl('rpCanvas'); if (!c || !rp || !rp.zoom || !c.width) return;
             const x = c.getContext('2d', { alpha: false }), { j } = rp, g = j.geo, P = rp.pausa;
@@ -3866,8 +3894,12 @@
 
             // Cámara: persigue a la pelota de a poco y no se sale de los límites de la cancha.
             let z = rp.zoom, vw = c.width / z; if (g.vistaMax > 0 && g.vistaMax < vw) { vw = g.vistaMax; z = c.width / vw; }
-            const vh = c.height / z;
-            if (!rp.cam) rp.cam = { x: BX, y: BY }; else { const t = Math.min(1, ms * .06) * .04; rp.cam.x += (BX - rp.cam.x) * t; rp.cam.y += (BY - rp.cam.y) * t; }
+            // Las cámaras de pelota y de jugador se acercan. Si el jugador no está en la cancha, se sigue a la pelota.
+            const sigue = rp.camara !== 'normal', meta = sigue ? RP_ACERCA : 1, foco = sigue && rp.camara !== 'pelota' && rpEnCancha(rp.camara, i);
+            rp.acerca += (meta - rp.acerca) * (1 - Math.exp(-ms / 130)); if (Math.abs(meta - rp.acerca) < .002 || rpQuieto.matches) rp.acerca = meta;
+            z *= rp.acerca; vw /= rp.acerca;
+            const vh = c.height / z, CX = foco ? entre(foco.x, 40) : BX, CY = foco ? entre(foco.y, 40) : BY;
+            if (!rp.cam) rp.cam = { x: CX, y: CY }; else { const t = 1 - Math.pow(1 - (sigue ? .11 : .04), ms * .06); rp.cam.x += (CX - rp.cam.x) * t; rp.cam.y += (CY - rp.cam.y) * t; }
             const tope = (v, vista, lim) => vista > 2 * lim ? 0 : Math.max(-lim + vista / 2, Math.min(lim - vista / 2, v));
             rp.cam.x = tope(rp.cam.x, vw, g.w); rp.cam.y = tope(rp.cam.y, vh, g.h);
 
@@ -4063,12 +4095,14 @@
         }
         function rpAbrirLista(l, abrir) {
             const b = l.firstElementChild, m = l.lastElementChild; if (abrir === !m.hidden) return;
+            if (abrir && l.id === 'rpSelCam') rpMenuCamara();
             b.setAttribute('aria-expanded', abrir); m.hidden = !abrir; if (!abrir) return;
             rpAnim(m, [{ opacity: 0, transform: 'translateY(-8px) scale(.98)' }, { opacity: 1, transform: 'none' }], 220);
             (m.querySelector('[aria-selected="true"]') || m.firstElementChild).focus({ preventScroll: true });
         }
         const rpCerrarListas = menos => document.querySelectorAll('.rp-lista').forEach(l => { if (l !== menos) rpAbrirLista(l, false); });
         function rpElegirFiltro(id, v) {
+            if (id === 'rpSelCam') return rpElegirCamara(v);
             const m = { rpSelPase: 'selPase', rpSelCalor: 'selCalor', rpSelTiro: 'selTiro', rpSelJ: 'selJ' }[id];
             if (rp[m] !== v) {
                 rp[m] = v;
