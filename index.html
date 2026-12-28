@@ -967,11 +967,15 @@
         .hb-controles { background: #000; display: flex; align-items: center; gap: 8px; padding: 8px; }
         .hb-controles .hb-btn { min-width: 38px; }
         .hb-vel { display: inline-block; min-width: 42px; text-align: center; font-size: 14px; } .hb-reloj { min-width: 46px; text-align: center; font-size: 14px; font-variant-numeric: tabular-nums; }
-        .hb-tiempo { position: relative; flex: 1; height: 26px; min-width: 60px; }
-        .hb-tiempo input { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 26px; margin: 0; cursor: pointer; background: linear-gradient(90deg, #8a8a8a var(--va, 0%), #3b3b3b var(--va, 0%)) center / 100% 6px no-repeat; }
+        .hb-tiempo { --gol: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAQAAAD/5HvMAAALb0lEQVR42q2aeXRU1R3Hv++9mYQhIUECBKy2tCCKigqK9igKaFGKS60LltbaqlWPy3Ffq8elB6W1lYNbrUWK28GyqFhwQQ0KCqhsKoIKCbKFTRIWQ5KZN+99+sfcvLxJJpkZyNyTkzlv3rv3+37L97fca6EcP7Z8HejHEtmXyfXjy+oAOCU6WmpvptwBHSpkHQAoW1KhHtMISZF27iOXYSPGc5v5tj/DQtg8y3YOaX+W3AGNAO5FOFhtLmq1+bxFjBeAj7O9VO6ADsUF7gveNz/pFPJfwOMfHQPIQhSxCB94kliGSS0sokQySMlGxJgONAAXdgwg4SAex6cRmEHnVtPaiHuZkPF6jJmAi8cWemeTb66Aoog/AUlc4A2KDcjmZU9iK3BOq+udDJwk8DGdOwqQjRjITsAnCbxFz2BpiwilzCOBz3rKcYyUHEQPPgKS5u++NLgHBMjCogtVgGcmn0s/A9RB3IxvpPAfc8VBdOdT8wT4eFyCiHQMoNQC04LpXWATxxplDuR7fDzAB0YhChD9WUmcPWCe+p4+2T00d0A24g6jsKYldjICUcpnAVCPJJUchjiR9UCjuTsJLM2FWPMDNAgvAJSSUg1DeQhoIGFGAzCJk9hk7mgC5PNAxwKyEOXU4AeL+MTx2c1uIx1Cy+8iSX3aFTgjF0CRnIMjknbpPV0i34TkpAokFcvRSi1XtepkCZXrOB2hckkxJeXIkoRs1eibHNchHy661SgiJae9TGUtC+mZdl8xk9jFy2wLbC0JvISdYbQycTuPbMZWVFvlyZYrS9JEDdZT6qp7tEMFKlBUURWqUHV6SlF9qv56SK5sNSou6Wv5Qn6LQf4SsrCxAzqLUIUHLGQQfXmLncRZzXBDDCkLGcyH7KGWVZxGP+YBdTRwFjHKKOEQjqQ/oxnDWB7m9/tv1MWcxHWMYyswla5MAN7kJE6hApjMQIQo5xFgGcMYxD/xeZbujAf28Brz+ZIVbAsoAho5raWhZwfSlSuYwHyq2GumeYzOLDBekxq/poYfuIMb+J4t3EmRuX4y31FJL+5K88EELkkSwNWtQ0l27hkemsrF5SWKWMwCBht1phK2GI/jAlPoGqgvirCYwnYO4W486vDwjDu4wBwKWpt1du4pYQkuLh5JXKq5knlUmBhmBVYmxNvUYKXllKm3n8RaxrKaRKAqD9jAjzLxUjZADmICkAASASne0ipIWti8yuJWCZqDOAWA+jSOT7QVaO0sJGVJek/1ishXVM/rBA3Rcp0qW14rZ7VlGwJNn+FibdJQnaK7JPmSfEX0gqbJUXJ/iNGiyATPrfRCiHHszpgLvM7HrYoAG/E+FYZYlwJxYD3dAkXnJSFLlhzVa64kWy9rm4pkq1qlKg/VaJYcebJVrJi6yEsrBJE0RItkKSZXf5crR67uUm2blXA71tPskEcBdQwNsp+dXIrohINl7GAk71NHkm2cF3iZTSE2x1LP5YgoFl34DrjHzJNTtLewsIkYsTuUMIIHmAesIopteHs9k0IG2ZUngd1cyCDmAq/RJzTjlVTTyzwnXgAmUNh23A97SSTtplO5i9lsDDxjMjIh5GR2AO/yR06gK2NYBUymzDz3Z+Js5TZ60I+LeIZ9wI2BzFIU+Ta920pmU4YXCQWIXlzKDBYF2YxPkjhwvUlMhxNnM3fzFS7b+ALYzkVGno7h52XAV9QANTzM7NDTp5ss8iMOziwlhezkHB5lTYgtEgGvesCbdEFcBSyjH8KiJ5fzHbvM1FYoSSlhIfVMZABCxJgB3I0oYiLgkQA+59hMGbYo43xe5DM2GxApmSRDmSEm/1nFX4C3iYUi0AN4ocKn2dW/4fkQIcSYBtzP60FamwR2cmZrKYlR/JUFRkENNOKSyAjnIdYBMykK4ERx+B0wPG1aGzEA+AsR40spKdwPbOEREubF48AdrVsUqX8F9ON8/s0GU7Rgqiw/FHsGcRM1ITippfuxj8mB86cyJos/EGdkyGxTHjabBykCfHwacbkqkxVFZMtWQpWq1CwVqrcu0RD11XFBtt2U1R2indqjfbKCoIEsVWqNBgl5soOggYbLU6UJFKk5bNmyVaCekpKKapfG6kM5LQJQQIzNaUQTs4zgDqZTG1LbvZzOOg5OM8QI4n9sD7UQLEQp6/jIBOZw3lDFFZwNwAZObs/tWzJ0M4uWcjHjqGAH8CU9+apFhucYvzsXUYBtCORo6pmSpkYLi76s5QQmAO/Rp+0aP5fAIUYBWyhlJY9hEQ1kZGNRTh2VLGIpS1jCEhZTBZydtmQB4lY2UMyGfENH6wS/AJunAbiG0dQHjNyULT0EVFHJWtZQSRVVrAHeoLAFGSxnHKNxcYE7jfHvR+UaQVyAjwvMp4QlTOQoOge/n4jHB5RRTIxOxOhMEV15FLguuCdGf+7lew5iEtCAD9zcVtshlxJoHpAkCZzLIBoAqGUtrzKVpezgiAxPLqSWV5jKamrxAZ+xHGaoxMcHbsfJ1EB1HszWvb9W18tVRJakgVqus/SK/qVG2SrRwRqs8XpdjsmdUiMiaYOuVkJdFNdSTdPbGqpFukGHS7JNcX2WbFVkyMfarTksytiCF3QxfOLU0dco0yZKBd+GjLzZxWewjW6Bp0XYTDyt+ZCa84lQeZlVZakU80E8EiTx8E1vqJoYhVhm4d8A57UIHRbHArcHVzshPjRxMr0+gxdx0q2p/ZqsD9uhVavlKkTE5Dc2VcynIOQzEcQz/EB/bByTQQ1hGz5eqC5rhjQ7LRyp/ZrsRpaxglWs5lvWUk01G2nA5RqztIPFzcBpWMSIEqWQCD9lK0+b34W4kGoT3zHJR/g7zKKkWcbte1kJMYrpQgmllNKdMo5kE+Azg95Bc7OeN9Oe+htwjJFVjLsB2MrxjGYGawyUOPuoJ4lPHJhDlyZI+W6ijMHDxQMquRzRjecAmMEEHmUc43meH4Cp9Eb8gg8AD49qyk0wuoTbmWXII1U0NgAVHJTSSvZmcPNwsHkOcPGpAzyWsRqYwjE8yWIW8gkfMZ3hXA1sYhYJIIkHVPMTU+2n7PPHXMZbrAx53hyKEbaV145id61SD1N3+aYyq9ccrdASuapTjY6QdIx+psvUWZLkyZEvW5v1c1XLFnJkyQ1mHabTNExHqrekzzRSe/Ppwlr8KtTbIejqE9hFbZoPuUGrGLYFbfZwE8wyobecM5jERl7l+Pwa5zPTIHjUA5NZQX1abzbBPq6lwrSkUo5ex4iMKYcTSlIczmFkPlsLPdgYct/UdtNsxDjTGUmNBD7zEYXcxE7TSodahraZA1lBGZmHl0UQl+KGWjIeMIeuWIwkHoLZCNxpCHEATxAHPGo4NevGi4WDk48FTQrRvwtUUIIQfVkXNIp9fPZwYogWT+YTIM6w7DtB+W1xlhlKbKqqvqabCY0O76TVW4spNApoqolv43OGdywgizPTtgmqOCq0DXWr2QtK/TYtLYFPQetOSW57tbl72MtmURef9QwKbd+JASYJSyntt63qLSf3WJCrh5UZO/HxcBnVooiJsiRgqN2UZZCFletOdi5bC47QCPWSK8lXQlfoHUVD/UFLrhZI8uQJzVVNG32xnA9AZD/1IZ2umFz5cnSbXpITIv/UHItNoLC0WFJE7PeRjJz2ybqzjgSNpqnSstltI3qxFvDYy5D8bCZ/G7KxGGm6p09kgNNEmzMB+IKivE8+5G1DaIx8FehF3SI7ozUg6TX5Qku174AUplw8rJRPgOnE2uotmwZFHTDsAE7Q5Fy5/pJa3qVblqUsPmULBQemsOwqQ9K52quxqpXTzqEvR+hdfaFEq82FPD+RLJ18Tz3UXReoptXuRss7pWWqkTI2ofI5F0a2U2OHq4uW5rRMkTw15nLwbf8BdeQJPXUcU1s5wrEO+ByfpP8DpF4YFkHczj4AAAAASUVORK5CYII=); position: relative; flex: 1; height: 42px; min-width: 60px; }
+        .hb-tiempo input { -webkit-appearance: none; appearance: none; position: absolute; left: 0; bottom: 0; width: 100%; height: 26px; margin: 0; cursor: pointer; background: linear-gradient(90deg, #8a8a8a var(--va, 0%), #3b3b3b var(--va, 0%)) center / 100% 6px no-repeat; }
         .hb-tiempo input::-webkit-slider-thumb { -webkit-appearance: none; width: 4px; height: 14px; background: #fff; border-radius: 2px; transition: transform .2s; } .hb-tiempo input:hover::-webkit-slider-thumb, .hb-tiempo input:active::-webkit-slider-thumb { transform: scale(1.6, 1.25); }
         .hb-tiempo input::-moz-range-thumb { width: 4px; height: 14px; background: #fff; border: 0; border-radius: 2px; }
-        .hb-tiempo i { position: absolute; top: 10px; width: 2px; height: 6px; pointer-events: none; }
+        /* Gol: ícono arriba de la barra y rayita sobre ella, los dos del color del equipo */
+        .hb-gol { position: absolute; top: 0; width: 22px; height: 33px; margin-left: -11px; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%; transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
+        .hb-gol::before { content: ''; position: absolute; left: 0; top: 0; width: 22px; height: 22px; background: currentColor; -webkit-mask: var(--gol) center / contain no-repeat; mask: var(--gol) center / contain no-repeat; }
+        .hb-gol::after { content: ''; position: absolute; left: 10px; top: 24px; width: 2px; height: 9px; background: currentColor; }
+        .hb-gol:hover { transform: scale(1.35); z-index: 3; }
         .rp-visor:fullscreen { display: flex; flex-direction: column; border-radius: 0; }
         .rp-visor:fullscreen .hb-cancha { flex: 1; display: flex; flex-direction: column; justify-content: center; }
 
@@ -1003,6 +1007,36 @@
         .rp-comp i { display: block; height: 100%; min-width: 3px; border-radius: 4px; }
         .rp-leyenda { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.88rem; color: #c8d2e4; margin: 10px 0; align-items: center; }
         .rp-leyenda > span { display: inline-flex; align-items: center; gap: 7px; }
+        /* Jugadas */
+        .rp-sig { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; color: #fff; font: 800 14px/1 'Open Sans', Arial, sans-serif; letter-spacing: -.5px; flex-shrink: 0; text-shadow: 0 1px 1px rgba(0, 0, 0, .35); box-shadow: 0 2px 4px rgba(0, 0, 0, .4); }
+        .rp-sig.g { width: 38px; height: 38px; font-size: 21px; }
+        .rp-jugadas { margin-top: 18px; }
+        .rp-jugada { display: grid; grid-template-columns: 50px auto 1fr auto; gap: 16px; align-items: center; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid rgba(255, 255, 255, .07); color: #fff; padding: 13px 10px; cursor: pointer; border-radius: 10px; transition: background .25s, padding .3s cubic-bezier(.22, 1, .36, 1); }
+        .rp-jugada:hover { background: rgba(0, 82, 255, .12); padding-left: 18px; } .rp-jugada.viendo { background: rgba(255, 245, 0, .06); }
+        .rp-jugada .min { font-weight: 700; font-size: 1.2rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+        .rp-jugada .txt { font-family: 'Poppins', sans-serif; min-width: 0; } .rp-jugada .txt b { display: block; font-weight: 600; font-size: 1rem; overflow-wrap: anywhere; } .rp-jugada .txt > span { color: #c8d2e4; font-size: .88rem; overflow-wrap: anywhere; } .rp-jugada .rp-punto, .hb-explica .rp-punto { width: 10px; height: 10px; margin-right: 7px; }
+        .rp-jugada .ir { color: var(--text-muted); font-weight: 700; font-size: .95rem; white-space: nowrap; transition: color .25s; } .rp-jugada:hover .ir { color: #fff; }
+        .hb-explica { background: #1a2125; border-bottom: 1px solid #2d343c; padding: 14px 16px; display: flex; gap: 14px; align-items: flex-start; }
+        .hb-explica .cuerpo { flex: 1; min-width: 0; font-size: 14.5px; line-height: 1.5; } .hb-explica h4 { font-size: 16px; margin-bottom: 3px; overflow-wrap: anywhere; } .hb-explica h4 small { color: #a7b3bd; font-weight: 400; margin-left: 4px; } .hb-explica h4 .rp-punto { margin-left: 8px; }
+        .hb-explica .pudo { margin-top: 4px; } .hb-explica .ley { display: flex; gap: 18px; margin-top: 6px; font-size: 13px; color: #c5ced6; } .hb-explica .ley span { display: inline-flex; gap: 7px; align-items: center; }
+        .hb-explica .nav { display: flex; gap: 6px; flex-shrink: 0; } .hb-btn:disabled { opacity: .4; cursor: default; }
+        /* Puntajes */
+        .rp-puntos { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; padding: 2px 7px; border-radius: 7px; color: #071022; font-family: 'Rajdhani', sans-serif; font-weight: 800; font-size: 1.1rem; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+        .rp-puntos.g { min-width: 58px; height: 50px; font-size: 1.7rem; border-radius: 11px; } .rp-puntos.sin { background: #33415f; color: #c8d2e4; }
+        .rp-figura { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
+        .rp-figura small { display: block; color: var(--neon-yellow); font-weight: 600; font-size: .85rem; } .rp-figura b { font-family: 'Rajdhani', sans-serif; font-size: 1.6rem; line-height: 1.15; display: block; overflow-wrap: anywhere; } .rp-figura span span, .rp-figura div > span { color: #c8d2e4; font-size: .88rem; } .rp-figura .rp-punto { width: 10px; height: 10px; margin-right: 7px; }
+        .rp-jug { display: flex; align-items: center; gap: 14px; width: 100%; padding: 10px 12px; margin-bottom: 8px; background: rgba(255, 255, 255, .025); border: 1px solid rgba(255, 255, 255, .08); border-radius: 13px; color: #fff; text-align: left; cursor: pointer; transition: background .25s, border-color .25s, transform .35s cubic-bezier(.22, 1, .36, 1); }
+        .rp-jug:hover { background: rgba(0, 82, 255, .13); transform: translateX(5px); } .rp-jug:active { transform: scale(.985); } .rp-jug.elegido { border-color: var(--neon-yellow); background: rgba(255, 245, 0, .05); }
+        .rp-jug-datos { flex: 1; min-width: 0; } .rp-jug-datos b { display: block; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: .98rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rp-jug-datos small { color: var(--text-muted); font-family: 'Poppins', sans-serif; font-size: .82rem; }
+        .rp-tira { display: flex; gap: 2px; height: 6px; margin-top: 6px; } .rp-tira i { min-width: 4px; border-radius: 3px; }
+        .rp-ficha-cab { display: flex; align-items: center; gap: 14px; margin: 24px 0 14px; } .rp-ficha-cab b { font-size: 1.15rem; display: block; overflow-wrap: anywhere; } .rp-ficha-cab small { color: var(--text-muted); font-size: .85rem; }
+        .rp-niveles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+        .rp-nivel { background: rgba(255, 255, 255, .025); border-top: 3px solid var(--c); border-radius: 4px 4px 12px 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+        .rp-nivel h4 { display: flex; justify-content: space-between; align-items: baseline; font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; } .rp-nivel h4 b { font-size: 1.4rem; font-weight: 800; color: var(--c); }
+        .rp-accion { font-size: .86rem; line-height: 1.4; overflow-wrap: anywhere; } .rp-momentos { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; align-items: center; } .rp-momentos small { color: var(--text-muted); }
+        .rp-momentos button { background: rgba(255, 255, 255, .07); border: 0; border-radius: 6px; color: #fff; font-family: 'Poppins', sans-serif; font-size: .78rem; padding: 4px 8px; cursor: pointer; font-variant-numeric: tabular-nums; transition: background .2s, transform .25s; } .rp-momentos button:hover { background: var(--cyber-blue); transform: translateY(-1px); }
+        .rp-nada, .rp-suma { color: var(--text-muted); font-size: .82rem; } .rp-suma { margin-top: auto; }
+        .rp-tabs.rp-tipos { margin-top: 0; width: 420px; max-width: 100%; } .rp-tipos button { padding: 8px 12px; font-size: 1rem; text-transform: none; }
         .rp-tabla { overflow-x: auto; }
         .rp-tabla table { border-spacing: 0; min-width: 860px; }
         .rp-tabla th { font-size: 0.85rem; padding: 8px 6px; text-transform: none; }
@@ -1065,10 +1099,13 @@
             .nav-item { flex-shrink: 0; }
         }
         @media (max-width: 860px) {
+            .rp-jugada { grid-template-columns: 40px auto 1fr; gap: 11px; } .rp-jugada .ir { display: none; } .hb-explica { flex-wrap: wrap; padding: 12px; } .hb-explica .nav { width: 100%; } .hb-explica .nav .hb-btn { flex: 1; min-height: 36px; }
+            .rp-niveles { grid-template-columns: minmax(0, 1fr); } .rp-momentos button { padding: 8px 11px; }
             .rp-dos, .rp-mosaico { grid-template-columns: minmax(0, 1fr); }
             .rp-edicion summary { min-height: 170px; }
             .hb-medio { height: auto; flex-direction: column; } .hb-chat { height: 110px; flex: none; }
             .hb-lado { width: auto; flex-direction: row; flex-wrap: wrap; } .hb-lado .hb-btn { flex: 1 1 40%; min-height: 34px; }
+            .hb-gol::before { width: 17px; height: 17px; left: 2.5px; top: 5px; }
             .hb-controles { flex-wrap: wrap; } .hb-controles .hb-btn { min-height: 34px; } .hb-tiempo { flex-basis: 100%; order: 9; }
             .hb-tablero b, .hb-tablero > div > span { font-size: 16px; } #rpExtra { margin-right: 4px; }
             .rp-wrap { padding: 0 12px; }
@@ -2907,6 +2944,7 @@
            HaxBall (node-haxball, licencia MIT) y se anota todo cuadro a cuadro.
            ============================================================ */
         const RP_FPS = 60;
+        const RP_NIVELES = ['increible', 'bien', 'normal', 'mala', 'malisima'];
         const RP_LIBS = [
             { global: 'pako', ruta: 'pako@2.1.0/dist/pako.min.js', sri: 'sha384-rNlaE5fs9dGIjmxWDALQh/RBAaGRYT5ChrzHo6tRfgrZ36iRFAiquP5g41Jsv+0j' },
             { global: 'abcHaxballAPI', ruta: 'node-haxball@2.3.1/src/api.js', sri: 'sha384-NQv/n47n145m/V2KwnUoBnKEO+zFtHx9KOqyI273oAbi8xOMM4aBsQHxYTQNovz1' }
@@ -3132,6 +3170,9 @@
             });
 
             const pases = [], tiros = [];
+            // Cada cosa que hace un jugador suma o resta: con eso sale el puntaje.
+            const acc = [], anota = (clave, f, nivel, pts, txt) => { const a = { clave, f, nivel, pts, txt }; acc.push(a); return a; };
+            const alArcoDist = (eq, f) => Math.hypot(geo.arcos[rival(eq)].x - bx[f], (geo.arcos[rival(eq)].y0 + geo.arcos[rival(eq)].y1) / 2 - by[f]) / largo;
             for (const fase of fases) {
                 const T = fase.toques, gol = fase.corte.gol;
                 if (gol) {
@@ -3190,15 +3231,15 @@
                         const dentro = apunta(t, 1);
                         const cerca = sig && Math.abs(bx[f1] - geo.arcos[rival(t.eq)].x) < largo * .33;
                         tiros.push({ ...fin, r: dentro ? 'arco' : 'afuera' });
-                        if (dentro && cerca) stats[sig.clave].atajadas++;
+                        if (dentro && cerca) { stats[sig.clave].atajadas++; const d = alArcoDist(t.eq, t.f) < .19; anota(sig.clave, sig.f, d ? 'increible' : 'bien', d ? .3 : .1, d ? 'Atajada a quemarropa' : 'Atajada'); }
                     } else if (dist(t.f, f1) >= 40 && hayDestino(t)) pases.push({ ...fin, q: 'mal' });
-                    else stats[t.clave].despejes++;
+                    else { stats[t.clave].despejes++; anota(t.clave, t.f, 'normal', 0, 'Despeje'); }
                 });
                 // Recuperaciones: se la saca a un rival y su equipo la conserva.
                 for (let i = 1; i < T.length; i++) {
                     if (T[i].eq === T[i - 1].eq) continue;
                     let r = i + 1; while (r < T.length && T[r].eq === T[i].eq) r++;
-                    if (!T[r] || T[r].f - T[i].f > 45) stats[T[i].clave].recup++;
+                    if (!T[r] || T[r].f - T[i].f > 45) { stats[T[i].clave].recup++; anota(T[i].clave, T[i].f, 'normal', .008, 'Recuperación'); }
                 }
                 // Posesión: del último equipo que la tocó.
                 for (let i = 0; i < T.length; i++) {
@@ -3210,6 +3251,40 @@
             tiros.forEach(t => { stats[t.clave].tiros++; if (t.r !== 'afuera') stats[t.clave].alArco++; });
             pases.sort((a, b) => a.f - b.f); tiros.sort((a, b) => a.f - b.f);
 
+            // --- Puntaje ---
+            const nom = c => c.slice(2);
+            for (const g of goles) {
+                if (g.contra) anota(g.autor, g.f, 'malisima', -.9, 'Gol en contra');
+                else if (g.autor) { const lejos = g.toque && alArcoDist(g.eq, g.toque.f) > .48; anota(g.autor, g.f, 'increible', lejos ? 1 : .8, lejos ? 'Golazo de lejos' : 'Gol'); }
+                if (g.asist) anota(g.asist, g.f, 'increible', .6, 'Asistencia para ' + nom(g.autor));
+                // El último hombre del equipo que lo recibió
+                const def = rival(g.eq), X = geo.arcos[def].x; let u = null, d = Infinity;
+                for (const p of j.jugadores) if (p.eq === def && p.x[g.f] === p.x[g.f] && Math.abs(p.x[g.f] - X) < d) { d = Math.abs(p.x[g.f] - X); u = p; }
+                if (u && !(g.contra && g.autor === u.clave)) anota(u.clave, g.f, 'mala', -.16, 'Gol recibido como último hombre');
+                const error = pases.filter(p => p.q === 'mal' && p.eq === def && p.f < g.f && g.f - p.f < 4 * RP_FPS).sort((a, b) => b.f - a.f)[0];
+                if (error && !error.fatal) error.fatal = true;
+            }
+            for (const p of pases) {
+                if (p.q === 'mal') { if (p.fatal) anota(p.clave, p.f, 'malisima', -.6, 'Pase errado que terminó en gol'); else anota(p.clave, p.f, 'mala', -.12, 'Pase mal hecho'); continue; }
+                if (p.q === 'medio') { anota(p.clave, p.f, 'normal', .02, 'Pase medio'); continue; }
+                const clavePase = tiros.some(t => t.clave === p.a && t.r !== 'gol' && t.f >= p.f1 && t.f - p.f1 < 2 * RP_FPS);
+                const avance = Math.sign(geo.arcos[rival(p.eq)].x) * (p.x1 - p.x) / largo;
+                if (clavePase) anota(p.clave, p.f, 'bien', .14, 'Dejó a ' + nom(p.a) + ' para patear');
+                else if (avance > .4) anota(p.clave, p.f, 'bien', .08, 'Pase largo a ' + nom(p.a));
+                else anota(p.clave, p.f, 'normal', .03, 'Pase bien hecho');
+            }
+            for (const t of tiros) {
+                if (t.r === 'arco') anota(t.clave, t.f, 'bien', .04, 'Tiro al arco');
+                else if (t.r === 'afuera') { const cara = alArcoDist(t.eq, t.f) < .16; anota(t.clave, t.f, cara ? 'malisima' : 'mala', cara ? -.35 : -.1, cara ? 'Erró un gol cantado' : 'Tiro afuera'); }
+            }
+            Object.values(stats).forEach(p => {
+                p.acciones = acc.filter(a => a.clave === p.clave).sort((a, b) => a.f - b.f);
+                p.niveles = {}; RP_NIVELES.forEach(v => { p.niveles[v] = p.acciones.filter(a => a.nivel === v).length; });
+                const t = p.acciones.reduce((q, a) => q + a.pts, 0);
+                // Arranca en 6 y cada vez cuesta más acercarse al 10 o al 1.
+                p.puntaje = !p.toques || (p.cuadros < 20 * RP_FPS && !p.niveles.increible && !p.niveles.malisima) ? null : Math.round(10 * (6 + (t > 0 ? 4 * Math.tanh(t / 4.5) : 5 * Math.tanh(t / 4.5)))) / 10;
+            });
+
             const lista = Object.values(stats).filter(p => p.cuadros > 3 * RP_FPS || p.toques);
             const eq = {};
             [1, 2].forEach(e => {
@@ -3220,7 +3295,7 @@
             [1, 2].forEach(e => { eq[e].posPct = Math.round(100 * eq[e].pos / posTotal); });
             eq[2].posPct = 100 - eq[1].posPct;
             lista.forEach(p => { p.posPct = Math.round(100 * p.pos / posTotal); });
-            lista.sort((a, b) => a.eq - b.eq || b.goles - a.goles || b.asist - a.asist || b.toques - a.toques);
+            lista.sort((a, b) => a.eq - b.eq || (b.puntaje ?? -1) - (a.puntaje ?? -1) || b.goles - a.goles || b.asist - a.asist || b.toques - a.toques);
 
             // Dominio: dónde estuvo la pelota en cada tramo de 10 segundos (+ = campo azul).
             const sentido = Math.sign(geo.arcos[2].x - geo.arcos[1].x) || 1, dominio = [];
@@ -3228,7 +3303,122 @@
                 const b = Math.floor(j.t[i] / 10); (dominio[b] = dominio[b] || { s: 0, c: 0 });
                 dominio[b].s += sentido * bx[i] / (largo / 2); dominio[b].c++;
             }
-            return { goles, pases, tiros, jugadores: lista, eq, dominio: Array.from(dominio, d => d && d.c > 30 ? Math.max(-1, Math.min(1, d.s / d.c)) : 0) };
+            const jugadas = rpJugadas(j, { fases, goles, pases, tiros, acc, largo, rival, alArcoDist, apunta });
+            const figura = lista.filter(p => p.puntaje != null).sort((a, b) => b.puntaje - a.puntaje || b.goles - a.goles || b.asist - a.asist)[0] || null;
+            return { figura, jugadas, goles, pases, tiros, jugadores: lista, eq, dominio: Array.from(dominio, d => d && d.c > 30 ? Math.max(-1, Math.min(1, d.s / d.c)) : 0) };
+        }
+
+        /* Jugadas destacadas. Para cada patada mira qué opciones había (arco libre, compañero solo),
+           cuáles podía cortar un rival a tiempo, y qué terminó pasando después. */
+        const RP_CORTE = [3.7, 2.5]; // dificultad mínima para brillante y para genial
+        const RP_JUGADA = {
+            brillante: { txt: 'Brillante', signo: '!!', color: '#1baca6' }, genial: { txt: 'Genial', signo: '!', color: '#5b8bd0' },
+            malo: { txt: 'Malo', signo: '?', color: '#ffa459' }, horrible: { txt: 'Horrible', signo: '??', color: '#fa412d' }
+        };
+        function rpJugadas(j, { fases, goles, pases, tiros, acc, largo, rival, alArcoDist, apunta }) {
+            const { n, bx, by, vx, vy, geo } = j, nom = c => c.slice(2), L = [];
+            const patadas = fases.flatMap(f => f.toques.filter(t => t.pat)), vel = patadas.map(t => Math.hypot(vx[t.f], vy[t.f])).sort((a, b) => a - b), VK = Math.max(3, vel[Math.floor(vel.length * .6)] || 6);
+            const radio = (j.jugadores[0] ? j.jugadores[0].radio : 15) + (j.discos[0] && j.discos[0].est[0] ? j.discos[0].est[0].r : 6);
+            const gente = (eq, i, menos) => j.jugadores.filter(p => p.eq === eq && p.clave !== menos && p.x[i] === p.x[i]).map(p => ({ clave: p.clave, x: p.x[i], y: p.y[i] }));
+            // Cuánto le sobra a la pelota para llegar sin que la corten (negativo: la cortan).
+            const paso = (x0, y0, x1, y1, R) => {
+                const D = Math.hypot(x1 - x0, y1 - y0) || 1; let m = 999;
+                for (let k = 2; k < 200; k += 3) {
+                    const d = Math.min(D, VK * 100 * (1 - Math.pow(.99, k))), X = x0 + (x1 - x0) * d / D, Y = y0 + (y1 - y0) * d / D;
+                    for (const r of R) m = Math.min(m, Math.hypot(r.x - X, r.y - Y) - radio - 2.2 * Math.max(0, k - 9));
+                    if (d >= D) return m;
+                }
+                return -999;
+            };
+            const arcoLibre = (x, y, eq, i) => { // qué parte del arco tiene libre
+                const a = geo.arcos[rival(eq)], R = gente(rival(eq), i); let c = 0, mejor = null, mm = 0;
+                for (let k = 0; k < 7; k++) { const Y = a.y0 + 10 + (a.y1 - a.y0 - 20) * k / 6, m = paso(x, y, a.x, Y, R); if (m > 0) { c++; if (m > mm) { mm = m; mejor = { x: a.x, y: Y }; } } }
+                return { parte: c / 7, mejor };
+            };
+            const opcion = (t) => { // mejor compañero al que podía dársela
+                const i = Math.max(0, t.f - 1), R = gente(rival(t.eq), i); let r = null;
+                for (const c of gente(t.eq, i, t.clave)) {
+                    if (Math.hypot(c.x - bx[i], c.y - by[i]) < 60) continue;
+                    const m = paso(bx[i], by[i], c.x, c.y, R); if (m < 6) continue;
+                    const v = arcoLibre(c.x, c.y, t.eq, i).parte * (Math.hypot(geo.arcos[rival(t.eq)].x - c.x, c.y) < largo * .5 ? 1 : .5);
+                    if (!r || v > r.v) r = { v, clave: c.clave, x: c.x, y: c.y };
+                }
+                return r;
+            };
+            const agrega = (tipo, peso, clave, f, que, porque, pudo, extra = {}) => L.push({ tipo, peso, clave, f, t: j.t[Math.min(n - 1, f)], que, porque, pudo, x: bx[f], y: by[f], ...extra });
+            const golEn = (eq, f, seg) => goles.find(g => g.eq === eq && g.f >= f && g.f - f < seg * RP_FPS);
+            const pct = v => v >= .95 ? 'todo el arco' : v >= .6 ? 'casi todo el arco' : v >= .35 ? 'medio arco' : v > 0 ? 'apenas un hueco' : 'ningún hueco claro';
+            const fin = t => { const p = pases.find(q => q.f === t.f && q.clave === t.clave) || tiros.find(q => q.f === t.f && q.clave === t.clave); return p ? { x1: p.x1, y1: p.y1, f1: p.f1 } : {}; };
+
+            for (const fase of fases) {
+                const T = fase.toques, g = fase.corte.gol;
+                if (g && !g.contra && g.toque) { // --- goles ---
+                    const k = g.toque, q = T.indexOf(k), i = Math.max(0, k.f - 1), libre = arcoLibre(bx[i], by[i], g.eq, i).parte, d = alArcoDist(g.eq, k.f);
+                    const roce = T.slice(q + 1).some(t => t.eq !== g.eq); let banda = false;
+                    if (!roce) for (let f = k.f + 2; f < g.f; f++) if (Math.abs(vy[f - 1]) > .8 && Math.sign(vy[f]) === -Math.sign(vy[f - 1]) && Math.abs(vy[f]) > .4) banda = true;
+                    let s0 = q; while (s0 > 0 && T[s0 - 1].clave === k.clave) s0--;
+                    const dir = Math.sign(geo.arcos[rival(g.eq)].x), f0 = T[s0].f, llevo = dir * (bx[k.f] - bx[f0]) / largo;
+                    const antes = gente(rival(g.eq), f0).filter(r => dir * (r.x - bx[f0]) > 0), elud = antes.filter(r => { const p = gente(rival(g.eq), k.f).find(z => z.clave === r.clave); return p && dir * (p.x - bx[k.f]) < -5; }).length;
+                    const hora = j.limite * 60 - g.t, clave = hora < 30 && Math.abs(g.r - g.a) <= 1;
+                    const peso = (1 - libre) * 1.5 + Math.min(d, .7) * 2 + (banda ? 1.1 : 0) + elud * .6 + Math.max(0, llevo) * 1.6 + (clave ? .6 : 0) - (roce ? 1.4 : 0);
+                    const r = [libre < .2 ? 'los rivales le tapaban casi todo el arco' : libre < .5 ? 'tenía poco arco libre' : '', d > .42 ? 'pateó desde muy lejos' : '', banda ? 'la metió con un rebote' : '', elud ? `dejó atrás a ${elud === 1 ? 'un rival' : elud + ' rivales'} en la corrida` : '', llevo > .3 ? 'la llevó él solo un buen tramo de cancha' : '', clave ? 'fue en los últimos segundos con el partido abierto' : ''].filter(Boolean);
+                    const op = opcion(k);
+                    agrega('bueno', peso, k.clave, k.f, `Gol de ${nom(k.clave)}, que dejó el partido ${g.r}-${g.a}.`, r.length ? 'Fue difícil: ' + r.join(', ') + '.' : 'Resolvió bien una chance clara.', op && op.v >= .5 && libre < .3 ? `Lo más simple era dársela a ${nom(op.clave)}, que estaba mejor ubicado. Se la jugó y le salió.` : libre < .3 ? 'No tenía un pase mejor: había que inventar algo, y lo inventó.' : '', { x1: bx[g.f], y1: by[g.f], f1: g.f });
+                    if (g.asist) { // --- asistencias ---
+                        const p = pases.filter(z => z.clave === g.asist && z.a === g.autor && z.f <= g.f && z.f >= fase.ini).pop();
+                        if (p) {
+                            const a = Math.max(0, p.f - 1), suyo = arcoLibre(bx[a], by[a], g.eq, a).parte, del = arcoLibre(p.x1, p.y1, g.eq, Math.min(n - 1, p.f1)).parte;
+                            const saca = gente(rival(g.eq), a).filter(z => dir * (z.x - p.x) > 0 && dir * (p.x1 - z.x) > 0).length, av = dir * (p.x1 - p.x) / largo;
+                            const w = Math.max(0, del - suyo) * 1.3 + saca * .65 + Math.max(0, av) * 1.5 + (p.q === 'medio' ? -.5 : 0) + (g.f - p.f1 < 60 ? .3 : 0);
+                            agrega('bueno', w, p.clave, p.f, `Asistencia para el gol de ${nom(g.autor)}.`, `${saca ? `El pase dejó afuera a ${saca === 1 ? 'un rival' : saca + ' rivales'}` : 'El pase salió justo'}${del > suyo + .25 ? ` y ${nom(g.autor)} quedó con ${pct(del)} libre` : ''}.`, suyo < .3 ? `Él no tenía tiro (${pct(suyo)}), así que soltarla era la decisión correcta.` : `También podía patear, pero ${nom(g.autor)} estaba mejor.`, { x1: p.x1, y1: p.y1, f1: p.f1 });
+                        }
+                    }
+                }
+                if (g && g.contra) agrega('horrible', 5, g.autor, T.filter(t => t.clave === g.autor).pop().f, `Gol en contra de ${nom(g.autor)}, que dejó el partido ${g.r}-${g.a}.`, 'El último toque fue suyo, y la pelota no venía de un tiro rival al arco.', 'Sacarla hacia un costado evitaba el gol.');
+
+                T.forEach((t, q) => {
+                    if (!t.pat || t.esGol) return;
+                    const i = Math.max(0, t.f - 1), d = alArcoDist(t.eq, t.f), sig = T.slice(q + 1).find(z => z.clave !== t.clave), tiro = tiros.find(z => z.f === t.f && z.clave === t.clave), pase = pases.find(z => z.f === t.f && z.clave === t.clave);
+                    const enContra = golEn(rival(t.eq), t.f, 4), aFavor = golEn(t.eq, t.f, 5), mismo = g && g.f - t.f < 5 * RP_FPS;
+                    // --- atajadas ---
+                    if (tiro && tiro.r === 'arco' && sig && sig.eq !== t.eq && Math.abs(bx[sig.f] - geo.arcos[sig.eq].x) < largo * .2) {
+                        const at = sig, linea = Math.abs(bx[at.f] - geo.arcos[at.eq].x) / largo, dt = at.f - t.f, libre = arcoLibre(bx[i], by[i], t.eq, i).parte, p = j.jugadores.find(z => z.clave === at.clave && z.x[i] === z.x[i]);
+                        const corrio = p ? Math.hypot(p.x[at.f] - p.x[i], p.y[at.f] - p.y[i]) : 0, contra = golEn(at.eq, at.f, 6), entro = golEn(t.eq, at.f, 2.5);
+                        const fuerza = Math.hypot(vx[t.f], vy[t.f]) / VK;
+                        if (!entro) {
+                            const w = (linea < .035 ? 1.1 : linea < .06 ? .5 : 0) + libre * 1.3 + Math.max(0, corrio - 30) / 75 + (dt < 16 ? .7 : 0) + (fuerza > 1.1 ? .3 : 0) + (contra ? 1 : 0);
+                            agrega('bueno', (w - .35) * 1.6, at.clave, at.f, `Le sacó el gol a ${nom(t.clave)}.`, [linea < .035 ? 'La pelota ya estaba por cruzar la línea' : 'El tiro iba adentro', libre > .4 ? `${nom(t.clave)} tenía ${pct(libre)} libre` : '', corrio > 60 ? 'tuvo que correr para llegar' : '', dt < 16 ? 'casi no tuvo tiempo de reaccionar' : ''].filter(Boolean).join(', ') + '.', contra ? 'Y encima, de esa jugada su equipo terminó haciendo un gol.' : 'Si no llegaba, era gol.', {});
+                        }
+                    }
+                    if (mismo && g.eq === t.eq) return; // la jugada terminó en gol propio: no hay error
+                    const libre = arcoLibre(bx[i], by[i], t.eq, i), op = opcion(t), F = fin(t);
+                    const altPase = op && { alt: { x: op.x, y: op.y } }, altTiro = libre.mejor && { alt: libre.mejor };
+                    // --- errores ---
+                    if (tiro && tiro.r === 'afuera' && libre.parte >= .7 && d < .3) {
+                        const feo = d < .2; agrega(feo ? 'horrible' : 'malo', feo ? 4 : 2.2, t.clave, t.f, `${nom(t.clave)} la tiró afuera ${feo ? 'desde muy cerca' : 'en una chance clara'}.`, `Tenía ${pct(libre.parte)} libre y nadie llegaba a taparlo.`, 'Con apuntar al hueco que marca la flecha alcanzaba.', { ...F, ...altTiro });
+                    } else if (pase && pase.q === 'mal' && enContra) {
+                        const cerca = Math.abs(bx[t.f] - geo.arcos[t.eq].x) < largo * .5;
+                        agrega(cerca || enContra.f - t.f < 2.5 * RP_FPS ? 'horrible' : 'malo', 3.5, t.clave, t.f, `${nom(t.clave)} regaló la pelota y ${enContra.f - t.f < 1.5 * RP_FPS ? 'al segundo' : `a los ${Math.round((enContra.f - t.f) / RP_FPS)} segundos`} fue gol${enContra.contra ? '' : ' de ' + nom(enContra.autor || '')}.`, `El pase le quedó servido a ${sig ? nom(sig.clave) : 'un rival'}${cerca ? ', y cerca de su propio arco' : ''}.`, libre.parte >= .6 && d < .45 ? `Podía patear: tenía ${pct(libre.parte)} libre.` : op && F.x1 != null && Math.hypot(op.x - F.x1, op.y - F.y1) > 90 ? `${nom(op.clave)} estaba libre para recibirla.` : 'Lo más seguro era despejarla lejos o aguantarla.', { ...F, ...(libre.parte >= .6 && d < .45 ? altTiro : altPase) });
+                    } else if (tiro && libre.parte <= .15 && op && op.v >= .7 && !aFavor) {
+                        agrega('malo', 1.6 + op.v + (enContra ? 1 : 0), t.clave, t.f, `${nom(t.clave)} pateó con el arco tapado.`, `No tenía ${libre.parte ? 'más que un hueco chico' : 'por dónde meterla'}${sig ? ` y se la quedó ${nom(sig.clave)}` : ''}.`, `${nom(op.clave)} estaba solo y con arco libre: el pase era mucho mejor.`, { ...F, ...altPase });
+                    } else if (!tiro && libre.parte >= .85 && d < .27 && !aFavor && !(T[q + 1] && T[q + 1].clave === t.clave && T[q + 1].f - t.f < 40)) {
+                        agrega('malo', 2 + libre.parte - d * 2, t.clave, t.f, `${nom(t.clave)} no aprovechó el arco libre.`, `Estaba cerca y tenía ${pct(libre.parte)} para él, ${pase ? `pero eligió pasarla${pase.a ? ' a ' + nom(pase.a) : ''} y no terminó en nada` : 'pero le salió desviada'}.`, 'Tenía que patear al arco.', { ...F, ...altTiro });
+                    } else if (pase && pase.q === 'mal') {
+                        const rem = tiros.find(z => z.eq !== t.eq && z.r === 'arco' && z.f > t.f && z.f - t.f < 2.5 * RP_FPS);
+                        if (rem && Math.abs(bx[t.f] - geo.arcos[t.eq].x) < largo * .5) agrega('malo', 1.9, t.clave, t.f, `${nom(t.clave)} perdió la pelota y casi le cuesta un gol.`, `Se la dio a ${sig ? nom(sig.clave) : 'un rival'}, y enseguida ${nom(rem.clave)} pateó al arco.`, op && F.x1 != null && Math.hypot(op.x - F.x1, op.y - F.y1) > 90 ? `${nom(op.clave)} estaba libre para recibirla.` : 'Convenía despejarla o aguantarla.', { ...F, ...altPase });
+                    }
+                });
+            }
+            L.forEach(z => { if (z.tipo === 'bueno') z.tipo = z.peso >= RP_CORTE[0] ? 'brillante' : z.peso >= RP_CORTE[1] ? 'genial' : ''; });
+            // Pocas y buenas: topes por jugador y por partido, y ninguna repetida en la misma jugada.
+            const TOPE = { brillante: [1, 2], genial: [2, 7], malo: [2, 7], horrible: [3, 8] }, cuenta = {}, salen = [];
+            L.filter(z => z.tipo).sort((a, b) => b.peso - a.peso).forEach(z => {
+                const a = z.tipo + z.clave, b = z.tipo; if ((cuenta[a] || 0) >= TOPE[z.tipo][0] || (cuenta[b] || 0) >= TOPE[z.tipo][1]) { if (z.tipo !== 'brillante') return; z.tipo = 'genial'; }
+                if (salen.some(s => s.clave === z.clave && Math.abs(s.f - z.f) < 1.5 * RP_FPS)) return;
+                cuenta[z.tipo + z.clave] = (cuenta[z.tipo + z.clave] || 0) + 1; cuenta[z.tipo] = (cuenta[z.tipo] || 0) + 1; salen.push(z);
+            });
+            salen.todas = L;
+            return salen.sort((a, b) => a.f - b.f);
         }
 
         /* ============================================================
@@ -3242,6 +3432,12 @@
         const rpAnim = (el, cuadros, ms, demora = 0) => rpQuieto.matches || !el || !el.animate ? null : el.animate(cuadros, { duration: ms, delay: demora, easing: RP_CURVA, fill: 'backwards' });
         const rpDesliz = () => rpQuieto.matches ? 'auto' : 'smooth';
         const RP_COLOR = { 1: 'var(--rp-rojo)', 2: 'var(--rp-azul)' };
+        const RP_NIV = {
+            increible: { txt: 'Increíble', plural: 'Increíbles', color: '#22c7e8' }, bien: { txt: 'Bien', plural: 'Bien', color: '#1fc97e' }, normal: { txt: 'Normal', plural: 'Normales', color: '#9fb0cc' },
+            mala: { txt: 'Mala', plural: 'Malas', color: '#ffa64d' }, malisima: { txt: 'Malísima', plural: 'Malísimas', color: '#ff5c8d' }
+        };
+        const rpNivel = v => v >= 8.5 ? 'increible' : v >= 7 ? 'bien' : v >= 5.8 ? 'normal' : v >= 4.5 ? 'mala' : 'malisima';
+        const rpNota = (p, grande) => p.puntaje == null ? `<span class="rp-puntos sin${grande ? ' g' : ''}" title="Casi no participó">–</span>` : `<span class="rp-puntos${grande ? ' g' : ''}" style="background:${RP_NIV[rpNivel(p.puntaje)].color}">${p.puntaje.toFixed(1).replace('.', ',')}</span>`;
         const RP_CAL = {
             bien: { txt: 'Bien hecho', signo: '✓', color: 'var(--rp-bien)', trazo: '' },
             medio: { txt: 'Medio', signo: '~', color: 'var(--rp-medio)', trazo: '10 5' },
@@ -3378,6 +3574,7 @@
                 <div class="rp-visor" id="rpVisor">
                     <div class="hb-tablero" id="rpTablero"><div><i style="background:#e56e56"></i><b id="rpGR">0</b><span>-</span><b id="rpGA">0</b><i style="background:#5689e5"></i></div><div><span id="rpExtra">OVERTIME!</span><b id="rpCrono">00:00</b></div></div>
                     <div class="hb-cancha"><canvas id="rpCanvas" tabindex="0" aria-label="Reproductor del partido. Espacio para pausar, flechas para adelantar o atrasar 5 segundos."></canvas><button class="hb-btn hb-saltar" id="rpSaltarPausa"></button></div>
+                    <div class="hb-explica" id="rpExplica" aria-live="polite" hidden></div>
                     <div class="hb-abajo" id="rpAbajo">
                         <div class="hb-medio"><div class="hb-chat" id="rpChat" tabindex="0" aria-label="Chat de la sala"></div>
                             <div class="hb-lado">${[['sonido', 'Sonido'], ['tribuna', 'Tribuna'], ['chat', 'Sonido del chat']].map(o => `<button class="hb-btn ${rpOpc[o[0]] ? '' : 'no'}" data-opc="${o[0]}" aria-pressed="${!!rpOpc[o[0]]}">${o[1]}: ${rpOpc[o[0]] ? 'sí' : 'no'}</button>`).join('')}<button class="hb-btn" id="rpPantalla">Pantalla completa</button></div></div>
@@ -3385,12 +3582,12 @@
                             <button class="hb-btn" id="rpInicio" aria-label="Volver al inicio">${RP_ICO.inicio}</button><button class="hb-btn" id="rpPlay" aria-label="Reproducir">${RP_ICO.play}</button>
                             <span class="hb-vel" id="rpVel">${rp.vel}x</span><button class="hb-btn" data-vel="-1" aria-label="Más lento">-</button><button class="hb-btn" data-vel="1" aria-label="Más rápido">+</button>
                             <span class="hb-reloj" id="rpReloj">0:00</span>
-                            <div class="hb-tiempo"><input type="range" id="rpBarra" min="0" max="${j.n - 1}" value="0" step="1" aria-label="Momento del partido">${a.goles.map(g => `<i style="left:${100 * g.f / j.n}%;background:${g.eq === 1 ? '#e56e56' : '#5689e5'}"></i>`).join('')}</div>
+                            <div class="hb-tiempo"><input type="range" id="rpBarra" min="0" max="${j.n - 1}" value="0" step="1" aria-label="Momento del partido">${a.goles.map(g => `<button class="hb-gol" tabindex="-1" data-ver="${g.f}" style="left:${100 * g.f / j.n}%;color:${g.eq === 1 ? '#e56e56' : '#5689e5'}" data-tip="${rpEsc(`Gol de ${g.autor ? rpJug(g.autor).nombre + (g.contra ? ' (en contra)' : '') : rpEquipo(g.eq).nombre}\n${rpMin(g.t)} · ${g.r}-${g.a}`)}" aria-label="Ver gol del minuto ${rpMin(g.t)}"></button>`).join('')}</div>
                         </div>
                     </div>
                 </div>
                 <div class="rp-tabs" role="tablist">
-                    ${[['resumen', 'Resumen'], ['jugadores', 'Jugadores'], ['pases', 'Pases'], ['calor', 'Mapa de calor'], ['tiros', 'Tiros']].map(t => `<button role="tab" data-tab="${t[0]}" aria-selected="${t[0] === rp.tab}">${t[1]}</button>`).join('')}<i class="rp-pill" id="rpPill"></i>
+                    ${[['resumen', 'Resumen'], ['jugadores', 'Jugadores'], ['mapas', 'Mapas'], ['jugadas', 'Jugadas']].map(t => `<button role="tab" data-tab="${t[0]}" aria-selected="${t[0] === rp.tab}">${t[1]}</button>`).join('')}<i class="rp-pill"></i>
                 </div>
                 <div id="rpTab"></div>`;
             rpPrepararCanvas();
@@ -3521,7 +3718,7 @@
         function rpMedir() {
             const v = rpEl('rpVisor'), c = rpEl('rpCanvas'); if (!v || !c || !rp) return;
             const g = rp.j.geo, W = v.clientWidth, llena = document.fullscreenElement === v;
-            const H = llena ? Math.max(160, v.clientHeight - rpEl('rpAbajo').offsetHeight - rpEl('rpTablero').offsetHeight - 12) : Math.max(260, Math.min(640, innerHeight * .74));
+            const H = llena ? Math.max(160, v.clientHeight - rpEl('rpAbajo').offsetHeight - rpEl('rpExplica').offsetHeight - rpEl('rpTablero').offsetHeight - 12) : Math.max(260, Math.min(640, innerHeight * .74));
             // En canchas grandes no se achica todo: la cámara sigue a la pelota, igual que en HaxBall.
             const minimo = W < 700 ? .42 : .9;
             const z = Math.max(llena ? Math.min(W / (2 * g.w), H / (2 * g.h)) : W / (2 * g.w), minimo);
@@ -3620,6 +3817,7 @@
             });
             j.discos.forEach(d => { const e = rpEnF(d.est, i); if (!e || e.r <= 0) return; const [X, Y] = pos(d); x.beginPath(); x.arc(X, Y, e.r, 0, 2 * Math.PI); if (!e.oculto) { x.fillStyle = e.color; x.fill(); } x.strokeStyle = 'black'; x.stroke(); });
 
+            if (rp.jug && !P) rpDibujarJugada(x, i, enCancha);
             x.resetTransform(); x.translate(c.width / 2, c.height / 2);
             const chico = Math.min(1, c.width / 620); x.scale(chico, chico); // en celulares los carteles no entrarían
             const gris = P ? 'grayscale(70%)' : ''; if (rp.gris !== gris) c.style.filter = rp.gris = gris;
@@ -3637,6 +3835,29 @@
                 x.globalAlpha = 1;
             }
             rpTablero(i);
+        }
+        function rpDibujarJugada(x, i, enCancha) {
+            const z = rp.jug; if (i < z.f - 1 || i > z.f + 100) return;
+            const col = RP_JUGADA[z.tipo].color, quieto = rp.frena > 0 || !rp.andando && i <= z.f + 2;
+            const flecha = (pts, c, punt) => {
+                const [X, Y] = pts[pts.length - 1]; if (Math.hypot(X - z.x, Y - z.y) < 25 && pts.length < 3) return;
+                // La punta apunta como venía la pelota en el último tramo
+                let k = pts.length - 2; while (k > 0 && Math.hypot(X - pts[k][0], Y - pts[k][1]) < 26) k--;
+                const D = Math.hypot(X - pts[k][0], Y - pts[k][1]) || 1, u = (X - pts[k][0]) / D, v = (Y - pts[k][1]) / D, tramo = [...pts.slice(0, k + 1), [X - u * 12, Y - v * 12]];
+                [['rgba(0,0,0,.55)', 9, 3], [c, 5, 0]].forEach(([s, w, m]) => {
+                    x.save(); x.strokeStyle = x.fillStyle = s; x.lineWidth = w; x.lineCap = x.lineJoin = 'round'; if (punt) x.setLineDash([12, 11]);
+                    x.beginPath(); tramo.forEach((p, q) => q ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.stroke(); x.setLineDash([]);
+                    const a = 17 + m, b = 9 + m; x.beginPath(); x.moveTo(X + u * m, Y + v * m); x.lineTo(X - u * a - v * b, Y - v * a + u * b); x.lineTo(X - u * a + v * b, Y - v * a - u * b); x.closePath(); x.fill(); x.restore();
+                });
+            };
+            if (quieto) {
+                if (z.f1 > z.f) { const R = [], j = rp.j; for (let f = z.f; f < z.f1; f += 2) R.push([j.bx[f], j.by[f]]); R.push([z.x1, z.y1]); flecha(R, col); }
+                if (z.alt) flecha([[z.x, z.y], [z.alt.x, z.alt.y]], '#7ee08a', true);
+            }
+            const o = enCancha.find(e => e.p.clave === z.clave); if (!o) return;
+            const X = o.X + 14, Y = o.Y - 16; x.save(); x.globalAlpha = Math.min(1, (z.f + 100 - i) / 20);
+            x.beginPath(); x.arc(X, Y + 1.5, 13, 0, 7); x.fillStyle = 'rgba(0,0,0,.45)'; x.fill(); x.beginPath(); x.arc(X, Y, 12.5, 0, 7); x.fillStyle = col; x.fill();
+            x.fillStyle = '#fff'; x.font = "800 17px 'Open Sans', Arial, sans-serif"; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(RP_JUGADA[z.tipo].signo, X, Y + 1); x.restore();
         }
         function rpTablero(i) {
             const { j } = rp, T = rp.dom && rp.dom.barra.isConnected ? rp.dom : (rp.dom = { gr: rpEl('rpGR'), ga: rpEl('rpGA'), crono: rpEl('rpCrono'), extra: rpEl('rpExtra'), reloj: rpEl('rpReloj'), barra: rpEl('rpBarra'), pausa: rpEl('rpSaltarPausa'), txt: {} });
@@ -3694,7 +3915,12 @@
         function rpBucle(ahora) {
             if (!rp || !rp.andando) return;
             const ms = Math.min(100, rp.ultimo ? ahora - rp.ultimo : 16); rp.ultimo = ahora;
-            rpAvanzar(ms / 1000 * RP_FPS * rp.vel);
+            const paso = ms / 1000 * RP_FPS * rp.vel, z = rp.jug;
+            if (rp.frena > 0) { // el momento de la jugada queda quieto un ratito, con las flechas
+                rp.frena -= ms; if (rp.seVe) rpDibujar(0); rp.raf = requestAnimationFrame(rpBucle); return;
+            }
+            if (z && !rp.jugVista && !rp.pausa && rp.f <= z.f && rp.f + paso >= z.f) { rp.f = z.f; rp.jugVista = true; rp.frena = z.alt ? 3200 : 2000; rpAudio.callar(); }
+            else rpAvanzar(paso);
             const fin = !rp.pausa && rp.f >= rp.j.n - 1; if (fin) rp.f = rp.j.n - 1;
             rpEventos(); rpAudio.tribuna(ms, Math.min(rp.j.n - 1, Math.floor(rp.f))); if (rp.seVe) rpDibujar(ms);
             if (fin) rpPausar(); else rp.raf = requestAnimationFrame(rpBucle);
@@ -3742,21 +3968,24 @@
         const rpPct = p => { const t = p.bien + p.medio + p.mal; return t ? Math.round(100 * (p.bien + p.medio) / t) + '%' : '–'; };
 
         function rpPildora(ya) { // el fondo azul que se desliza entre pestañas
-            const p = rpEl('rpPill'), b = p && p.parentElement.querySelector('[aria-selected="true"]'); if (!b) return;
-            if (ya) p.style.transition = 'none';
-            p.style.width = b.offsetWidth + 'px'; p.style.height = b.offsetHeight + 'px'; p.style.transform = `translate(${b.offsetLeft}px, ${b.offsetTop}px)`;
-            if (ya) { p.offsetWidth; p.style.transition = ''; }
+            rpEl('rpAnalisis').querySelectorAll('.rp-pill').forEach(p => {
+                const b = p.parentElement.querySelector('[aria-selected="true"]'); if (!b) return;
+                if (ya) p.style.transition = 'none';
+                p.style.width = b.offsetWidth + 'px'; p.style.height = b.offsetHeight + 'px'; p.style.transform = `translate(${b.offsetLeft}px, ${b.offsetTop}px)`;
+                if (ya) { p.offsetWidth; p.style.transition = ''; }
+            });
         }
-        async function rpCambiarTab(cual) {
-            if (cual === rp.tab) return;
-            const bs = [...rpEl('rpAnalisis').querySelectorAll('[data-tab]')], n = t => bs.findIndex(b => b.dataset.tab === t), lado = n(cual) > n(rp.tab) ? 1 : -1;
-            const z = rpEl('rpTab'), yo = rp, h0 = z.offsetHeight; rp.tab = cual;
-            bs.forEach(b => b.setAttribute('aria-selected', b.dataset.tab === cual)); rpPildora();
+        // Sirve para las pestañas (dato 'tab') y para el tipo de mapa (dato 'mapa').
+        async function rpCambiarTab(dato, cual) {
+            if (cual === rp[dato]) return;
+            const bs = [...rpEl('rpAnalisis').querySelectorAll(`[data-${dato}]`)], n = t => bs.findIndex(b => b.dataset[dato] === t), lado = n(cual) > n(rp[dato]) ? 1 : -1;
+            const id = dato === 'tab' ? 'rpTab' : 'rpMapa', z = rpEl(id), yo = rp, h0 = z.offsetHeight; rp[dato] = cual;
+            bs.forEach(b => b.setAttribute('aria-selected', b.dataset[dato] === cual)); rpPildora();
             z.getAnimations().forEach(a => a.cancel());
             const sale = rpAnim(z, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-18 * lado}px)` }], 120);
             if (sale) { try { await sale.finished; } catch (e) { return; } }
-            if (rp !== yo || rp.tab !== cual || rpEl('rpTab') !== z) return;
-            rpPintarTab();
+            if (rp !== yo || rp[dato] !== cual || rpEl(id) !== z) return;
+            if (dato === 'tab') rpPintarTab(); else rpPintarMapa();
             z.style.overflow = 'clip';
             const entra = rpAnim(z, [{ height: h0 + 'px', opacity: 0, transform: `translateX(${22 * lado}px)` }, { height: z.offsetHeight + 'px', opacity: 1, transform: 'none' }], 380);
             if (entra) entra.onfinish = entra.oncancel = () => { z.style.overflow = ''; }; else z.style.overflow = '';
@@ -3766,15 +3995,53 @@
             const z = rpEl('rpTab'), todos = q => [...z.querySelectorAll(q)];
             todos('.rp-comp i').forEach((b, i) => { b.style.transformOrigin = i & 1 ? 'right' : 'left'; rpAnim(b, [{ transform: 'scaleX(0)' }, { transform: 'none' }], 620, 60 + (i >> 1) * 45); });
             todos('.rp-jugpase i:not(.rp-punto)').forEach(b => { b.style.transformOrigin = 'left'; rpAnim(b, [{ transform: 'scaleX(0)' }, { transform: 'none' }], 560, 80); });
-            todos('.rp-gol, .rp-tabla tbody tr').forEach((f, i) => rpAnim(f, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], 340, Math.min(i, 14) * 28));
+            todos('.rp-gol, .rp-jugada, .rp-tabla tbody tr').forEach((f, i) => rpAnim(f, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], 340, Math.min(i, 14) * 28));
+            todos('.rp-tira').forEach(b => { b.style.transformOrigin = 'left'; rpAnim(b, [{ transform: 'scaleX(0)' }, { transform: 'none' }], 620, 120); });
+            todos('.rp-puntos.g').forEach((b, i) => rpAnim(b, [{ transform: 'scale(.5)', opacity: 0 }, { transform: 'none', opacity: 1 }], 420, 60 + i * 45));
+            todos('.rp-nivel').forEach((n, i) => rpAnim(n, [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], 400, 160 + i * 45));
             todos('rect[data-ir]').forEach((b, i) => rpAnim(b, [{ transform: 'scaleY(0)' }, { transform: 'none' }], 480, 80 + i * 10));
             todos('.rp-mapa .rp-marca').forEach((b, i, t) => rpAnim(b, [{ opacity: 0 }, {}], 300, 60 + 320 * i / t.length));
         }
 
         function rpPintarTab() {
             const z = rpEl('rpTab');
-            z.innerHTML = { resumen: rpTabResumen, jugadores: rpTabJugadores, pases: rpTabPases, calor: rpTabCalor, tiros: rpTabTiros }[rp.tab]();
-            if (rp.tab === 'calor') rpPintarCalor();
+            z.innerHTML = { resumen: rpTabResumen, jugadores: rpTabJugadores, mapas: rpTabMapas, jugadas: rpTabJugadas }[rp.tab]();
+            if (rp.tab === 'mapas') { rpPintarMapa(); rpPildora(true); }
+        }
+        /* ---------- Jugadas destacadas ---------- */
+        const rpSello = (t, g) => `<span class="rp-sig${g ? ' g' : ''}" style="background:${RP_JUGADA[t].color}" title="${RP_JUGADA[t].txt}">${RP_JUGADA[t].signo}</span>`;
+        const rpJugadasFiltradas = () => rp.a.jugadas.filter(z => (rp.verJ || {})[z.tipo] !== 0 && rpFiltra(rp.selJ || 'todos')({ clave: z.clave, eq: +z.clave[0] }));
+        function rpTabJugadas() {
+            const J = rp.a.jugadas, ver = rp.verJ || (rp.verJ = { brillante: 1, genial: 1, malo: 1, horrible: 1 }), sel = rp.selJ || (rp.selJ = 'todos');
+            const base = J.filter(z => rpFiltra(sel)({ clave: z.clave, eq: +z.clave[0] })), L = rpJugadasFiltradas();
+            return `<div class="rp-bloque"><h3>Jugadas destacadas</h3><p class="rp-nota">Tocá una para verla en el replay, con la explicación. Las brillantes son muy raras: en la mayoría de los partidos no hay ninguna.</p>
+                <div class="rp-fila"><select id="rpSelJ" aria-label="Filtrar jugadas">${rpOpciones(sel, true)}</select>${Object.keys(RP_JUGADA).map(t => `<button class="rp-btn ${ver[t] ? 'activo' : ''}" data-tipoj="${t}" aria-pressed="${!!ver[t]}">${rpSello(t)}${RP_JUGADA[t].txt} (${base.filter(z => z.tipo === t).length})</button>`).join('')}</div>
+                <div class="rp-jugadas">${L.map(z => `<button class="rp-jugada ${rp.jug === z ? 'viendo' : ''}" data-jugada="${J.indexOf(z)}"><span class="min">${rpMin(z.t)}</span>${rpSello(z.tipo, true)}<span class="txt"><b><i class="rp-punto e${z.clave[0]}"></i>${rpEsc(rpJug(z.clave).nombre)}</b><span>${rpEsc(z.que)}</span></span><span class="ir">Ver ▶</span></button>`).join('') || '<p class="rp-vacio">No hay jugadas para mostrar con este filtro.</p>'}</div></div>`;
+        }
+        function rpVerJugada(z) {
+            rpVer(z.f); rp.jug = z; rp.jugVista = false; rp.frena = 0;
+            const L = rpJugadasFiltradas(), i = L.indexOf(z), caja = rpEl('rpExplica'), era = !caja.hidden;
+            caja.hidden = false;
+            caja.innerHTML = `${rpSello(z.tipo, true)}<div class="cuerpo"><h4><span style="color:${RP_JUGADA[z.tipo].color}">${RP_JUGADA[z.tipo].txt}</span> <i class="rp-punto e${z.clave[0]}"></i>${rpEsc(rpJug(z.clave).nombre)} <small>${rpMin(z.t)}</small></h4><p>${rpEsc(z.que)} ${rpEsc(z.porque)}</p>${z.pudo ? `<p class="pudo"><b>${z.tipo === 'malo' || z.tipo === 'horrible' ? 'Qué pudo hacer:' : 'La decisión:'}</b> ${rpEsc(z.pudo)}</p>` : ''}${z.alt ? '<p class="ley"><span><svg width="26" height="8" aria-hidden="true"><path d="M1 4h24" stroke="' + RP_JUGADA[z.tipo].color + '" stroke-width="3"/></svg>Lo que hizo</span><span><svg width="26" height="8" aria-hidden="true"><path d="M1 4h24" stroke="#7ee08a" stroke-width="3" stroke-dasharray="7 4"/></svg>Lo mejor</span></p>' : ''}</div>
+                <div class="nav"><button class="hb-btn" data-jugada="${rp.a.jugadas.indexOf(L[i - 1])}" ${i > 0 ? '' : 'disabled'} aria-label="Jugada anterior">◀</button><button class="hb-btn" data-jugada="${rp.a.jugadas.indexOf(z)}">Repetir</button><button class="hb-btn" data-jugada="${rp.a.jugadas.indexOf(L[i + 1])}" ${i >= 0 && i < L.length - 1 ? '' : 'disabled'} aria-label="Jugada siguiente">▶</button><button class="hb-btn" id="rpCerrarJ" aria-label="Cerrar explicación">✕</button></div>`;
+            rpAnim(caja, [{ opacity: 0, transform: era ? 'translateX(14px)' : 'translateY(-10px)' }, { opacity: 1, transform: 'none' }], 320);
+            rpAnim(caja.firstChild, [{ transform: 'scale(.3) rotate(-25deg)' }, { transform: 'none' }], 520, 80);
+            rpEl('rpTab').querySelectorAll('[data-jugada]').forEach(b => b.classList.toggle('viendo', +b.dataset.jugada === rp.a.jugadas.indexOf(z)));
+            rpMedir();
+        }
+        function rpCerrarJugada() {
+            if (!rp || !rp.jug) return;
+            rp.jug = null; rp.frena = 0; rpEl('rpExplica').hidden = true; rpMedir();
+            rpEl('rpTab').querySelectorAll('.rp-jugada.viendo').forEach(b => b.classList.remove('viendo'));
+        }
+
+        function rpTabMapas() {
+            if (!rp.mapa) rp.mapa = 'pases';
+            return `<div class="rp-tabs rp-tipos" role="tablist" aria-label="Tipo de mapa">${[['pases', 'Pases'], ['calor', 'Calor'], ['tiros', 'Tiros']].map(t => `<button role="tab" data-mapa="${t[0]}" aria-selected="${t[0] === rp.mapa}">${t[1]}</button>`).join('')}<i class="rp-pill"></i></div><div id="rpMapa"></div>`;
+        }
+        function rpPintarMapa() {
+            rpEl('rpMapa').innerHTML = { pases: rpTabPases, calor: rpTabCalor, tiros: rpTabTiros }[rp.mapa]();
+            if (rp.mapa === 'calor') rpPintarCalor();
         }
 
         function rpTabResumen() {
@@ -3790,7 +4057,8 @@
             const barras = D.map((v, i) => { const h = Math.abs(v) * 92; return `<rect class="rp-marca" data-ir="${i * 10}" data-tip="${rpEsc(`${rpMin(i * 10)} a ${rpMin(i * 10 + 10)}\nLa pelota estuvo más en campo de ${rpEquipo(v > 0 ? 2 : 1).nombre}`)}" x="${i * w + 1}" y="${v > 0 ? 100 - h : 100}" width="${Math.max(1, w - 2)}" height="${Math.max(1.5, h)}" rx="2" fill="${RP_COLOR[v > 0 ? 1 : 2]}"/>`; }).join('');
             const marcas = a.goles.map(g => `<g data-tip="${rpEsc(`Gol de ${rpEquipo(g.eq).nombre} (${g.r}-${g.a})\n${rpMin(g.t)}`)}"><circle cx="${Math.min(994, g.t / 10 * w)}" cy="${g.eq === 1 ? 7 : 193}" r="6" fill="#fff500" stroke="#0a142c" stroke-width="2"/></g>`).join('');
             let ejes = ''; for (let s = 0; s < D.length * 10; s += tick) ejes += `<text x="${s / 10 * w}" y="224" class="rp-eje">${rpMin(s)}</text>`;
-            return `<div class="rp-dos">
+            const f = a.figura;
+            return `${f ? `<div class="rp-figura">${rpNota(f, true)}<div><small>Figura del partido</small><b>${rpEsc(f.nombre)}</b><span><i class="rp-punto e${f.eq}"></i>${rpEsc(rpEquipo(f.eq).nombre)} · ${f.goles} ${f.goles === 1 ? 'gol' : 'goles'} · ${f.asist} ${f.asist === 1 ? 'asistencia' : 'asistencias'}</span></div></div>` : ''}<div class="rp-dos">
                 <div class="rp-bloque"><h3>Goles</h3><p class="rp-nota">Tocá un gol para ver la jugada.</p>${goles || '<p class="rp-vacio">No hubo goles.</p>'}</div>
                 <div class="rp-bloque"><h3>Comparación</h3>${rpLeyendaEquipos()}
                     ${fila('Posesión', e[1].posPct, e[2].posPct, '%')}${fila('Tiros', e[1].tiros, e[2].tiros)}${fila('Tiros al arco', e[1].alArco, e[2].alArco)}
@@ -3802,10 +4070,34 @@
 
         function rpTabJugadores() {
             const P = rp.a.jugadores;
-            return `<div class="rp-tabla"><table><thead><tr><th>Jugador</th><th>Goles</th><th>Asist.</th><th>Pases bien</th><th>Medios</th><th>Mal</th><th>Precisión</th><th>Tiros</th><th>Al arco</th><th>Atajadas</th><th>Recup.</th><th>Toques</th><th>Posesión</th></tr></thead><tbody>
-                ${P.map(p => `<tr><td><i class="rp-punto e${p.eq}"></i>${rpEsc(p.nombre)}</td><td><b>${p.goles}</b>${p.enContra ? ` <span title="Goles en contra">(${p.enContra} e/c)</span>` : ''}</td><td><b>${p.asist}</b></td><td>${p.bien}</td><td>${p.medio}</td><td>${p.mal}</td><td>${rpPct(p)}</td><td>${p.tiros}</td><td>${p.alArco}</td><td>${p.atajadas}</td><td>${p.recup}</td><td>${p.toques}</td><td>${p.posPct}%</td></tr>`).join('')}
+            if (!P.some(p => p.clave === rp.selJug)) rp.selJug = (rp.a.figura || P[0] || {}).clave;
+            const tarjeta = p => `<button class="rp-jug ${p.clave === rp.selJug ? 'elegido' : ''}" data-jug="${rpEsc(p.clave)}" aria-pressed="${p.clave === rp.selJug}">${rpNota(p, true)}<span class="rp-jug-datos"><b>${rpEsc(p.nombre)}</b><small>${p === rp.a.figura ? '★ Figura · ' : ''}${p.puntaje == null ? 'Sin puntaje: casi no participó' : RP_NIV[rpNivel(p.puntaje)].txt}</small><span class="rp-tira">${RP_NIVELES.filter(v => p.niveles[v]).map(v => `<i style="flex:${p.niveles[v]};background:${RP_NIV[v].color}"></i>`).join('')}</span></span></button>`;
+            return `<div class="rp-bloque"><h3>Puntajes</h3><p class="rp-nota">Todos arrancan en 6. Cada jugada suma o resta según qué tan buena o mala fue. Cuanto más cerca del 10, más cuesta subir. Tocá un jugador para ver las suyas.</p>
+                <div class="rp-dos">${[1, 2].map(e => `<div><div class="rp-leyenda"><span><i class="rp-punto e${e}"></i>${rpEsc(rpEquipo(e).nombre)}</span></div>${P.filter(p => p.eq === e).map(tarjeta).join('')}</div>`).join('')}</div>
+                <div id="rpFicha">${rpFicha()}</div></div>
+                <div class="rp-bloque"><h3>Estadísticas</h3><div class="rp-tabla" style="margin-top:12px"><table><thead><tr><th>Jugador</th><th>Puntaje</th><th>Goles</th><th>Asist.</th><th>Pases bien</th><th>Medios</th><th>Mal</th><th>Precisión</th><th>Tiros</th><th>Al arco</th><th>Atajadas</th><th>Recup.</th><th>Toques</th><th>Posesión</th></tr></thead><tbody>
+                ${P.map(p => `<tr><td><i class="rp-punto e${p.eq}"></i>${rpEsc(p.nombre)}</td><td>${rpNota(p)}</td><td><b>${p.goles}</b>${p.enContra ? ` <span title="Goles en contra">(${p.enContra} e/c)</span>` : ''}</td><td><b>${p.asist}</b></td><td>${p.bien}</td><td>${p.medio}</td><td>${p.mal}</td><td>${rpPct(p)}</td><td>${p.tiros}</td><td>${p.alArco}</td><td>${p.atajadas}</td><td>${p.recup}</td><td>${p.toques}</td><td>${p.posPct}%</td></tr>`).join('')}
                 </tbody></table></div>${rpLeyendaEquipos()}
-                <p class="rp-nota" style="margin-top:14px">Precisión: pases que le llegaron a un compañero (bien + medios) sobre el total. Las patadas sin un compañero en esa dirección no cuentan como pase.</p>`;
+                <p class="rp-nota" style="margin-top:14px">Precisión: pases que le llegaron a un compañero (bien + medios) sobre el total. Las patadas sin un compañero en esa dirección no cuentan como pase.</p></div>`;
+        }
+        function rpFicha() { // qué hizo el jugador elegido, de lo increíble a lo malísimo
+            const p = rp.a.jugadores.find(q => q.clave === rp.selJug); if (!p) return '';
+            const signo = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(Math.abs(v) < .095 && v ? 2 : 1).replace('.', ',');
+            const col = v => {
+                const L = p.acciones.filter(a => a.nivel === v), n = RP_NIV[v], g = {};
+                L.forEach(a => { (g[a.txt] = g[a.txt] || []).push(a); });
+                const tot = L.reduce((q, a) => q + a.pts, 0);
+                return `<div class="rp-nivel" style="--c:${n.color}"><h4><span>${n.plural}</span><b>${L.length}</b></h4>${L.length ? Object.entries(g).sort((x, y) => Math.abs(y[1].reduce((q, a) => q + a.pts, 0)) - Math.abs(x[1].reduce((q, a) => q + a.pts, 0))).map(([t, A]) => `<div class="rp-accion"><span>${rpEsc(t)}${A.length > 1 ? ` <b>×${A.length}</b>` : ''}</span>${v === 'normal' ? '' : `<span class="rp-momentos">${A.slice(0, 12).map(a => `<button data-ver="${a.f}" aria-label="Ver: ${rpEsc(t)}, minuto ${rpMin(rp.j.t[a.f])}">${rpMin(rp.j.t[a.f])}</button>`).join('')}${A.length > 12 ? `<small>y ${A.length - 12} más</small>` : ''}</span>`}</div>`).join('') : '<p class="rp-nada">Ninguna</p>'}${L.length ? `<small class="rp-suma">${signo(tot)} en total</small>` : ''}</div>`;
+            };
+            return `<div class="rp-ficha-cab">${rpNota(p, true)}<div><b>${rpEsc(p.nombre)}</b><small>Tocá un minuto para ver la jugada.</small></div></div><div class="rp-niveles">${RP_NIVELES.map(col).join('')}</div>`;
+        }
+        function rpElegirJugador(clave) {
+            if (clave === rp.selJug) return;
+            rp.selJug = clave;
+            rpEl('rpTab').querySelectorAll('[data-jug]').forEach(b => { const si = b.dataset.jug === clave; b.classList.toggle('elegido', si); b.setAttribute('aria-pressed', si); });
+            rpEl('rpFicha').innerHTML = rpFicha();
+            rpAnim(rpEl('rpFicha').firstChild, [{ opacity: 0, transform: 'translateX(-14px)' }, { opacity: 1, transform: 'none' }], 320);
+            rpEl('rpFicha').querySelectorAll('.rp-nivel').forEach((n, i) => rpAnim(n, [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], 380, i * 45));
         }
 
         function rpTabPases() {
@@ -4008,11 +4300,16 @@ if (fin.top < 0 || fin.top > innerHeight * .6) window.scrollTo({ top: scrollY + 
                 }
                 else if (b = t('[data-vel]')) { rp.vel = RP_VEL[Math.max(0, Math.min(RP_VEL.length - 1, RP_VEL.indexOf(rp.vel) + +b.dataset.vel))]; rpEl('rpVel').textContent = rp.vel + 'x'; rpAnim(rpEl('rpVel'), [{ transform: `translateY(${-6 * b.dataset.vel}px)`, opacity: .2 }, { transform: 'none', opacity: 1 }], 220); }
                 else if (t('#rpPantalla')) { const v = rpEl('rpVisor'); document.fullscreenElement ? document.exitFullscreen() : v.requestFullscreen ? v.requestFullscreen() : v.webkitRequestFullscreen && v.webkitRequestFullscreen(); }
-                else if (b = t('[data-tab]')) rpCambiarTab(b.dataset.tab);
-                else if (b = t('[data-ver]')) rpVer(+b.dataset.ver);
+                else if (b = t('[data-tab]')) rpCambiarTab('tab', b.dataset.tab);
+                else if (b = t('[data-mapa]')) rpCambiarTab('mapa', b.dataset.mapa);
+                else if (b = t('[data-jug]')) rpElegirJugador(b.dataset.jug);
+                else if (t('#rpCerrarJ')) rpCerrarJugada();
+                else if (b = t('[data-jugada]')) { const z = rp.a.jugadas[b.dataset.jugada]; if (z) rpVerJugada(z); }
+                else if (b = t('[data-tipoj]')) { const q = b.dataset.tipoj; rp.verJ[q] = rp.verJ[q] ? 0 : 1; rpPintarTab(); rpEl('rpTab').querySelector(`[data-tipoj="${q}"]`).focus({ preventScroll: true }); }
+                else if (b = t('[data-ver]')) { rpCerrarJugada(); rpVer(+b.dataset.ver); }
                 else if (b = t('[data-ir]')) { const s = +b.dataset.ir; let f = 0; while (f < rp.j.n - 1 && rp.j.t[f] < s) f++; rpVer(f + 2 * RP_FPS); }
                 else if (b = t('[data-cal]')) { const q = b.dataset.cal, si = rp.verCal[q] = rp.verCal[q] ? 0 : 1; b.classList.toggle('activo', !!si); b.setAttribute('aria-pressed', !!si); rpEl('rpMapaPases').classList.toggle('sin-' + q, !si); }
-                else if (b = t('[data-calor]')) { rp.selCalor = b.dataset.calor; rpEl('rpSelCalor').value = rp.selCalor; rpFundirCalor(); rpEl('rpTab').scrollIntoView({ behavior: rpDesliz(), block: 'start' }); }
+                else if (b = t('[data-calor]')) { rp.selCalor = b.dataset.calor; rpEl('rpSelCalor').value = rp.selCalor; rpFundirCalor(); rpEl('rpMapa').scrollIntoView({ behavior: rpDesliz(), block: 'start' }); }
                 else if (t('#rpBajarBtn')) {
                     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rp.bytes], { type: 'application/octet-stream' }));
                     let n = rp.info.archivo || decodeURI(rp.info.url || '').split('?')[0].split('/').pop() || 'replay.hbr2';
@@ -4024,10 +4321,11 @@ if (fin.top < 0 || fin.top > innerHeight * .6) window.scrollTo({ top: scrollY + 
             sec.addEventListener('pointerup', () => { if (rp) rp.arrastra = false; });
             document.addEventListener('fullscreenchange', () => rpMedir());
             sec.addEventListener('change', e => {
-                const v = e.target.value, m = { rpSelPase: 'selPase', rpSelCalor: 'selCalor', rpSelTiro: 'selTiro' }[e.target.id];
+                const v = e.target.value, m = { rpSelPase: 'selPase', rpSelCalor: 'selCalor', rpSelTiro: 'selTiro', rpSelJ: 'selJ' }[e.target.id];
                 if (m === 'selCalor') { rp[m] = v; rpFundirCalor(); }
-                else if (m) { rp[m] = v; rpPintarTab(); rpEl(e.target.id).focus({ preventScroll: true }); rpEntrada(); }
-                else if (e.target.id === 'rpJuego') { rpPausar(); rp.selPase = rp.selCalor = rp.selTiro = null; rp.cruzado = null; rpMostrarJuego(+v); }
+                else if (m === 'selJ') { rp[m] = v; rpPintarTab(); rpEl('rpSelJ').focus({ preventScroll: true }); rpEntrada(); }
+                else if (m) { rp[m] = v; rpPintarMapa(); rpEl(e.target.id).focus({ preventScroll: true }); rpEntrada(); }
+                else if (e.target.id === 'rpJuego') { rpPausar(); rp.selPase = rp.selCalor = rp.selTiro = rp.selJug = rp.selJ = null; rp.jug = null; rp.cruzado = null; rpMostrarJuego(+v); }
             });
             sec.addEventListener('keydown', e => {
                 if (e.target.id !== 'rpCanvas') return;
