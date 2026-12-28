@@ -1084,6 +1084,36 @@
         .rp-tip { position: fixed; z-index: 1500; pointer-events: none; background: #050b18; border: 1px solid var(--cyber-blue); border-radius: 8px; padding: 7px 11px; font-size: 0.85rem; max-width: 260px; white-space: pre-line; box-shadow: 0 8px 20px rgba(0, 0, 0, .6); }
         .rp-vacio { color: var(--text-muted); padding: 24px 0; }
 
+        /* Mejores jugadas */
+        .mj-filtros { margin-bottom: 20px; } .mj-filtros .rp-lista-btn { min-width: 200px; } .rp-lista-menu small { margin-left: auto; padding-left: 14px; color: var(--text-muted); }
+        .rp-mini { display: block; width: 100%; height: auto; }
+        .mj-carta, .mj-fila { color: #fff; text-align: left; cursor: pointer; font-family: 'Poppins', sans-serif; border: 1px solid var(--border-glow); background: rgba(16, 29, 61, .55); transition: border-color .3s, box-shadow .35s, background .25s, transform .35s cubic-bezier(.22, 1, .36, 1); }
+        .mj-carta:focus-visible, .mj-fila:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+        .mj-top { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } .mj-top.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mj-top.n1 { grid-template-columns: minmax(0, 520px); }
+        .mj-carta { display: flex; flex-direction: column; padding: 0; border-radius: 16px; overflow: hidden; } .mj-carta:hover { border-color: var(--c); box-shadow: 0 12px 30px rgba(0, 0, 0, .35); transform: translateY(-3px); }
+        .mj-campo { position: relative; display: block; width: 100%; padding: 14px 14px 10px; background: rgba(4, 9, 22, .55); border-bottom: 1px solid var(--border-glow); }
+        .mj-num { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-muted); font-size: 1.35rem; text-align: center; }
+        .mj-campo .mj-num { position: absolute; left: 0; top: 0; min-width: 38px; padding: 3px 10px; background: var(--c); color: #fff; font-size: 1.5rem; line-height: 1.25; border-radius: 0 0 12px 0; }
+        .mj-cuerpo { display: flex; flex-direction: column; min-width: 0; } .mj-carta .mj-cuerpo { flex: 1; padding: 16px 18px 14px; gap: 9px; }
+        .mj-cat { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; font-size: .85rem; color: #fff; white-space: nowrap; }
+        .mj-quien { display: flex; align-items: center; gap: 9px; min-width: 0; font-weight: 600; font-size: 1rem; } .mj-quien span { min-width: 0; overflow-wrap: anywhere; } .mj-quien img { width: 26px; height: 26px; object-fit: contain; flex-shrink: 0; }
+        .mj-carta .mj-quien { font-size: 1.3rem; line-height: 1.25; } .mj-carta .mj-quien img { width: 36px; height: 36px; }
+        .mj-que { font-size: .88rem; line-height: 1.5; color: #c8d2e4; overflow-wrap: anywhere; }
+        .mj-pie { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: .82rem; color: var(--text-muted); } .mj-carta .mj-pie { margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .08); }
+        .mj-partido { display: flex; align-items: center; gap: 7px; min-width: 0; color: #e4eaf5; } .mj-partido span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .mj-partido b { white-space: nowrap; } .mj-partido img { width: 20px; height: 20px; object-fit: contain; flex-shrink: 0; }
+        .mj-donde b { color: #c8d2e4; font-weight: 600; }
+        .mj-ver { font-family: 'Rajdhani', sans-serif; font-weight: 700; color: var(--text-muted); white-space: nowrap; transition: color .25s, background .25s; } .mj-carta .mj-ver { padding: 11px; text-align: center; font-size: 1.05rem; color: #fff; background: rgba(0, 82, 255, .22); } .mj-carta:hover .mj-ver { background: var(--cyber-blue); } .mj-fila:hover .mj-ver { color: #fff; }
+        .mj-lista { display: grid; gap: 8px; margin-top: 18px; }
+        .mj-fila { display: grid; grid-template-columns: 34px 128px minmax(0, 1.25fr) minmax(0, 1fr) auto; gap: 18px; align-items: center; width: 100%; padding: 10px 18px 10px 12px; border-radius: 12px; } .mj-fila:hover { border-color: var(--c); background: rgba(24, 42, 86, .6); }
+        .mj-fila .mj-cuerpo { gap: 3px; } .mj-linea { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; } .mj-fila .mj-cat { font-size: .8rem; color: #c8d2e4; }
+        .mj-fila .ruta { stroke-width: 17; } .mj-fila .rp-mini circle:not([opacity]):not([fill="none"]) { stroke-width: 8; } .mj-fila .rp-mini g { stroke-width: 5; }
+        .mj-mas { display: block; margin: 18px auto 0; } .abriendo { pointer-events: none; opacity: .75; }
+        @media (prefers-reduced-motion: no-preference) {
+            .mj-carta:hover .ruta, .mj-fila:hover .ruta, .mj-carta:focus-visible .ruta, .mj-fila:focus-visible .ruta { stroke-dasharray: 1; animation: mj-traza 1s cubic-bezier(.45, 0, .3, 1); }
+            .mj-carta:hover .punta, .mj-fila:hover .punta, .mj-carta:focus-visible .punta, .mj-fila:focus-visible .punta { animation: mj-punta 1s; }
+        }
+        @keyframes mj-traza { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } } @keyframes mj-punta { 0%, 88% { opacity: 0; } 100% { opacity: 1; } }
+
         .rp-mosaico { overflow-anchor: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; grid-auto-flow: dense; }
         .rp-edicion { border: 1px solid var(--border-glow); border-radius: 16px; background: rgba(16, 29, 61, 0.55); overflow: hidden; transition: border-color .3s, box-shadow .35s; }
         .rp-edicion:hover, .rp-edicion[open] { border-color: var(--cyber-blue); box-shadow: 0 10px 28px rgba(0, 82, 255, .16); }
@@ -1121,6 +1151,8 @@
             .rp-jugada { grid-template-columns: 40px auto 1fr; gap: 11px; } .rp-jugada .ir { display: none; } .hb-explica { flex-wrap: wrap; padding: 12px; } .hb-explica .nav { width: 100%; } .hb-explica .nav .hb-btn { flex: 1; min-height: 36px; }
             .rp-niveles { grid-template-columns: minmax(0, 1fr); } .rp-momentos button { padding: 8px 11px; }
             .rp-dos, .rp-mosaico { grid-template-columns: minmax(0, 1fr); }
+            .mj-top, .mj-top.n2, .mj-top.n1 { grid-template-columns: minmax(0, 1fr); } .mj-filtros .rp-lista, .mj-filtros .rp-lista-btn { width: 100%; }
+            .mj-fila { grid-template-columns: 104px minmax(0, 1fr); gap: 8px 12px; padding: 12px; } .mj-fila .mj-num { position: absolute; left: 0; top: 0; min-width: 28px; padding: 1px 6px; font-size: 1rem; background: rgba(4, 9, 22, .85); border-radius: 12px 0 8px 0; } .mj-fila { position: relative; } .mj-fila .mj-pie { grid-column: 1 / -1; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .07); } .mj-fila .mj-ver { display: none; }
             .rp-edicion summary { min-height: 170px; }
             .hb-medio { height: auto; flex-direction: column; } .hb-chat { height: 110px; flex: none; }
             .hb-lado { width: auto; flex-direction: row; flex-wrap: wrap; } .hb-lado .hb-btn { flex: 1 1 40%; min-height: 34px; }
@@ -1534,6 +1566,8 @@
                 <h2 class="panel-titulo">Replays de la liga</h2>
                 <div id="rpEdiciones"><p class="rp-vacio">Buscando partidos con replay...</p></div>
             </section>
+
+            <section class="panel-esports" id="rpMejores" hidden></section>
         </div>
         <div class="rp-tip" id="rpTip" hidden></div>
     </div>
@@ -3328,6 +3362,26 @@
             return { figura, jugadas, goles, pases, tiros, jugadores: lista, eq, dominio: Array.from(dominio, d => d && d.c > 30 ? Math.max(-1, Math.min(1, d.s / d.c)) : 0) };
         }
 
+        /* Resumen chico de las brillantes y geniales de un partido, con lo justo para dibujarlas en "Mejores jugadas". */
+        function rpResumirJugadas(j, a) {
+            const g = j.geo, R = Math.round;
+            const simple = P => { // saca los puntos que no cambian el dibujo
+                if (P.length < 3) return P;
+                const [x0, y0] = P[0], [x1, y1] = P[P.length - 1], D = Math.hypot(x1 - x0, y1 - y0) || 1; let m = 0, k = 0;
+                P.forEach(([x, y], i) => { const d = Math.hypot(x1 - x0, y1 - y0) < 1 ? Math.hypot(x - x0, y - y0) : Math.abs((x - x0) * (y1 - y0) - (y - y0) * (x1 - x0)) / D; if (d > m) { m = d; k = i; } });
+                return m < 3 ? [P[0], P[P.length - 1]] : [...simple(P.slice(0, k + 1)).slice(0, -1), ...simple(P.slice(k))];
+            };
+            return {
+                g: [a.eq[1].goles, a.eq[2].goles], c: [R(g.mw), R(g.mh), R(Math.abs(g.arcos[2].y1 - g.arcos[2].y0) / 2), R(g.circulo || g.mh * .35)],
+                j: a.jugadas.filter(z => z.tipo === 'brillante' || z.tipo === 'genial').map(z => {
+                    const ini = z.f1 ? z.f : Math.max(0, z.f - 34), fin = Math.min(j.n - 1, z.f1 || z.f), i = Math.max(0, ini - (z.f1 ? 1 : 0)), P = [];
+                    for (let f = ini; f < fin; f += 2) P.push([j.bx[f], j.by[f]]);
+                    P.push(z.f1 ? [z.x1, z.y1] : [j.bx[fin], j.by[fin]]);
+                    return { c: z.tipo, w: +z.peso.toFixed(2), p: z.clave, f: z.f, t: Math.floor(z.t), q: z.que, m: z.porque, r: simple(P).flat().map(R), e: j.jugadores.filter(p => p.x[i] === p.x[i]).map(p => [p.eq, R(p.x[i]), R(p.y[i]), p.clave === z.clave ? 1 : 0]) };
+                })
+            };
+        }
+
         /* Jugadas destacadas. La pelota sale en la dirección jugador → pelota, así que cada opción se evalúa con:
            cuánto tenía que rodearla para apuntar ahí, cuánto tardaba en llegar el rival más cercano,
            si alguien cortaba la trayectoria y cuánto ángulo de arco quedaba de verdad. */
@@ -3411,6 +3465,31 @@
                 }
                 return c;
             };
+            // ¿Salió así por un choque? Patada limpia: la pelota estaba controlada y sale para donde apunta el jugador.
+            // Choque: un rival la tocó casi al mismo tiempo y la pelota ya venía rápido o salió para otro lado.
+            const choque = (t, T) => {
+                const q = T.indexOf(t), m = mirar(t.clave, t.eq, t.f); if (!m.P) return true;
+                const desvio = difAng(Math.atan2(vy[t.f], vx[t.f]), m.ang);
+                let a = q - 1; while (a >= 0 && T[a].eq === t.eq && t.f - (T[a].ult || T[a].f) <= 16) a--;
+                const antes = a >= 0 && T[a].eq !== t.eq ? t.f - (T[a].ult || T[a].f) : 99, pos = T.slice(q + 1).find(z => z.eq !== t.eq), despues = pos ? pos.f - t.f : 99;
+                let pegado = 999; for (let f = Math.max(0, t.f - 6); f <= Math.min(n - 1, t.f + 2); f++) for (const r of gente(rival(t.eq), f)) pegado = Math.min(pegado, Math.hypot(r.x - bx[f], r.y - by[f]) - radio);
+                const sucia = m.vB > 3.5 || desvio > 24;
+                return !t.pat && m.vB > 3 || sucia && (antes <= 16 || pegado < 3) || desvio > 45 || despues <= 3;
+            };
+            // Qué hizo el último defensor mientras la pelota iba al arco.
+            const arquero = (eq, f0, f1) => {
+                const X = arco(eq).x, Q = j.jugadores.filter(p => p.eq === rival(eq) && p.x[f0] === p.x[f0]).sort((a, b) => Math.hypot(a.x[f0] - X, a.y[f0]) - Math.hypot(b.x[f0] - X, b.y[f0]))[0];
+                if (!Q) return null;
+                const x0 = Q.x[f0], y0 = Q.y[f0]; let quieto = 999, fq = f0;
+                for (let f = f0 + 1; f <= f1; f++) { const d = Math.hypot(bx[f] - x0, by[f] - y0) - radio; if (d < quieto) { quieto = d; fq = f; } }
+                const hasta = Math.min(fq, f0 + 50), mx = Q.x[hasta] - x0, my = Q.y[hasta] - y0, D = Math.hypot(bx[fq] - x0, by[fq] - y0) || 1, hacia = (mx * (bx[fq] - x0) + my * (by[fq] - y0)) / D;
+                const v = Math.hypot(vx[fq - 1], vy[fq - 1]) || 1, costado = Math.abs(mx * -vy[fq - 1] + my * vx[fq - 1]) / v; // cuánto se corrió de la línea del tiro
+                const regalo = quieto < -3 && costado > 10; // quedándose donde estaba, la atajaba
+                // ¿Le daba el tiempo para cortarla? En su mejor momento para hacerlo, ¿terminó más lejos que si no se movía?
+                let sobra = -1, fm = 0; for (let f = f0 + 1; f <= f1; f++) { const v = 2.3 * (f - f0 - 12) - Math.hypot(bx[f] - x0, by[f] - y0) + radio; if (v > sobra) { sobra = v; fm = f; } }
+                const alReves = !regalo && (hacia < -8 && quieto / 2.3 + 8 < fq - f0 || fm > 0 && Math.hypot(bx[fm] - Q.x[fm], by[fm] - Q.y[fm]) - Math.hypot(bx[fm] - x0, by[fm] - y0) > 12);
+                return { clave: Q.clave, quieto, costado, regalo, alReves, x: x0, y: y0, dGol: Math.abs(x0 - X) / largo };
+            };
             const seg = f => { const v = f / RP_FPS; return v < .35 ? 'casi nada de tiempo' : v < .75 ? 'medio segundo' : v < 1.3 ? 'alrededor de un segundo' : 'más de un segundo'; };
             const agrega = (tipo, peso, clave, f, que, porque, pudo, extra = {}) => L.push({ tipo, peso, clave, f, t: j.t[Math.min(n - 1, f)], que, porque, pudo, x: bx[f], y: by[f], ...extra });
             const golEn = (eq, f, sg) => goles.find(g => g.eq === eq && g.f >= f && g.f - f < sg * RP_FPS);
@@ -3425,25 +3504,30 @@
                     const f0 = T[s0].f, llevo = dir * (bx[k.f] - bx[f0]) / largo, luego = gente(rival(g.eq), k.f);
                     const elud = gente(rival(g.eq), f0).filter(r => { const p = luego.find(z => z.clave === r.clave); return p && dir * (r.x - bx[f0]) > 10 && dir * (p.x - bx[k.f]) < -10; }).length;
                     const def = m.R.filter(r => dir * (r.x - m.B.x) > 0).length, falta = j.limite * 60 - g.t, clave = falta < 30 && falta > -200 && Math.abs(g.r - g.a) <= 1;
-                    const apretado = m.tRival < 12, suerte = rb >= 2 || roce;
-                    const dif = (def ? Math.max(0, 1 - ap.g / 16) * 1.5 : 0) + (def ? Math.min(d, .7) * 1.9 : d * .5) + (rb === 1 ? 1 : 0) + elud * .65 + Math.max(0, llevo) * 1.4 + (apretado ? .6 : 0) + (clave ? .5 : 0) - (suerte ? 1.5 : 0) - (k.f === saque ? .6 : 0);
+                    const apretado = m.tRival < 12, chocada = choque(k, T), suerte = rb >= 2 || roce || chocada, Q = arquero(g.eq, k.f, g.f - 1), falla = Q && Q.dGol < .45 && !roce && (Q.regalo || Q.alReves);
+                    const dif = (def ? Math.max(0, 1 - ap.g / 16) * 1.5 : 0) + (def ? Math.min(d, .7) * 1.9 : d * .5) + (rb === 1 ? 1 : 0) + elud * .65 + Math.max(0, llevo) * 1.4 + (apretado ? .6 : 0) + (clave ? .5 : 0) - (suerte ? 1.5 : 0) - (chocada ? 2 : 0) - (falla ? rb === 1 ? 1.3 : 1.8 : 0) - (k.f === saque ? .6 : 0);
                     const r = [def && ap.g < 4 ? 'el arco estaba tapado' : def && ap.g < 10 ? 'le quedaba un ángulo muy chico' : '', apretado ? 'tenía un rival encima' : '', d > .45 ? 'pateó desde lejos' : '', rb === 1 && !roce ? 'la metió usando la pared' : '', elud ? `dejó atrás a ${elud === 1 ? 'un rival' : elud + ' rivales'}` : '', llevo > .3 ? 'la llevó él solo un buen tramo' : '', clave ? 'fue en el final, con el partido abierto' : ''].filter(Boolean);
                     const op = opcion(m);
-                    agrega('bueno', dif, k.clave, k.f, `Gol de ${nom(k.clave)}, que dejó el partido ${g.r}-${g.a}.`, r.length ? `Fue difícil: ${listar(r)}.` : 'Resolvió bien una chance clara.', op && op.g >= 14 && ap.g < 6 ? `También podía dársela a ${nom(op.clave)}, que estaba bien ubicado, pero se la jugó y le salió.` : ap.g < 6 && def ? 'No tenía un tiro directo ni un pase claro: encontró la única manera.' : '', { x1: bx[g.f], y1: by[g.f], f1: g.f });
+                    if (!chocada) agrega('bueno', falla ? Math.min(dif, RP_CORTE[0] - .01) : dif, k.clave, k.f, `Gol de ${nom(k.clave)}, que dejó el partido ${g.r}-${g.a}.`, (r.length ? `Fue difícil: ${listar(r)}.` : 'Resolvió bien una chance clara.') + (falla ? ` Igual le ayudó que ${nom(Q.clave)} se movió para el otro lado.` : ''), op && op.g >= 14 && ap.g < 6 ? `También podía dársela a ${nom(op.clave)}, que estaba bien ubicado, pero se la jugó y le salió.` : ap.g < 6 && def ? 'No tenía un tiro directo ni un pase claro: encontró la única manera.' : '', { x1: bx[g.f], y1: by[g.f], f1: g.f });
                     if (g.asist) { // --- asistencias ---
                         const p = pases.filter(z => z.clave === g.asist && z.a === g.autor && z.f <= g.f && z.f >= fase.ini).pop();
                         if (p) {
                             const mp = mirar(p.clave, g.eq, p.f), mr = mirar(g.autor, g.eq, p.f1), suyo = angulo(mp).g, del = angulo(mr, false).g, saca = mp.R.filter(z => dir * (z.x - mp.B.x) > 0 && dir * (p.x1 - z.x) > 0).length, av = dir * (p.x1 - p.x) / largo, ap2 = mp.tRival < 12, rbp = rebotes(p.f, p.f1 - 1, []);
-                            const w = Math.min(1, Math.max(0, del - suyo) / 22) * 1.2 + saca * .7 + Math.max(0, av) * 1.4 + (ap2 ? .6 : 0) + (rbp === 1 ? .5 : 0) + (g.f - p.f1 < 60 ? .3 : 0) - (p.q === 'medio' ? .6 : 0) - (p.f === saque ? 1.2 : 0);
+                            const w = Math.min(1, Math.max(0, del - suyo) / 22) * 1.2 + saca * .7 + Math.max(0, av) * 1.4 + (ap2 ? .6 : 0) + (rbp === 1 ? .5 : 0) + (g.f - p.f1 < 60 ? .3 : 0) - (p.q === 'medio' ? .6 : 0) - (p.f === saque ? 1.2 : 0) - (choque(T.find(z => z.f === p.f && z.clave === p.clave) || k, T) ? 4 : 0);
                             const rr = [saca ? `dejó afuera a ${saca === 1 ? 'un rival' : saca + ' rivales'}` : '', rbp === 1 ? 'fue con la pared' : '', ap2 ? 'la soltó con un rival encima' : '', del > suyo + 8 ? `${nom(g.autor)} quedó con mucho más arco` : ''].filter(Boolean);
                             agrega('bueno', w, p.clave, p.f, `Asistencia para el gol de ${nom(g.autor)}.`, rr.length ? `El pase valió mucho: ${listar(rr)}.` : 'Un pase simple que terminó en gol.', suyo < 6 ? 'Él no tenía un tiro claro, así que soltarla era lo correcto.' : `También podía patear, pero ${nom(g.autor)} estaba mejor.`, { x1: p.x1, y1: p.y1, f1: p.f1 });
                         }
                     }
                 }
+                if (g && !g.contra && g.toque && g.toque.pat) { // --- el arquero la tenía y se corrió ---
+                    const k = g.toque, Q = arquero(g.eq, k.f, g.f - 1), q = T.indexOf(k);
+                    if (Q && Q.regalo && Q.quieto < -6 && Q.costado > 16 && Q.dGol < .25 && g.f - k.f > 32 && !T.slice(q + 1).length && !choque(k, T) && !rebotes(k.f, g.f - 1, []))
+                        agrega('malo', 2.7, Q.clave, k.f, `${nom(Q.clave)} se corrió y dejó entrar el gol de ${nom(k.clave)}.`, `El tiro iba justo a donde estaba parado y tuvo ${seg(g.f - k.f)} para reaccionar, pero se movió para el costado.`, 'Quedándose en su lugar la atajaba.', { x1: bx[g.f], y1: by[g.f], f1: g.f });
+                }
                 if (g && g.contra) {
                     // Solo cuenta si tuvo tiempo: salvarla sobre la línea o disputarla con un rival encima no es un error.
                     const t = T.filter(z => z.clave === g.autor).pop(), m = mirar(g.autor, t.eq, t.f), X = geo.arcos[t.eq].x, linea = Math.abs(m.B.x - X) / largo, venia = (vx[m.i] * Math.sign(X)) > 1.5;
-                    if (t.pat && m.tRival >= 14 && !(linea < .1 && (m.tRival < 45 || venia)) && !(venia && linea < .25)) {
+                    if (t.pat && !choque(t, T) && m.tRival >= 14 && !(linea < .1 && (m.tRival < 45 || venia)) && !(venia && linea < .25)) {
                         const rb = rebotes(t.f, g.f - 1, []);
                         if (rb) agrega('malo', 2.4, g.autor, t.f, `Gol en contra de ${nom(g.autor)}, que dejó el partido ${g.r}-${g.a}.`, `Quiso despejar, pero la pelota pegó en la pared y volvió hacia su arco. Tuvo algo de mala suerte, aunque tenía ${seg(m.tRival)} para acomodarse mejor.`, 'Rodearla un poco más para sacarla hacia adelante, en vez de cruzarla cerca de su arco.', { x1: bx[g.f], y1: by[g.f], f1: g.f });
                         else if (vx[t.f] * dirA(t.eq) < 0) agrega('horrible', 5, g.autor, t.f, `Gol en contra de ${nom(g.autor)}, que dejó el partido ${g.r}-${g.a}.`, `La pateó directo hacia su propio arco. ${m.tRival >= 60 ? 'Nadie lo apuraba' : `Tenía ${seg(m.tRival)} antes de que llegara un rival`}.`, 'Estaba parado del lado equivocado de la pelota, y así la patada solo podía salir para atrás: había que rodearla antes de patear.', { x1: bx[g.f], y1: by[g.f], f1: g.f });
@@ -3454,18 +3538,18 @@
                     if (!t.pat || t.esGol) return;
                     const sig = T[q + 1], ajeno = T.slice(q + 1).find(z => z.clave !== t.clave), tiro = tiros.find(z => z.f === t.f && z.clave === t.clave), pase = pases.find(z => z.f === t.f && z.clave === t.clave), d = alArcoDist(t.eq, t.f), dir = dirA(t.eq);
                     const enContra = golEn(rival(t.eq), t.f, 4), aFavor = golEn(t.eq, t.f, 5);
-                    const m = mirar(t.clave, t.eq, t.f);
+                    const m = mirar(t.clave, t.eq, t.f), chocada = choque(t, T);
                     // --- atajadas ---
                     if (tiro && tiro.r === 'arco' && ajeno && ajeno.eq !== t.eq && sig === ajeno && Math.abs(bx[ajeno.f] - geo.arcos[ajeno.eq].x) < largo * .2) {
                         const at = ajeno, linea = Math.abs(bx[at.f] - geo.arcos[at.eq].x) / largo, dt = at.f - t.f, ap = angulo(m, false).g, p0 = quien(at.clave, m.i), p1 = quien(at.clave, at.f);
                         const corrio = p0 && p1 ? Math.hypot(p1.x - p0.x, p1.y - p0.y) : 0, contra = golEn(at.eq, at.f, 6);
-                        if (!golEn(t.eq, at.f, 2.5) && rebotes(t.f, at.f - 1, []) <= 1) {
+                        if (dt >= 8 && !golEn(t.eq, at.f, 2.5) && rebotes(t.f, at.f - 1, []) <= 1) {
                             const w = (linea < .035 ? 1.6 : linea < .06 ? .7 : 0) + Math.min(1, ap / 25) * 1.3 + Math.max(0, corrio - 30) / 55 + (dt < 14 && Math.hypot(vx[t.f], vy[t.f]) > VK * .8 ? .9 : 0) + (contra ? 1.2 : 0) - .4;
                             agrega('bueno', w, at.clave, at.f, `Le sacó el gol a ${nom(t.clave)}.`, `${linea < .035 ? 'La pelota ya estaba por cruzar la línea' : 'El tiro iba adentro'}${corrio > 60 ? ', y tuvo que correr para llegar' : dt < 14 ? ', y casi no tuvo tiempo de reaccionar' : ''}.`, contra ? 'Y de esa misma jugada su equipo terminó haciendo un gol.' : 'Si no llegaba, era gol.');
                         }
                     }
                     // --- salir de la presión: autopase o pared ---
-                    if (sig && sig.clave === t.clave && sig.f - t.f > 8 && sig.f - t.f < 170 && m.tRival < 16) {
+                    if (!chocada && sig && sig.clave === t.clave && sig.f - t.f > 8 && sig.f - t.f < 170 && m.tRival < 16) {
                         const cerca = m.R.filter(r => Math.hypot(r.x - m.B.x, r.y - m.B.y) < 95 && dir * (r.x - m.B.x) > -12), despues = gente(rival(t.eq), sig.f);
                         const paso1 = cerca.filter(r => { const p = despues.find(z => z.clave === r.clave); return p && dir * (p.x - bx[sig.f]) < -8; }).length, rb = rebotes(t.f, sig.f - 1, []), remate = tiros.find(z => z.eq === t.eq && z.r !== 'afuera' && z.f >= sig.f && z.f - sig.f < 2.5 * RP_FPS), gol = golEn(t.eq, sig.f, 4);
                         if (paso1 && (gol || remate)) agrega('bueno', .7 + paso1 * .9 + (rb ? .7 : 0) + (gol ? 1 : .35) + Math.max(0, dir * (bx[sig.f] - bx[t.f]) / largo) * 1.5, t.clave, t.f, `${nom(t.clave)} se sacó de encima a ${paso1 === 1 ? 'un rival' : paso1 + ' rivales'}${rb ? ' con un autopase contra la pared' : ' con un autopase'}.`, `Estaba apretado y salió jugando. De esa jugada ${gol ? 'vino un gol de su equipo' : 'salió un tiro al arco'}.`, 'Con el rival tan cerca no tenía ni pase ni tiro cómodo: tirarla larga para él mismo era la salida.', { x1: bx[sig.f], y1: by[sig.f], f1: sig.f });
@@ -3478,7 +3562,7 @@
                     }
 
                     // --- errores --- Si su equipo se quedó con la pelota, no hubo error. Los saques tampoco cuentan.
-                    if (!ajeno || ajeno.eq === t.eq || (sig && sig.eq === t.eq) || aFavor || t.f === saque || !m.P) return;
+                    if (!ajeno || ajeno.eq === t.eq || (sig && sig.eq === t.eq) || aFavor || t.f === saque || !m.P || chocada) return;
                     const F = tiro || pase ? { x1: (tiro || pase).x1, y1: (tiro || pase).y1, f1: (tiro || pase).f1 } : { x1: bx[sig.f], y1: by[sig.f], f1: sig.f };
                     const corte = ajeno.f - t.f; if (corte < 9 || m.tRival < 5) return; // trabada: la disputaban los dos
                     const real = Math.atan2(vy[t.f], vx[t.f]), pared = rebotes(t.f, Math.min(ajeno.f - 1, t.f + 70), []) > 0;
@@ -3604,7 +3688,7 @@
                 : 'Ese sitio no deja leer el archivo desde la página. Descargalo y subilo acá arriba.');
         }
 
-        async function rpAbrir(obtener, info) {
+        async function rpAbrir(obtener, info, alAbrir) {
             const turno = ++rpCarga;
             rpPausar(); rpAudio.iniciar(); rpTexturas();
             rpEstado('Cargando replay...', false, .03);
@@ -3616,11 +3700,11 @@
                 if (!juegos.length) throw new Error('Este replay no tiene ningún partido jugado.');
                 let mayor = 0; juegos.forEach((g, i) => { if (g.n > juegos[mayor].n) mayor = i; });
                 rpEstado(''); const primera = rpEl('rpAnalisis').hidden;
-                rp = { info, juegos, bytes, tab: 'resumen', vel: 1 };
+                rp = { info, juegos, bytes, tab: alAbrir ? 'jugadas' : 'resumen', vel: 1 };
                 rpMostrarJuego(mayor);
                 rpMarcarLista(); rpReproducir();
                 rpAnim(rpEl('rpAnalisis'), [{ opacity: primera ? 0 : .35, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], 480);
-                rpEl('rpAnalisis').scrollIntoView({ behavior: rpDesliz(), block: 'start' });
+                if (alAbrir) alAbrir(); else rpEl('rpAnalisis').scrollIntoView({ behavior: rpDesliz(), block: 'start' });
             } catch (e) {
                 if (turno !== rpCarga) return;
                 if (info.falta) { rpEstado(''); const b = rpMarcarFalta(info); if (b) { rpAvisarFalta(b); return; } }
@@ -3631,6 +3715,7 @@
             }
         }
 
+        const rpCruzado = (p, r, a) => !!p.local && Math.abs(r - p.gv) + Math.abs(a - p.gl) < Math.abs(r - p.gl) + Math.abs(a - p.gv);
         function rpMostrarJuego(i) {
             const j = rp.juegos[i];
             rp.i = i; rp.j = j;
@@ -3638,7 +3723,7 @@
             rp.f = 0; rp.andando = false; rp.pausa = null; rp.enPausa = 0; rp.pasoPausa = -1;
             // ¿Quién fue rojo? Se deduce comparando el resultado del replay con el de la planilla.
             const inf = rp.info, e = rp.a.eq;
-            if (rp.cruzado == null) rp.cruzado = !!(inf.local && e[1].goles === inf.gv && e[2].goles === inf.gl && inf.gl !== inf.gv);
+            if (rp.cruzado == null) rp.cruzado = rpCruzado(inf, e[1].goles, e[2].goles);
             rpPintar();
         }
         function rpEquipo(e) {
@@ -4368,7 +4453,7 @@
                 grupos.push({
                     nombre, fecha, campeon: termino ? rpCampeon(equipos, partidos) : null, partidos: partidos.map(p => {
                         const L = buscar(p.local_id), V = buscar(p.visitante_id);
-                        return { jornada: p.jornada || '', url: link(p), gl: parseInt(p.goles_local), gv: parseInt(p.goles_visitante), local: L, visitante: V, titulo: `${nombre} · ${p.jornada || ''}` };
+                        return { edicion: nombre, jornada: p.jornada || '', url: link(p), gl: parseInt(p.goles_local), gv: parseInt(p.goles_visitante), local: L, visitante: V, titulo: `${nombre} · ${p.jornada || ''}` };
                     })
                 });
             };
@@ -4377,7 +4462,7 @@
             ligas.forEach(l => { const E = eqs.filter(q => q.liga_id === l.id); agregar(l.nombre, l.fecha, cal.filter(p => p.liga_id === l.id), E, equipo(id => E.find(q => q.id === id)), true); });
             const hoy = data.Calendario || [];
             agregar(configGlobal.nombre_menu_tabla || 'Edición actual', '', hoy, data.Equipos || [], equipo(id => buscarEquipo(id, dbLocal)), hoy.every(p => p.jugado === 'SI' || p.jugado === true));
-            rpPartidos = grupos.flatMap(g => g.partidos);
+            rpPartidos = grupos.flatMap(g => g.partidos); rpIniciarMejores();
             const antes = cont.querySelector('details[open] .rp-ed-nombre'), abierta = antes && antes.textContent;
             if (!grupos.length) { cont.innerHTML = '<p class="rp-vacio">Todavía no hay partidos con replay cargado.</p>'; return; }
             let i = 0;
@@ -4441,6 +4526,113 @@ if (fin.top < 0 || fin.top > innerHeight * .6) window.scrollTo({ top: scrollY + 
             document.querySelectorAll('#rpEdiciones [data-fila]').forEach(f => f.classList.toggle('viendo', !!rp && rpPartidos[f.dataset.fila].url === rp.info.url));
         }
 
+        /* ---------- Mejores jugadas de la liga ---------- */
+        // Las de los replays conocidos ya vienen calculadas; las de los replays nuevos se analizan solas y quedan guardadas.
+        const RP_MEJORES = {"12.1 Moons 2-1 Mojava.hbr2":{"g":[2,1],"c":[368,171,62,65],"j":[{"c":"genial","w":2.85,"p":"1|Jimmy FallonSDDw","f":4527,"t":69,"q":"Jimmy FallonSDDw estaba encerrado y zafó con un autopase contra la pared.","m":"Tenía un rival encima, sin ángulo para patear ni un pase limpio. Usó el rebote, la volvió a agarrar con más espacio y su equipo siguió con la pelota.","r":[313,80,362,97,362,103,291,164,241,148],"e":[[1,286,68,1],[1,-178,51,0],[2,299,24,0],[2,327,41,0]]},{"c":"genial","w":3.03,"p":"2|NUSOI VIOLADOR","f":10657,"t":165,"q":"Gol de NUSOI VIOLADOR, que dejó el partido 1-1.","m":"Fue difícil: el arco estaba tapado y pateó desde lejos.","r":[184,102,-376,-4],"e":[[1,227,148,0],[1,-71,-11,0],[2,214,107,1],[2,298,50,0]]},{"c":"genial","w":3.69,"p":"1|Jimmy FallonSDDw","f":11939,"t":182,"q":"Jimmy FallonSDDw se sacó de encima a un rival con un autopase contra la pared.","m":"Estaba apretado y salió jugando. De esa jugada vino un gol de su equipo.","r":[79,-86,278,-165,361,-151,272,-114],"e":[[1,52,-77,1],[1,-90,103,0],[2,80,-63,0],[2,279,-20,0]]}]},"12.1 Sandalyos 5-4 Boca.hbr2":{"g":[5,4],"c":[368,171,62,65],"j":[{"c":"genial","w":2.81,"p":"1|linkedin","f":4310,"t":63,"q":"Gol de linkedin, que dejó el partido 2-0.","m":"Fue difícil: el arco estaba tapado y tenía un rival encima.","r":[144,145,375,-42],"e":[[1,120,164,1],[1,-172,57,0],[2,101,136,0],[2,289,90,0]]},{"c":"genial","w":2.85,"p":"2|Masy","f":11390,"t":167,"q":"Gol de Masy, que dejó el partido 3-2.","m":"Fue difícil: el arco estaba tapado y pateó desde lejos.","r":[39,-102,-376,-19],"e":[[1,90,-36,0],[1,-92,-15,0],[2,71,-105,1],[2,262,7,0]]},{"c":"genial","w":3.32,"p":"1|Luis Banano","f":11890,"t":171,"q":"Asistencia para el gol de linkedin.","m":"El pase valió mucho: dejó afuera a 2 rivales y fue con la pared.","r":[-267,87,47,-163,54,-164,253,-98],"e":[[1,-66,-2,0],[1,-293,108,1],[2,-48,80,0],[2,227,11,0]]},{"c":"genial","w":2.98,"p":"2|Masy","f":16398,"t":238,"q":"Masy estaba encerrado y zafó con un autopase contra la pared.","m":"Tenía un rival encima, sin ángulo para patear ni un pase limpio. Usó el rebote, la volvió a agarrar con más espacio y su equipo siguió con la pelota.","r":[-266,63,-361,145,-352,163,-301,118],"e":[[1,-96,0,0],[1,-296,56,0],[2,-248,40,1],[2,261,47,0]]}]},"12.2 Boca 8-2 Mojava.hbr2":{"g":[8,2],"c":[368,171,62,65],"j":[{"c":"genial","w":3.53,"p":"1|Masy","f":16291,"t":214,"q":"Masy se sacó de encima a un rival con un autopase contra la pared.","m":"Estaba apretado y salió jugando. De esa jugada vino un gol de su equipo.","r":[236,97,274,161,281,162,361,108,347,81,352,79],"e":[[1,226,69,1],[2,304,63,0],[2,202,88,0],[1,-219,63,0]]},{"c":"genial","w":3.62,"p":"1|Masy","f":16392,"t":215,"q":"Masy estaba encerrado y zafó con un autopase contra la pared.","m":"Tenía un rival encima, sin ángulo para patear ni un pase limpio. Usó el rebote, la volvió a agarrar con más espacio y su equipo siguió con la pelota.","r":[348,121,360,131,359,141,345,163,230,67,236,63],"e":[[1,324,104,1],[2,365,44,0],[2,333,59,0],[1,-219,63,0]]}]},"12.2 Moons 4-2 Sandalyos.hbr2":{"g":[2,4],"c":[368,171,62,65],"j":[{"c":"genial","w":3.5,"p":"2|Jimmy FallonSDDw","f":419,"t":4,"q":"Gol de Jimmy FallonSDDw, que dejó el partido 0-1.","m":"Fue difícil: el arco estaba tapado, pateó desde lejos y la metió usando la pared.","r":[-15,120,-60,165,-375,27],"e":[[1,63,40,0],[1,-90,90,0],[2,3,95,1],[2,171,3,0]]}]},"12.3 Moons 1-0 Boca.hbr2":{"g":[1,0],"c":[368,171,62,65],"j":[{"c":"genial","w":3,"p":"2|Masy","f":14773,"t":237,"q":"Masy se sacó de encima a un rival con un autopase contra la pared.","m":"Estaba apretado y salió jugando. De esa jugada salió un tiro al arco.","r":[-96,-126,-362,-145,-265,-162,-269,-157],"e":[[1,-293,3,0],[1,-81,-81,0],[2,-63,-121,1],[2,119,71,0]]}]},"12.3 Sandalyos 9-2 Mojava.hbr2":{"g":[2,9],"c":[368,171,62,65],"j":[{"c":"genial","w":3.21,"p":"2|Luis Banano","f":18257,"t":225,"q":"Asistencia para el gol de linkedin.","m":"El pase valió mucho: dejó afuera a 2 rivales, fue con la pared y linkedin quedó con mucho más arco.","r":[155,38,-10,-164,-148,-100],"e":[[1,-145,42,0],[1,66,64,0],[2,-53,17,0],[2,180,55,1]]},{"c":"genial","w":3.06,"p":"1|𝑙𝑎𝑏𝑢𝑟𝑒𝑛","f":23129,"t":295,"q":"Asistencia para el gol de NUSOI VIOLADOR.","m":"El pase valió mucho: dejó afuera a un rival, la soltó con un rival encima y NUSOI VIOLADOR quedó con mucho más arco.","r":[132,159,271,59],"e":[[1,110,179,1],[1,212,31,0],[2,111,138,0],[2,239,120,0]]}]},"12.4 Movaja 6-4 Moons.hbr2":{"g":[6,4],"c":[368,171,62,65],"j":[{"c":"genial","w":3.63,"p":"2|Jimmy FallonSDDw","f":2676,"t":32,"q":"Jimmy FallonSDDw se sacó de encima a un rival con un autopase contra la pared.","m":"Estaba apretado y salió jugando. De esa jugada vino un gol de su equipo.","r":[-95,157,-162,165,-359,155,-255,142,-260,138],"e":[[1,-240,46,0],[1,-113,110,0],[2,-66,153,1],[2,88,-22,0]]},{"c":"genial","w":3.25,"p":"2|Jimmy FallonSDDw","f":3405,"t":37,"q":"Jimmy FallonSDDw estaba encerrado y zafó con un autopase contra la pared.","m":"Tenía un rival encima, sin ángulo para patear ni un pase limpio. Usó el rebote, la volvió a agarrar con más espacio y su equipo siguió con la pelota.","r":[-145,-91,-359,-130,-279,-165,-233,-157],"e":[[1,-151,-60,0],[1,-71,-76,0],[2,-116,-81,1],[2,150,-24,0]]},{"c":"genial","w":3.8,"p":"1|NUSOI VIOLADOR","f":8653,"t":103,"q":"NUSOI VIOLADOR se sacó de encima a un rival con un autopase contra la pared.","m":"Estaba apretado y salió jugando. De esa jugada vino un gol de su equipo.","r":[37,-151,79,-165,362,-124,288,-96],"e":[[1,-84,-33,0],[1,11,-138,1],[2,66,-112,0],[2,249,-33,0]]},{"c":"genial","w":2.88,"p":"2|Logan","f":14337,"t":178,"q":"Logan estaba encerrado y zafó con un autopase contra la pared.","m":"Tenía un rival encima, sin ángulo para patear ni un pase limpio. Usó el rebote, la volvió a agarrar con más espacio y su equipo siguió con la pelota.","r":[-269,-140,-362,-150,-303,-165,-136,-148],"e":[[1,-264,-87,0],[1,-134,-4,0],[2,-237,-135,1],[2,40,-18,0]]}]},"12.4 Sandalyos 4-3 Boca.hbr2":{"g":[3,4],"c":[368,171,62,65],"j":[{"c":"genial","w":3.41,"p":"2|linkedin","f":2793,"t":35,"q":"linkedin se sacó de encima a un rival con un autopase contra la pared.","m":"Estaba apretado y salió jugando. De esa jugada vino un gol de su equipo.","r":[-235,161,-362,163,-289,158],"e":[[1,-235,135,0],[1,-349,81,0],[2,-207,156,1],[2,-17,-8,0]]},{"c":"brillante","w":4.4,"p":"2|Luis Banano","f":11430,"t":174,"q":"Asistencia para el gol de linkedin.","m":"El pase valió mucho: dejó afuera a 2 rivales, fue con la pared y linkedin quedó con mucho más arco.","r":[212,107,160,158,148,165,-313,-17,-323,-17],"e":[[1,165,44,0],[1,-278,21,0],[2,-71,62,0],[2,234,86,1]]},{"c":"genial","w":3.39,"p":"1|Masy","f":12451,"t":187,"q":"Gol de Masy, que dejó el partido 2-2.","m":"Fue difícil: el arco estaba tapado, dejó atrás a un rival y la llevó él solo un buen tramo.","r":[77,23,376,-50],"e":[[1,49,34,1],[1,-325,15,0],[2,-32,-47,0],[2,174,34,0]]},{"c":"genial","w":3.31,"p":"2|linkedin","f":16433,"t":248,"q":"linkedin se sacó de encima a un rival con un autopase contra la pared.","m":"Estaba apretado y salió jugando. De esa jugada vino un gol de su equipo.","r":[-290,-118,-339,-162,-362,-159,-293,-97,-296,-89],"e":[[1,-277,-75,0],[1,-310,-81,0],[2,-261,-103,1],[2,132,6,0]]},{"c":"genial","w":2.93,"p":"1|Masy","f":17426,"t":260,"q":"Masy estaba encerrado y zafó con un autopase contra la pared.","m":"Tenía un rival encima, sin ángulo para patear ni un pase limpio. Usó el rebote, la volvió a agarrar con más espacio y su equipo siguió con la pelota.","r":[339,-123,362,-130,318,-164,277,-153],"e":[[1,313,-112,1],[1,-173,26,0],[2,183,17,0],[2,325,-85,0]]}]},"12.5 Mojava 3-3 Boca.hbr2":{"g":[3,3],"c":[368,171,62,65],"j":[{"c":"genial","w":3.85,"p":"2|Gaspo","f":8582,"t":121,"q":"Gol de Gaspo, que dejó el partido 1-2.","m":"Fue difícil: el arco estaba tapado, pateó desde lejos y la metió usando la pared.","r":[167,-152,138,-165,-375,-49],"e":[[1,76,-114,0],[2,-79,89,0],[1,-135,17,0],[2,193,-138,1]]},{"c":"genial","w":3.49,"p":"2|Masy","f":11613,"t":156,"q":"Masy estaba encerrado y zafó con un autopase contra la pared.","m":"Tenía un rival encima, sin ángulo para patear ni un pase limpio. Usó el rebote, la volvió a agarrar con más espacio y su equipo siguió con la pelota.","r":[-318,120,-362,130,-294,164,-275,161],"e":[[1,-146,-14,0],[2,-290,118,1],[1,-354,112,0],[2,181,38,0]]}]},"12.5 Moons 3-1 Sandalyos.hbr2":{"g":[3,1],"c":[368,171,62,65],"j":[{"c":"genial","w":3.25,"p":"2|linkedin","f":4181,"t":63,"q":"linkedin estaba encerrado y zafó con un autopase contra la pared.","m":"Tenía un rival encima, sin ángulo para patear ni un pase limpio. Usó el rebote, la volvió a agarrar con más espacio y su equipo siguió con la pelota.","r":[-336,148,-362,158,-350,165,-257,137],"e":[[1,-129,79,0],[1,-360,117,0],[2,-308,137,1],[2,236,28,0]]}]},"12.6 Sandalyos 10-1 Mojava.hbr2":{"g":[10,1],"c":[368,171,62,65],"j":[{"c":"genial","w":3.85,"p":"1|Luis Banano","f":17122,"t":226,"q":"Gol de Luis Banano, que dejó el partido 8-1.","m":"Fue difícil: el arco estaba tapado, pateó desde lejos y la metió usando la pared.","r":[-158,-102,-67,-163,-55,-163,376,-47],"e":[[2,-16,-11,0],[2,0,39,0],[1,-49,-33,0],[1,-183,-86,1]]},{"c":"genial","w":3.21,"p":"1|Luis Banano","f":21303,"t":285,"q":"Asistencia para el gol de linkedin.","m":"El pase valió mucho: dejó afuera a 2 rivales y fue con la pared.","r":[-70,64,359,-93,329,-124],"e":[[2,-63,-71,0],[2,71,182,0],[1,42,84,0],[1,-98,69,1]]}]},"12.7 Moons 5-2 Mojava.hbr2":{"g":[5,2],"c":[368,171,62,65],"j":[{"c":"brillante","w":4.26,"p":"1|Jimmy FallonSDDw","f":13055,"t":203,"q":"Gol de Jimmy FallonSDDw, que dejó el partido 2-1.","m":"Fue difícil: el arco estaba tapado, tenía un rival encima, pateó desde lejos y la metió usando la pared.","r":[19,-98,73,-160,83,-162,375,-28],"e":[[1,1,-73,1],[1,-269,-83,0],[2,102,-64,0],[2,-28,-81,0]]},{"c":"genial","w":3.46,"p":"1|Logan","f":19579,"t":290,"q":"Asistencia para el gol de Jimmy FallonSDDw.","m":"El pase valió mucho: dejó afuera a 2 rivales y Jimmy FallonSDDw quedó con mucho más arco.","r":[0,-76,289,106,297,105],"e":[[1,237,95,0],[1,-24,-95,1],[2,205,-30,0],[2,34,16,0]]}]},"12.7 Moons 7-0 Boca.hbr2":{"g":[0,7],"c":[368,171,62,65],"j":[{"c":"genial","w":3.37,"p":"2|Logan","f":7426,"t":68,"q":"Logan se sacó de encima a un rival con un autopase contra la pared.","m":"Estaba apretado y salió jugando. De esa jugada vino un gol de su equipo.","r":[-258,34,-359,-82,-360,-91,-334,-165,-294,-118],"e":[[2,-237,54,1],[1,-274,82,0],[1,-309,24,0],[2,133,-45,0]]},{"c":"genial","w":2.75,"p":"2|Logan","f":22169,"t":257,"q":"Logan estaba encerrado y zafó con un autopase contra la pared.","m":"Tenía un rival encima, sin ángulo para patear ni un pase limpio. Usó el rebote, la volvió a agarrar con más espacio y su equipo siguió con la pelota.","r":[-246,157,-362,159,-247,165],"e":[[2,-215,156,1],[1,-9,85,0],[1,-235,133,0],[2,181,54,0]]}]},"2.1 AstroClub 5-6 Sandalyos.hbr2":{"g":[5,6],"c":[368,171,62,65],"j":[{"c":"genial","w":3.17,"p":"2|Franquito","f":6497,"t":80,"q":"Gol de Franquito, que dejó el partido 2-2.","m":"Fue difícil: el arco estaba tapado y pateó desde lejos.","r":[161,41,-375,45],"e":[[1,192,116,0],[1,-166,-50,0],[2,191,40,1],[2,-140,-69,0]]}]},"2.1 Soliar 6-8 Lechitos.hbr2":{"g":[6,8],"c":[368,171,62,65],"j":[{"c":"genial","w":3.79,"p":"2|b4","f":3857,"t":23,"q":"b4 se sacó de encima a un rival con un autopase contra la pared.","m":"Estaba apretado y salió jugando. De esa jugada vino un gol de su equipo.","r":[216,-84,176,-165,-30,14],"e":[[1,197,-55,0],[2,227,-56,1],[2,319,-41,0],[1,-321,-5,0]]},{"c":"genial","w":3.53,"p":"2|b4","f":6074,"t":56,"q":"Gol de b4, que dejó el partido 1-4.","m":"Fue difícil: el arco estaba tapado y la metió usando la pared.","r":[-167,-141,-362,56,-375,1],"e":[[1,-117,-100,0],[2,-148,-165,1],[2,251,9,0],[1,-326,-45,0]]},{"c":"genial","w":2.71,"p":"1|Massi","f":6601,"t":61,"q":"Massi estaba encerrado y zafó con un autopase contra la pared.","m":"Tenía un rival encima, sin ángulo para patear ni un pase limpio. Usó el rebote, la volvió a agarrar con más espacio y su equipo siguió con la pelota.","r":[179,95,161,161,157,162,21,-39],"e":[[1,189,67,1],[2,214,88,0],[2,332,11,0],[1,-310,34,0]]}]},"2.2 - Lechitos 6-1 AstroClub.hbr2":{"g":[6,1],"c":[368,171,62,65],"j":[{"c":"brillante","w":4.05,"p":"1|b4","f":8388,"t":125,"q":"Gol de b4, que dejó el partido 2-0.","m":"Fue difícil: el arco estaba tapado, tenía un rival encima, pateó desde lejos y la metió usando la pared.","r":[21,-105,66,-163,74,-163,375,-8],"e":[[1,3,-82,1],[1,-329,-23,0],[2,-28,-83,0],[2,47,-81,0]]},{"c":"genial","w":3.6,"p":"1|b4","f":17806,"t":257,"q":"Gol de b4, que dejó el partido 4-1.","m":"Fue difícil: el arco estaba tapado, pateó desde lejos y la metió usando la pared.","r":[51,-110,359,51,367,54,378,50],"e":[[1,26,-127,1],[1,-194,-58,0],[2,27,-27,0],[2,335,-95,0]]},{"c":"genial","w":3.9,"p":"1|b4","f":18909,"t":268,"q":"b4 estaba encerrado y zafó con un autopase contra la pared.","m":"Tenía un rival encima, sin ángulo para patear ni un pase limpio. Usó el rebote, la volvió a agarrar con más espacio y su equipo siguió con la pelota.","r":[317,-128,327,-159,332,-162,361,-124,327,-21],"e":[[1,307,-101,1],[1,-66,-138,0],[2,40,-117,0],[2,342,-112,0]]}]},"2.2 - Sandalyos 2-6 Soliar.hbr2":{"g":[2,6],"c":[368,171,62,65],"j":[{"c":"genial","w":3.86,"p":"1|Tito Calderon","f":3742,"t":50,"q":"Gol de Tito Calderon, que dejó el partido 2-0.","m":"Fue difícil: el arco estaba tapado, tenía un rival encima y la metió usando la pared.","r":[108,-126,133,-165,375,1],"e":[[2,139,-89,0],[2,53,-90,0],[1,-288,19,0],[1,91,-101,1]]},{"c":"genial","w":3.52,"p":"2|Massi","f":4841,"t":64,"q":"Gol de Massi, que dejó el partido 2-1.","m":"Fue difícil: el arco estaba tapado, tenía un rival encima y la metió usando la pared.","r":[-224,46,-365,-52,-375,-42],"e":[[2,290,-80,0],[2,-197,63,1],[1,-239,64,0],[1,-84,70,0]]},{"c":"genial","w":3.37,"p":"2|Massi","f":11950,"t":146,"q":"Massi se sacó de encima a un rival con un autopase contra la pared.","m":"Estaba apretado y salió jugando. De esa jugada salió un tiro al arco.","r":[105,154,-362,141,-257,134],"e":[[2,343,-6,0],[2,138,155,1],[1,-315,0,0],[1,116,133,0]]}]},"2.3 - Lechitos 13-3 Sandalyos.hbr2":{"g":[13,3],"c":[368,171,62,65],"j":[{"c":"genial","w":3.2,"p":"2|Tito Calderon","f":4242,"t":44,"q":"Gol de Tito Calderon, que dejó el partido 2-1.","m":"Fue difícil: el arco estaba tapado y la metió usando la pared.","r":[-132,-68,-178,-165,-375,5],"e":[[2,323,17,0],[2,-119,-40,1],[1,-203,-51,0],[1,-59,9,0]]},{"c":"genial","w":3.44,"p":"1|b4","f":4635,"t":46,"q":"Gol de b4, que dejó el partido 3-1.","m":"Fue difícil: el arco estaba tapado y la metió usando la pared.","r":[51,-72,127,-162,137,-162,359,-57,375,-31],"e":[[2,303,0,0],[2,103,-67,0],[1,-327,0,0],[1,30,-49,1]]},{"c":"genial","w":3.34,"p":"1|b4","f":5629,"t":55,"q":"b4 se sacó de encima a un rival con un autopase contra la pared.","m":"Estaba apretado y salió jugando. De esa jugada vino un gol de su equipo.","r":[262,36,362,-116,348,-165,283,-65],"e":[[2,274,72,0],[2,126,64,0],[1,-326,0,0],[1,240,61,1]]}]},"2.3 - Soliar 11-4 AstroClub.hbr2":{"g":[11,4],"c":[368,171,62,65],"j":[{"c":"genial","w":3.59,"p":"1|Massi","f":2033,"t":26,"q":"Massi se sacó de encima a un rival con un autopase contra la pared.","m":"Estaba apretado y salió jugando. De esa jugada vino un gol de su equipo.","r":[118,132,362,161,345,164,264,155],"e":[[1,-329,37,0],[1,85,128,1],[2,109,109,0],[2,235,72,0]]},{"c":"genial","w":3.66,"p":"1|Massi","f":11858,"t":156,"q":"Massi se sacó de encima a un rival con un autopase contra la pared.","m":"Estaba apretado y salió jugando. De esa jugada vino un gol de su equipo.","r":[108,154,122,163,136,163,359,104,280,50,286,46],"e":[[1,-343,7,0],[1,83,138,1],[2,106,97,0],[2,264,59,0]]},{"c":"genial","w":2.85,"p":"1|Adir","f":12546,"t":160,"q":"Gol de Adir, que dejó el partido 5-3.","m":"Fue difícil: el arco estaba tapado y pateó desde lejos.","r":[-292,83,375,-48],"e":[[1,-322,88,1],[1,-36,-34,0],[2,-1,49,0],[2,-162,45,0]]},{"c":"genial","w":3.81,"p":"2|MORÓN🤍💗🤍","f":17785,"t":230,"q":"MORÓN🤍💗🤍 se sacó de encima a un rival con un autopase contra la pared.","m":"Estaba apretado y salió jugando. De esa jugada vino un gol de su equipo.","r":[-12,-67,-311,-162,-323,-165,-362,-159,-262,-127,-266,-122],"e":[[1,-169,33,0],[1,8,-11,0],[2,-26,18,0],[2,17,-60,1]]}]},"2.4 - AstroClub 11-5 Sandalyos.hbr2":{"g":[5,11],"c":[368,171,62,65],"j":[{"c":"genial","w":3.56,"p":"1|Adir","f":1363,"t":191,"q":"Gol de Adir, que dejó el partido 3-7.","m":"Fue difícil: el arco estaba tapado, pateó desde lejos y dejó atrás a un rival.","r":[-312,98,359,58,375,17],"e":[[2,-363,156,0],[2,-55,5,0],[1,-342,95,1],[1,-415,25,0]]},{"c":"genial","w":3.71,"p":"2|MORÓN🤍💗🤍","f":4517,"t":225,"q":"MORÓN🤍💗🤍 se sacó de encima a un rival con un autopase contra la pared.","m":"Estaba apretado y salió jugando. De esa jugada vino un gol de su equipo.","r":[-59,62,-277,164,-362,150,-262,101],"e":[[2,-211,-81,0],[2,-32,48,1],[1,-84,45,0],[1,-405,89,0]]},{"c":"genial","w":3.24,"p":"1|Adir","f":9616,"t":292,"q":"Gol de Adir, que dejó el partido 5-11.","m":"Fue difícil: el arco estaba tapado y la metió usando la pared.","r":[82,13,172,161,178,163,375,33],"e":[[2,-25,-42,0],[2,131,17,0],[1,62,-7,1],[1,-159,89,0]]}]},"2.4 - Soliar 4-8 Lechitos.hbr2":{"g":[4,8],"c":[368,171,62,65],"j":[{"c":"genial","w":3.94,"p":"2|juanjokes3","f":3195,"t":41,"q":"Gol de juanjokes3, que dejó el partido 0-2.","m":"Fue difícil: el arco estaba tapado, tenía un rival encima y la metió usando la pared.","r":[-135,-82,-361,52,-377,46],"e":[[2,-111,-99,1],[2,199,12,0],[1,-105,-65,0],[1,-324,-55,0]]},{"c":"genial","w":3.9,"p":"1|Massi","f":6337,"t":76,"q":"Massi estaba encerrado y zafó con un autopase contra la pared.","m":"Tenía un rival encima, sin ángulo para patear ni un pase limpio. Usó el rebote, la volvió a agarrar con más espacio y su equipo siguió con la pelota.","r":[305,93,359,97,109,137],"e":[[2,-21,54,0],[2,343,61,0],[1,275,88,1],[1,-324,2,0]]},{"c":"genial","w":3.17,"p":"1|Massi","f":13905,"t":175,"q":"Massi estaba encerrado y zafó con un autopase contra la pared.","m":"Tenía un rival encima, sin ángulo para patear ni un pase limpio. Usó el rebote, la volvió a agarrar con más espacio y su equipo siguió con la pelota.","r":[169,-52,143,-161,140,-162,95,-89],"e":[[2,-6,-39,0],[2,198,-53,0],[1,172,-24,1],[1,-370,-43,0]]}]},"2.5 - Lechitos 2-1 AstroClub.hbr2":{"g":[2,1],"c":[368,171,62,65],"j":[{"c":"genial","w":2.85,"p":"1|b4","f":10638,"t":162,"q":"b4 se sacó de encima a un rival con un autopase contra la pared.","m":"Estaba apretado y salió jugando. De esa jugada salió un tiro al arco.","r":[-173,-106,-160,-165,-72,13],"e":[[1,55,-56,0],[1,-182,-76,1],[2,131,-64,0],[2,-133,-67,0]]},{"c":"genial","w":3.27,"p":"1|juanjokes3","f":15365,"t":240,"q":"Asistencia para el gol de b4.","m":"El pase valió mucho: dejó afuera a 2 rivales, fue con la pared y la soltó con un rival encima.","r":[-120,-34,362,-109,292,-137],"e":[[1,-150,-30,1],[1,-44,-27,0],[2,61,-32,0],[2,-112,-76,0]]},{"c":"genial","w":3.79,"p":"2|MORÓN🤍💗🤍","f":16209,"t":245,"q":"MORÓN🤍💗🤍 se sacó de encima a un rival con un autopase contra la pared.","m":"Estaba apretado y salió jugando. De esa jugada vino un gol de su equipo.","r":[-36,14,-261,165,-362,137,-281,82],"e":[[1,-305,2,0],[1,-72,-12,0],[2,-11,-4,1],[2,254,-13,0]]}]},"2.5 - Sandalyos 2-9 Soliar.hbr2":{"g":[2,9],"c":[368,171,62,65],"j":[{"c":"genial","w":2.76,"p":"1|Tito Calderon","f":23438,"t":290,"q":"Tito Calderon estaba encerrado y zafó con un autopase contra la pared.","m":"Tenía un rival encima, sin ángulo para patear ni un pase limpio. Usó el rebote, la volvió a agarrar con más espacio y su equipo siguió con la pelota.","r":[313,89,361,100,362,104,287,149,290,156],"e":[[2,348,60,0],[2,178,108,0],[2,295,56,0],[1,283,84,1],[1,-28,145,0]]}]},"2.6 - Sandalyos 2-10 Lechitos.hbr2":{"g":[2,10],"c":[368,171,62,65],"j":[{"c":"brillante","w":4.08,"p":"2|b4","f":10642,"t":136,"q":"Gol de b4, que dejó el partido 0-2.","m":"Fue difícil: el arco estaba tapado, pateó desde lejos y la metió usando la pared.","r":[146,-18,-21,-165,-375,-38],"e":[[2,169,3,1],[2,-140,-42,0],[1,-79,-29,0]]},{"c":"genial","w":3.54,"p":"2|juanjokes3","f":18621,"t":219,"q":"Asistencia para el gol de b4.","m":"El pase valió mucho: dejó afuera a un rival, fue con la pared y b4 quedó con mucho más arco.","r":[130,-9,-16,-164,-320,-40],"e":[[2,-107,41,0],[2,149,15,1],[1,-84,14,0]]}]},"2.6 - Soliar 14-2 AstroClub.hbr2":{"g":[2,14],"c":[368,171,62,65],"j":[{"c":"genial","w":3.62,"p":"2|Massi","f":5675,"t":66,"q":"Massi se sacó de encima a un rival con un autopase contra la pared.","m":"Estaba apretado y salió jugando. De esa jugada vino un gol de su equipo.","r":[-167,-102,-194,-165,-319,-49,-327,-46],"e":[[2,310,-3,0],[2,-160,-73,1],[1,-212,-80,0],[1,326,61,0],[2,233,-11,0]]},{"c":"genial","w":3.43,"p":"2|Adir","f":13358,"t":144,"q":"Asistencia para el gol de Massi.","m":"El pase valió mucho: dejó afuera a 2 rivales, fue con la pared y Massi quedó con mucho más arco.","r":[5,-108,-40,-165,-173,-92],"e":[[2,22,-84,1],[2,-70,-52,0],[1,-48,-32,0],[1,-66,-112,0],[2,267,-34,0]]}]},"8.1 Austral 9-0 Bangbusitos.hbr2":{"g":[9,0],"c":[368,171,65,65],"j":[{"c":"genial","w":2.87,"p":"1|elmamaverga","f":19663,"t":274,"q":"elmamaverga estaba encerrado y zafó con un autopase contra la pared.","m":"Tenía un rival encima, sin ángulo para patear ni un pase limpio. Usó el rebote, la volvió a agarrar con más espacio y su equipo siguió con la pelota.","r":[313,-125,360,-145,333,-165,286,-147],"e":[[1,-346,7,0],[2,324,-100,0],[2,355,-98,0],[1,285,-117,1]]}]},"8.1 Dynamo 4-12 Sandalyos.hbr2":{"g":[4,13],"c":[368,171,65,65],"j":[{"c":"genial","w":3.62,"p":"2|juanjogamer3","f":1933,"t":24,"q":"juanjogamer3 se sacó de encima a un rival con un autopase contra la pared.","m":"Estaba apretado y salió jugando. De esa jugada vino un gol de su equipo.","r":[-101,86,-289,165,-360,149,-265,108],"e":[[1,-272,38,0],[2,-75,74,1],[2,324,25,0],[1,-137,65,0]]},{"c":"genial","w":3.42,"p":"2|juanjogamer3","f":5279,"t":68,"q":"juanjogamer3 se sacó de encima a un rival con un autopase contra la pared.","m":"Estaba apretado y salió jugando. De esa jugada vino un gol de su equipo.","r":[-204,96,-358,160,-359,164,-353,163,-262,126],"e":[[1,-111,21,0],[2,-176,87,1],[2,364,40,0],[1,-197,122,0]]},{"c":"brillante","w":4.35,"p":"2|franquito","f":10390,"t":131,"q":"Asistencia para el gol de juanjogamer3.","m":"El pase valió mucho: dejó afuera a 2 rivales, fue con la pared y juanjogamer3 quedó con mucho más arco.","r":[231,-126,157,-164,146,-163,-280,-53],"e":[[1,170,-111,0],[2,72,-39,0],[2,260,-115,1],[1,131,-56,0]]},{"c":"genial","w":2.9,"p":"2|franquito","f":12803,"t":156,"q":"Asistencia para el gol de juanjogamer3.","m":"El pase valió mucho: dejó afuera a 2 rivales y juanjogamer3 quedó con mucho más arco.","r":[26,-42,-165,-63],"e":[[1,-58,-84,0],[2,56,-39,1],[1,-18,8,0],[2,-141,-86,0]]},{"c":"genial","w":3.43,"p":"1|Masy","f":20475,"t":250,"q":"Masy se sacó de encima a un rival con un autopase contra la pared.","m":"Estaba apretado y salió jugando. De esa jugada vino un gol de su equipo.","r":[-321,-65,-361,-114,-345,-160,-341,-162,-256,-59],"e":[[1,-305,-39,1],[2,139,37,0],[1,-57,-185,0],[2,-282,-58,0]]}]},"8.2 Dynamo 4-2 Bangbusitos.hbr2":{"g":[4,2],"c":[368,171,65,65],"j":[{"c":"brillante","w":4.4,"p":"1|La Banana","f":19478,"t":293,"q":"Asistencia para el gol de Masy.","m":"El pase valió mucho: dejó afuera a 2 rivales, fue con la pared y Masy quedó con mucho más arco.","r":[-294,25,124,-165,243,-138],"e":[[1,-112,23,0],[2,-148,71,0],[2,-129,-57,0],[1,-321,33,1]]}]},"8.2 Sandalyos 8-3 Austral.hbr2":{"g":[8,3],"c":[368,171,65,65],"j":[{"c":"genial","w":2.74,"p":"2|elmamaverga","f":1707,"t":21,"q":"Gol de elmamaverga, que dejó el partido 0-1.","m":"Fue difícil: tenía un rival encima, la metió usando la pared y la llevó él solo un buen tramo.","r":[-273,60,-366,-54,-379,-39],"e":[[1,-82,41,0],[1,-307,78,0],[2,-249,81,1],[2,347,-10,0]]},{"c":"genial","w":3.27,"p":"1|juanjogamer3","f":10185,"t":147,"q":"juanjogamer3 se sacó de encima a un rival con un autopase contra la pared.","m":"Estaba apretado y salió jugando. De esa jugada salió un tiro al arco.","r":[-34,4,358,140,362,142,327,164,277,147],"e":[[1,-62,-4,1],[1,-351,0,0],[2,-28,-33,0],[2,180,55,0]]},{"c":"genial","w":3.35,"p":"2|Adri","f":13908,"t":187,"q":"Gol de Adri, que dejó el partido 5-2.","m":"Fue difícil: el arco estaba tapado y la metió usando la pared.","r":[-209,-141,-221,-165,-378,30],"e":[[1,-187,-84,0],[1,-267,-65,0],[2,132,-89,0],[2,-203,-111,1]]}]},"8.3 Dynamo 4-2 Austral.hbr2":{"g":[4,2],"c":[368,171,65,65],"j":[{"c":"genial","w":3.45,"p":"2|elmamaverga","f":3909,"t":4,"q":"Gol de elmamaverga, que dejó el partido 1-1.","m":"Fue difícil: el arco estaba tapado, pateó desde lejos y la metió usando la pared.","r":[-6,7,-132,165,-377,14],"e":[[1,-77,-23,0],[2,12,-16,1],[1,-73,33,0],[2,321,-40,0]]},{"c":"genial","w":3.8,"p":"1|Masy","f":18841,"t":233,"q":"Masy se sacó de encima a un rival con un autopase contra la pared.","m":"Estaba apretado y salió jugando. De esa jugada vino un gol de su equipo.","r":[-210,20,-144,162,-139,161,41,-31],"e":[[1,-222,-7,1],[2,-173,0,0],[2,399,-28,0],[1,-389,57,0]]},{"c":"brillante","w":4.19,"p":"1|Masy","f":19006,"t":236,"q":"Gol de Masy, que dejó el partido 4-2.","m":"Fue difícil: el arco estaba tapado, tenía un rival encima, dejó atrás a un rival y la llevó él solo un buen tramo.","r":[133,-79,361,51,379,54],"e":[[1,110,-99,1],[2,99,-63,0],[2,364,-26,0],[1,-334,21,0]]}]},"8.3 Sandalyos 10-3 Bangbusitos.hbr2":{"g":[10,3],"c":[368,171,65,65],"j":[{"c":"genial","w":3.48,"p":"1|juanjogamer3","f":1821,"t":19,"q":"juanjogamer3 estaba encerrado y zafó con un autopase contra la pared.","m":"Tenía un rival encima, sin ángulo para patear ni un pase limpio. Usó el rebote, la volvió a agarrar con más espacio y su equipo siguió con la pelota.","r":[168,86,356,-56,279,22],"e":[[1,143,103,1],[2,348,20,0],[1,-300,-14,0],[2,113,107,0]]},{"c":"genial","w":2.91,"p":"2|Masy","f":19018,"t":248,"q":"Masy se sacó de encima a un rival con un autopase contra la pared.","m":"Estaba apretado y salió jugando. De esa jugada salió un tiro al arco.","r":[-2,43,-38,159,-42,161,-135,15],"e":[[1,-41,46,0],[2,180,0,0],[1,-281,20,0],[2,8,15,1]]},{"c":"genial","w":3.14,"p":"1|juanjogamer3","f":19341,"t":253,"q":"Gol de juanjogamer3, que dejó el partido 9-1.","m":"Fue difícil: tenía un rival encima, pateó desde lejos y dejó atrás a un rival.","r":[-205,107,379,50],"e":[[1,-238,111,1],[2,-214,149,0],[1,-331,68,0],[2,-155,8,0]]},{"c":"genial","w":3.38,"p":"2|Masy","f":20973,"t":269,"q":"Gol de Masy, que dejó el partido 9-3.","m":"Fue difícil: el arco estaba tapado, tenía un rival encima y pateó desde lejos.","r":[-25,-83,-380,55],"e":[[1,3,-62,0],[2,91,-107,0],[1,-342,-20,0],[2,2,-96,1]]}]}};
+        const RP_VERSION = 'cd82328a';
+        const rpM = { tipo: 'todas', ed: 'todas', jug: 'todos', n: 10, lista: [], nuevas: {}, buscando: 0, vista: null };
+        const rpArchivoDe = url => { const n = url.split('?')[0].split('/').pop(); try { return decodeURIComponent(n); } catch (e) { return n; } };
+        try { const g = JSON.parse(localStorage.getItem('rpMejores') || 'null'); if (g && g.v === RP_VERSION) rpM.nuevas = g.m; } catch (e) { }
+        const rpDatosDe = p => RP_MEJORES[rpArchivoDe(p.url)] || rpM.nuevas[p.url];
+
+        function rpIniciarMejores() {
+            rpPintarMejores();
+            if (rpM.vista) rpM.vista.disconnect();
+            if (!window.IntersectionObserver) { rpBuscarMejores(); return; }
+            rpM.vista = new IntersectionObserver(l => { if (l[l.length - 1].isIntersecting) { rpM.vista.disconnect(); rpBuscarMejores(); } }, { rootMargin: '600px' });
+            rpM.vista.observe(rpEl('rpMejores').hidden ? rpEl('rpEdiciones') : rpEl('rpMejores'));
+        }
+        async function rpBuscarMejores() {
+            if (rpM.buscando) return;
+            const falta = () => rpPartidos.find(p => p.url && !p.falta && !p.sinMejores && !rpDatosDe(p));
+            let p, hubo = false;
+            while (p = falta()) {
+                rpM.buscando = new Set(rpPartidos.filter(q => q.url && !q.falta && !q.sinMejores && !rpDatosDe(q)).map(q => q.url)).size; rpAvisoMejores();
+                while (rp && rp.andando || document.hidden) await new Promise(o => setTimeout(o, 1500)); // no le saca fuerza a un replay que se está mirando
+                try {
+                    const [bytes, api] = await Promise.all([rpBajar(p.url), rpPreparar()]), juegos = await rpSimular(bytes, api, () => true);
+                    if (!juegos.length) throw new Error('vacío');
+                    const j = juegos.reduce((a, b) => b.n > a.n ? b : a); rpM.nuevas[p.url] = rpResumirJugadas(j, rpAnalizar(j)); hubo = true;
+                    try { localStorage.setItem('rpMejores', JSON.stringify({ v: RP_VERSION, m: rpM.nuevas })); } catch (e) { }
+                } catch (e) { rpPartidos.forEach(q => { if (q.url === p.url) q.sinMejores = true; }); }
+            }
+            rpM.buscando = 0; if (hubo) rpPintarMejores(); else rpAvisoMejores();
+        }
+        function rpAvisoMejores() {
+            const a = rpEl('rpMejAviso'); if (!a) return;
+            a.hidden = !rpM.buscando; a.textContent = rpM.buscando ? `Buscando jugadas en ${rpM.buscando} ${rpM.buscando === 1 ? 'replay nuevo' : 'replays nuevos'}...` : '';
+        }
+        function rpJuntarMejores() {
+            const vistos = new Map();
+            for (const p of rpPartidos) { // si dos partidos tienen el mismo link, vale el que coincide con el resultado
+                const d = p.url && !p.falta && rpDatosDe(p); if (!d) continue;
+                const justo = [p.gl, p.gv].sort().join() === [...d.g].sort().join(), v = vistos.get(p.url);
+                if (!v || justo && !v.justo) vistos.set(p.url, { p, d, justo });
+            }
+            return [...vistos.values()].flatMap(({ p, d }) => { const cruz = rpCruzado(p, ...d.g); return d.j.map(z => ({ z, p, c: d.c, jug: z.p.slice(2), equipo: (z.p[0] === '1') !== cruz ? p.local : p.visitante })); })
+                .sort((a, b) => (a.z.c === 'genial') - (b.z.c === 'genial') || b.z.w - a.z.w);
+        }
+        function rpMiniCancha({ z, c }) {
+            const [w, h, a, circ] = c, m = 12, r = z.r, P = []; for (let i = 0; i < r.length; i += 2) P.push([r[i], r[i + 1]]);
+            const [X, Y] = P[P.length - 1]; let k = P.length - 2; while (k > 0 && Math.hypot(X - P[k][0], Y - P[k][1]) < 14) k--;
+            const G = Math.atan2(Y - P[k][1], X - P[k][0]) * 180 / Math.PI, col = RP_JUGADA[z.c].color;
+            return `<svg class="rp-mini" viewBox="${-w - m} ${-h - m} ${2 * (w + m)} ${2 * (h + m)}" aria-hidden="true">
+                <g fill="none" stroke="rgba(255,255,255,.22)" stroke-width="3"><rect x="${-w}" y="${-h}" width="${2 * w}" height="${2 * h}" rx="6"/><path d="M0 ${-h}V${h}"/><circle r="${circ}"/></g>
+                <path d="M${-w} ${-a}V${a}" stroke="#e56e56" stroke-width="9"/><path d="M${w} ${-a}V${a}" stroke="#5689e5" stroke-width="9"/>
+                ${z.e.map(([e, x, y, yo]) => `<circle cx="${x}" cy="${y}" r="${yo ? 18 : 14}" fill="${e === 1 ? '#e56e56' : '#5689e5'}" ${yo ? 'stroke="#fff" stroke-width="6"' : 'opacity=".75"'}/>`).join('')}
+                <polyline class="ruta" pathLength="1" points="${P.map(q => q.join()).join(' ')}" fill="none" stroke="${col}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+                <path class="punta" d="M15 0L-10 -14V14Z" fill="${col}" transform="translate(${X} ${Y}) rotate(${G.toFixed(0)})"/>
+                <circle cx="${P[0][0]}" cy="${P[0][1]}" r="8" fill="#fff" stroke="#0a142c" stroke-width="3"/></svg>`;
+        }
+        function rpMenu(id, sel, etiqueta, ops) {
+            const de = o => `${o.img != null ? o.img : ''}<span>${rpEsc(o.txt)}</span>`, act = ops.find(o => o.v === sel) || ops[0];
+            return `<div class="rp-lista" id="${id}"><button type="button" class="rp-lista-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="${etiqueta}: ${rpEsc(act.txt)}">${de(act)}<svg viewBox="0 0 12 8" width="11" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <div class="rp-lista-menu" role="listbox" aria-label="${etiqueta}" hidden>${ops.map(o => `<button type="button" role="option" tabindex="-1" data-op="${rpEsc(o.v)}" aria-selected="${o === act}">${de(o)}${o.n ? `<small>${o.n}</small>` : ''}</button>`).join('')}</div></div>`;
+        }
+        function rpPintarMejores() {
+            const s = rpEl('rpMejores'), T = rpJuntarMejores(); s.hidden = !T.length; if (!T.length) return;
+            const eds = [...new Set(T.map(m => m.p.edicion))].sort((a, b) => rpPartidos.findIndex(p => p.edicion === a) - rpPartidos.findIndex(p => p.edicion === b));
+            if (!eds.includes(rpM.ed)) rpM.ed = 'todas';
+            const deEd = T.filter(m => rpM.ed === 'todas' || m.p.edicion === rpM.ed), cuenta = new Map(); deEd.forEach(m => cuenta.set(m.jug, (cuenta.get(m.jug) || 0) + 1));
+            if (!cuenta.has(rpM.jug)) rpM.jug = 'todos';
+            const base = deEd.filter(m => rpM.jug === 'todos' || m.jug === rpM.jug), L = rpM.lista = base.filter(m => rpM.tipo === 'todas' || m.z.c === rpM.tipo);
+            const esc = t => t.escudo ? `<img src="${rpEsc(t.escudo)}" alt="" loading="lazy" decoding="async">` : '';
+            const partido = p => `<span class="mj-partido">${esc(p.local)}<span>${rpEsc(p.local.nombre)}</span><b>${isNaN(p.gl) ? 'VS' : `${p.gl}-${p.gv}`}</b><span>${rpEsc(p.visitante.nombre)}</span>${esc(p.visitante)}</span>`;
+            const donde = m => `<span class="mj-donde"><b>${rpEsc(m.p.edicion)}</b>${m.p.jornada ? ' · ' + rpEsc(m.p.jornada) : ''} · minuto ${rpMin(m.z.t)}</span>`;
+            const cat = m => `<span class="mj-cat" style="--c:${RP_JUGADA[m.z.c].color}">${rpSello(m.z.c)}${RP_JUGADA[m.z.c].txt}</span>`;
+            const quien = m => `<span class="mj-quien">${esc(m.equipo)}<span>${rpEsc(m.jug)}</span></span>`;
+            const tipos = [['todas', 'Todas', base.length], ...['brillante', 'genial'].map(t => [t, RP_JUGADA[t].txt + 's', base.filter(m => m.z.c === t).length])].map(t => t[0] === 'genial' ? [t[0], 'Geniales', t[2]] : t);
+            s.innerHTML = `<h2 class="panel-titulo">Mejores jugadas</h2>
+                <p class="rp-sub">Las brillantes y geniales de todas las ediciones, de la mejor a la peor. Tocá una para verla en el replay, con la explicación.</p>
+                <div class="rp-fila mj-filtros">${tipos.map(([v, t, n]) => `<button class="rp-btn ${rpM.tipo === v ? 'activo' : ''}" data-mtipo="${v}" aria-pressed="${rpM.tipo === v}">${v === 'todas' ? '' : rpSello(v)}${t} (${n})</button>`).join('')}
+                    ${rpMenu('rpMejEd', rpM.ed, 'Edición', [{ v: 'todas', txt: 'Todas las ediciones' }, ...eds.map(e => ({ v: e, txt: e }))])}
+                    ${rpMenu('rpMejJug', rpM.jug, 'Jugador', [{ v: 'todos', txt: 'Todos los jugadores' }, ...[...cuenta].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([v, n]) => ({ v, txt: v, n }))])}</div>
+                <p class="rp-nota" id="rpMejAviso" role="status" hidden></p>
+                ${L.length ? `<div class="mj-top n${Math.min(3, L.length)}">${L.slice(0, 3).map((m, i) => `<button type="button" class="mj-carta" data-mejor="${i}" style="--c:${RP_JUGADA[m.z.c].color}">
+                        <span class="mj-campo"><span class="mj-num">${i + 1}</span>${rpMiniCancha(m)}</span>
+                        <span class="mj-cuerpo">${cat(m)}${quien(m)}<span class="mj-que">${rpEsc(m.z.q)} ${rpEsc(m.z.m)}</span><span class="mj-pie">${partido(m.p)}${donde(m)}</span></span><span class="mj-ver">▶ Ver jugada</span></button>`).join('')}</div>
+                    <div class="mj-lista">${L.slice(3, rpM.n).map((m, i) => `<button type="button" class="mj-fila" data-mejor="${i + 3}" style="--c:${RP_JUGADA[m.z.c].color}"><span class="mj-num">${i + 4}</span>${rpMiniCancha(m)}
+                        <span class="mj-cuerpo"><span class="mj-linea">${quien(m)}${cat(m)}</span><span class="mj-que">${rpEsc(m.z.q)}</span></span><span class="mj-pie">${partido(m.p)}${donde(m)}</span><span class="mj-ver">Ver ▶</span></button>`).join('')}</div>
+                    ${L.length > rpM.n ? `<button class="rp-btn mj-mas" id="rpMejMas">Ver más jugadas (quedan ${L.length - rpM.n})</button>` : ''}` : '<p class="rp-vacio">No hay jugadas con este filtro.</p>'}`;
+            rpAvisoMejores();
+        }
+        function rpFiltrarMejores(foco) {
+            rpM.n = 10; rpPintarMejores();
+            const b = rpEl('rpMejores').querySelector(foco); if (b) b.focus({ preventScroll: true });
+            rpEl('rpMejores').querySelectorAll('[data-mejor]').forEach((x, i) => rpAnim(x, [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], 360, i * 28));
+        }
+        async function rpVerMejor(m, b) {
+            const mostrar = () => {
+                rp.verJ = rp.selJ = null; const z = rp.a.jugadas.filter(q => q.clave === m.z.p && Math.abs(q.f - m.z.f) < 40).sort((q, w) => Math.abs(q.f - m.z.f) - Math.abs(w.f - m.z.f))[0];
+                if (rp.tab !== 'jugadas') rpCambiarTab('tab', 'jugadas'); else rpPintarTab();
+                if (z) rpVerJugada(z); else { rpCerrarJugada(); rpVer(m.z.f); }
+            };
+            if (rp && rp.info.url === m.p.url && rp.j.n === Math.max(...rp.juegos.map(g => g.n))) { mostrar(); return; }
+            const v = b.querySelector('.mj-ver'), antes = v.textContent; b.classList.add('abriendo'); v.textContent = 'Abriendo...';
+            await rpAbrir(() => rpBajar(m.p.url), m.p, mostrar);
+            b.classList.remove('abriendo'); v.textContent = antes;
+        }
+
         /* ---------- Eventos ---------- */
         (function () {
             const vista = rpEl('vistaReplays'), zona = rpEl('rpZona'), sec = rpEl('rpAnalisis'), tip = rpEl('rpTip');
@@ -4501,7 +4693,7 @@ if (fin.top < 0 || fin.top > innerHeight * .6) window.scrollTo({ top: scrollY + 
                 if (e.target.id === 'rpJuego') { rpPausar(); rp.selPase = rp.selCalor = rp.selTiro = rp.selJug = rp.selJ = null; rp.jug = null; rp.cruzado = null; rpMostrarJuego(+v); }
             });
             document.addEventListener('click', e => rpCerrarListas(e.target.closest('.rp-lista')));
-            sec.addEventListener('keydown', e => {
+            [sec, rpEl('rpMejores')].forEach(s => s.addEventListener('keydown', e => {
                 const l = e.target.closest('.rp-lista');
                 if (l) {
                     const O = [...l.querySelectorAll('[data-op]')], i = O.indexOf(e.target), abierta = !l.lastElementChild.hidden;
@@ -4516,6 +4708,14 @@ if (fin.top < 0 || fin.top > innerHeight * .6) window.scrollTo({ top: scrollY + 
                 if (e.key === ' ') rp.andando ? rpPausar() : rpReproducir();
                 else if (e.key === 'ArrowRight') rpIr(rp.f + 5 * RP_FPS); else if (e.key === 'ArrowLeft') rpIr(rp.f - 5 * RP_FPS); else return;
                 e.preventDefault();
+            }));
+            rpEl('rpMejores').addEventListener('click', e => {
+                const t = s => e.target.closest(s); let b;
+                if (b = t('[data-op]')) { const l = b.closest('.rp-lista').id; rpM[l === 'rpMejEd' ? 'ed' : 'jug'] = b.dataset.op; rpFiltrarMejores('#' + l + ' button'); }
+                else if (b = t('.rp-lista-btn')) rpAbrirLista(b.parentElement, b.getAttribute('aria-expanded') !== 'true');
+                else if (b = t('[data-mtipo]')) { rpM.tipo = b.dataset.mtipo; rpFiltrarMejores(`[data-mtipo="${rpM.tipo}"]`); }
+                else if (t('#rpMejMas')) { const n = rpM.n; rpM.n += 15; rpPintarMejores(); const L = [...rpEl('rpMejores').querySelectorAll('[data-mejor]')].slice(n); L.forEach((x, i) => rpAnim(x, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], 380, i * 25)); if (L[0]) L[0].focus({ preventScroll: true }); }
+                else if (b = t('[data-mejor]')) rpVerMejor(rpM.lista[b.dataset.mejor], b);
             });
             sec.addEventListener('pointermove', e => {
                 const b = e.pointerType !== 'touch' && e.target.closest('[data-tip]'); tip.hidden = !b; if (!b) return;
