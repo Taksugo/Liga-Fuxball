@@ -298,28 +298,19 @@
         .seccion-vista.view-active { display: block; }
         .seccion-vista.view-show { opacity: 1; transform: none; filter: none; }
 
-        /* --- MENÚ DOCK HORIZONTAL EXPANSIVO --- */
-        .menu-dock-wrapper {
-            position: fixed; top: 25px; left: 25px; height: 66px; max-width: 66px;
-            background: var(--panel-glass); border: 2px solid var(--cyber-blue);
-            border-radius: 16px; z-index: 1100; display: flex; align-items: center;
-            overflow: hidden; padding: 4px; box-shadow: 0 0 15px rgba(0, 82, 255, 0.3);
-            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-            transition: max-width 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, box-shadow 0.3s;
+        /* --- BARRA DE SECCIONES --- */
+        html { scroll-padding-top: 76px; }
+        body { padding-top: 58px; }
+        .hero-publicitario:not(.hero-oculto) { margin-top: -58px; } /* la publicidad pasa por detrás de la barra */
+        .barra-secciones {
+            position: fixed; top: 0; left: 0; right: 0; height: 104px; z-index: 1100; pointer-events: none;
+            background: linear-gradient(180deg, rgba(4, 9, 22, .98) 0%, rgba(4, 9, 22, .94) 42%, rgba(4, 9, 22, .74) 60%, rgba(4, 9, 22, .28) 82%, rgba(4, 9, 22, 0) 100%);
         }
-        
-        .menu-dock-wrapper.active {
-            max-width: min(1120px, calc(100vw - 50px)); border-color: var(--neon-yellow); box-shadow: 0 0 25px var(--neon-glow);
+        .barra-secciones nav {
+            display: flex; align-items: center; justify-content: center; justify-content: safe center; height: 62px; padding: 0 20px;
+            overflow-x: auto; scrollbar-width: none; pointer-events: auto; white-space: nowrap;
         }
-
-        .menu-toggle-btn {
-            width: 54px; height: 54px; background: rgba(255, 255, 255, 0.02);
-            border: none; border-radius: 12px; cursor: pointer; display: flex;
-            align-items: center; justify-content: center; flex-shrink: 0;
-            transition: background 0.2s, transform 0.3s;
-        }
-        .menu-toggle-btn:hover { background: rgba(255,255,255,0.05); }
-        .menu-toggle-btn img { width: 85%; height: 85%; object-fit: contain; border-radius: 8px; }
+        .barra-secciones nav::-webkit-scrollbar { display: none; }
 
         /* --- BOTÓN FLOTANTE DISCORD --- */
         .discord-dock-wrapper {
@@ -360,23 +351,22 @@
         .youtube-btn svg { width: 32px; height: 32px; fill: var(--text-light); transition: fill 0.2s; }
         .youtube-btn:hover svg { fill: #ff0000; }
 
-        .menu-options-container {
-            display: flex; gap: 10px; padding-left: 0; opacity: 0;
-            transform: translateX(-15px); transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-            pointer-events: none; white-space: nowrap;
-        }
-        .menu-dock-wrapper.active .menu-options-container {
-            padding-left: 14px; padding-right: 8px; opacity: 1; transform: translateX(0); pointer-events: auto;
-        }
-
         .nav-item {
-            font-family: 'Rajdhani', sans-serif; font-size: 1.05rem; font-weight: 700;
-            text-transform: uppercase; padding: 10px 18px; color: var(--text-muted);
-            background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05);
-            border-radius: 10px; cursor: pointer; transition: all 0.25s ease;
+            position: relative; flex-shrink: 0; height: 100%; padding: 0 30px; background: none; border: 0; cursor: pointer;
+            font-family: 'Rajdhani', sans-serif; font-size: 1.12rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase;
+            color: #c3cee2; transition: color .25s ease, text-shadow .25s ease;
         }
-        .nav-item:hover { color: #ffffff; background: rgba(0, 82, 255, 0.12); border-color: var(--cyber-blue); }
-        .nav-item.active { border-color: var(--neon-yellow); color: var(--neon-yellow); background: rgba(255, 245, 0, 0.07); }
+        .nav-item + .nav-item::before { /* línea entre secciones, inclinada como las del logo */
+            content: ''; position: absolute; left: -1px; top: 50%; width: 2px; height: 32px; transform: translateY(-50%) skewX(-14deg);
+            background: linear-gradient(180deg, rgba(120, 165, 255, 0) 0%, rgba(120, 165, 255, .85) 50%, rgba(120, 165, 255, 0) 100%);
+        }
+        .nav-item:hover { color: #fff; }
+        .nav-item.active { color: var(--neon-yellow); text-shadow: 0 0 18px rgba(255, 245, 0, .35); }
+        .nav-item:focus-visible { outline: 2px solid var(--neon-yellow); outline-offset: -8px; border-radius: 8px; }
+        @media (max-width: 1080px) {
+            .barra-secciones nav { padding: 0 22px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 26px, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(90deg, transparent, #000 26px, #000 calc(100% - 34px), transparent); }
+            .nav-item { padding: 0 20px; font-size: 1.02rem; }
+        }
 
         /* --- COMPONENTES VISUALES --- */
         .panel-esports {
@@ -905,7 +895,7 @@
         .rp-wrap .panel-esports { background: rgba(8, 17, 40, 0.94); backdrop-filter: none; -webkit-backdrop-filter: none; --text-muted: #a9b8d2; }
         .rp-wrap [hidden] { display: none !important; }
         .rp-wrap button { font-family: 'Rajdhani', sans-serif; }
-        .rp-wrap :focus-visible, #btnNavReplays:focus-visible { outline: 2px solid var(--neon-yellow); outline-offset: 2px; }
+        .rp-wrap :focus-visible { outline: 2px solid var(--neon-yellow); outline-offset: 2px; }
         .rp-sub { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin: -14px 0 22px; max-width: 70ch; }
         .rp-zona { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 38px 20px; border: 2px dashed rgba(0, 82, 255, 0.55); border-radius: 16px; background: rgba(0, 82, 255, 0.05); cursor: pointer; transition: border-color .3s, background .3s, transform .35s cubic-bezier(.22, 1, .36, 1); }
         .rp-zona strong { transition: transform .35s cubic-bezier(.22, 1, .36, 1); } .rp-zona:hover strong { transform: translateY(-2px); } .rp-zona.encima { transform: scale(1.015); }
@@ -1158,9 +1148,6 @@
         @media (max-width: 1250px) {
             /* en pantallas chicas los botones flotantes taparían el reproductor */
             body.en-replays .discord-dock-wrapper, body.en-replays .youtube-dock-wrapper { display: none; }
-            .menu-options-container { overflow-x: auto; scrollbar-width: none; }
-            .menu-options-container::-webkit-scrollbar { display: none; }
-            .nav-item { flex-shrink: 0; }
         }
         @media (max-width: 860px) {
             .rp-jugada { grid-template-columns: 40px auto 1fr; gap: 11px; } .rp-jugada .ir { display: none; } .hb-explica { flex-wrap: wrap; padding: 12px; } .hb-explica .nav { width: 100%; } .hb-explica .nav .hb-btn { flex: 1; min-height: 36px; }
@@ -1193,6 +1180,13 @@
             .rp-tabla td:first-child, .rp-tabla th:first-child { position: sticky; left: 0; background: #0b1631; max-width: 130px; }
         }
         @media (prefers-reduced-motion: reduce) { .rp-wrap *, .rp-pill { transition: none !important; animation: none !important; } }
+
+        /* En pantallas chicas lo ancho se desliza adentro de su cuadro, sin estirar la página */
+        @media (max-width: 1100px) {
+            .container { grid-template-columns: minmax(0, 1fr); }
+            .historial-subvista-tabla, .copa-wrapper { overflow-x: auto; }
+        }
+        @media (max-width: 600px) { .historial-tab-btn { min-width: 0; padding: 12px 6px; font-size: .82rem; letter-spacing: 0; } }
 
         /* --- PANTALLA DE CARGA --- */
         #pantallaCarga {
@@ -1236,19 +1230,16 @@
         <div class="hero-publicitario-transicion" id="heroPublicitarioTransicion"></div>
     </div>
 
-    <!-- MENÚ DOCK SUPERIOR IZQUIERDO -->
-    <div class="menu-dock-wrapper" id="menuDock">
-        <button class="menu-toggle-btn" onclick="toggleMenuDock()">
-            <img id="leagueIconImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Liga Icono">
-        </button>
-        <div class="menu-options-container">
+    <!-- BARRA DE SECCIONES -->
+    <div class="barra-secciones">
+        <nav aria-label="Secciones" id="barraSecciones">
             <button class="nav-item active" id="btnNavRealFuxball" onclick="cambiarVista('realfuxball')">REAL FUXBALL</button>
             <button class="nav-item" id="btnNavTabla" onclick="cambiarVista('tabla')">TABLA ACTUAL</button>
             <button class="nav-item" id="btnNavCopa" onclick="cambiarVista('copa')">COPA FUXBALL</button>
             <button class="nav-item" id="btnNavEquipos" onclick="cambiarVista('equipos')">TABLA HISTORICA</button>
             <button class="nav-item" id="btnNavHistorial" onclick="cambiarVista('historial')">HISTORIAL</button>
             <button class="nav-item" id="btnNavReplays" onclick="cambiarVista('replays')">REPLAYS</button>
-        </div>
+        </nav>
     </div>
 
     <!-- DOCK FLOTANTE DISCORD -->
@@ -1702,8 +1693,11 @@
         let clasificadosCopaIds = new Set();
         let dbRealFuxballJugadores = [];
 
-        function toggleMenuDock() {
-            document.getElementById('menuDock').classList.toggle('active');
+        // Marca la sección elegida y, si la barra no entra en la pantalla, la corre hasta mostrarla.
+        function marcarSeccion(btn) {
+            document.querySelectorAll('.nav-item').forEach(b => b === btn ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+            const barra = document.getElementById('barraSecciones');
+            if (btn && barra.scrollWidth > barra.clientWidth) barra.scrollTo({ left: btn.offsetLeft - (barra.clientWidth - btn.offsetWidth) / 2, behavior: 'smooth' });
         }
 
         let timerVista = 0, vistaElegida = 'realfuxball';
@@ -1752,6 +1746,7 @@
 
             const vistasMap = { 'tabla': vTabla, 'copa': vCopa, 'equipos': vEquipos, 'historial': vHistorial, 'realfuxball': vRealFuxball, 'replays': vReplays };
             const btnsMap = { 'tabla': btnTabla, 'copa': btnCopa, 'equipos': btnEquipos, 'historial': btnHistorial, 'realfuxball': btnRealFuxball, 'replays': btnReplays };
+            marcarSeccion(btnsMap[vista]);
 
             let vistaActual = [vTabla, vCopa, vEquipos, vHistorial, vRealFuxball, vReplays].find(v => v && v.classList.contains('view-active'));
             let vistaSiguiente = vistasMap[vista];
@@ -1761,7 +1756,6 @@
                     clearTimeout(timerVista); vistaSiguiente.classList.add('view-show');
                     Object.keys(btnsMap).forEach(k => btnsMap[k] && btnsMap[k].classList.toggle('active', k === vista));
                 }
-                document.getElementById('menuDock').classList.remove('active');
                 return;
             }
 
@@ -1774,7 +1768,6 @@
             
             if (btnsMap[vista]) btnsMap[vista].classList.add('active');
 
-            document.getElementById('menuDock').classList.remove('active');
             if (vistaActual) vistaActual.classList.remove('view-show');
 
             clearTimeout(timerVista);
@@ -1861,13 +1854,6 @@
                 </tr>
             `}).join('');
         }
-
-        document.addEventListener('click', function(event) {
-            const dock = document.getElementById('menuDock');
-            if (dock && !dock.contains(event.target)) {
-                dock.classList.remove('active');
-            }
-        });
 
         function toggleAccordion(headerElement) {
             const item = headerElement.parentElement;
@@ -2068,7 +2054,7 @@
                 const texto = await (await fetch(URL_API_SHEETS)).text(), data = leer(texto);
                 if (texto === mostrado) return;
                 aplicarDatos(data);
-                if (mostrado) { const menu = document.getElementById('menuDock'), abierto = menu.classList.contains('active'); cambiarVista(vistaElegida); menu.classList.toggle('active', abierto); }
+                if (mostrado) cambiarVista(vistaElegida);
                 try { localStorage.setItem(CLAVE, texto); } catch (e) { }
             } catch (e) {
                 console.error('Planilla:', e);
@@ -2092,7 +2078,6 @@
                 } else if (config.logo_url) {
                     document.getElementById('mainLogo').src = config.logo_url;
                 }
-                if(config.icono_liga_url) document.getElementById('leagueIconImg').src = config.icono_liga_url;
                 if(config.discord_url) document.getElementById('discordLink').href = config.discord_url;
                 if(config.youtube_url) document.getElementById('youtubeLink').href = config.youtube_url;
                 if(config.favicon_url) document.getElementById('dynamicFavicon').href = config.favicon_url;
@@ -3933,15 +3918,17 @@
         }
         const RP_DUR = (2.31 + .1155) * RP_FPS;
 
+        const rpObs = []; // avisos de tamaño y de si se ve en pantalla
         function rpPrepararCanvas() {
             const c = rpEl('rpCanvas'), j = rp.j;
             rp.cam = null; rp.camara = 'normal'; rp.acerca = 1; rp.pat = null; rp.capa = null; rp.nombres = {}; rp.caras = {};
             let fin = 0; j.carteles = j.textos.map(t => { const ini = Math.max(t.f, fin); fin = ini + RP_DUR; return { q: t.q, ini }; });
             rpTexturas().then(im => { if (!rp || rpEl('rpCanvas') !== c) return; const x = c.getContext('2d'), P = i => i ? x.createPattern(i, 'repeat') : null; rp.pat = { cesped: P(im.cesped), piso: P(im.piso), borde: P(im.borde), escribe: im.escribe }; rpDibujar(); });
-            if (rp.obs) rp.obs.disconnect();
-            if (window.ResizeObserver) { rp.obs = new ResizeObserver(() => rpMedir()); rp.obs.observe(rpEl('rpVisor')); }
-            if (rp.vista) rp.vista.disconnect(); rp.seVe = true; rp.gris = null;
-            if (window.IntersectionObserver) { rp.vista = new IntersectionObserver(l => { if (rp) rp.seVe = l[l.length - 1].isIntersecting; }); rp.vista.observe(rpEl('rpVisor')); }
+            rpObs.splice(0).forEach(o => o.disconnect()); // los del replay anterior, para que no le avisen a este
+            const yo = rp, visor = rpEl('rpVisor'), mio = () => rp === yo && visor.isConnected;
+            if (window.ResizeObserver) { const o = new ResizeObserver(() => { if (mio()) rpMedir(); }); o.observe(visor); rpObs.push(o); }
+            rp.seVe = true; rp.gris = null;
+            if (window.IntersectionObserver) { const o = new IntersectionObserver(l => { if (mio()) rp.seVe = l[l.length - 1].isIntersecting; }); o.observe(visor); rpObs.push(o); }
             rpMedir(); rpChatDesdeCero();
         }
         function rpMedir() {
@@ -4583,7 +4570,7 @@
             if (!abrir) return;
             rpRevisarLinks(d);
             [...d.children].slice(1).forEach((f, i) => rpAnim(f, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], 380, 90 + Math.min(i, 12) * 28));
-if (fin.top < 0 || fin.top > innerHeight * .6) window.scrollTo({ top: scrollY + fin.top - 20, behavior: rpDesliz() });
+if (fin.top < 0 || fin.top > innerHeight * .6) window.scrollTo({ top: scrollY + fin.top - 80, behavior: rpDesliz() });
         }
         function rpMarcarLista() {
             document.querySelectorAll('#rpEdiciones [data-fila]').forEach(f => f.classList.toggle('viendo', !!rp && rpPartidos[f.dataset.fila].url === rp.info.url));
