@@ -1128,8 +1128,12 @@
         .fj-lista { max-height: 340px; overflow-y: auto; overscroll-behavior: contain; padding: 6px; scrollbar-width: thin; scrollbar-color: #33476f transparent; }
         .fj-jugada { display: grid; grid-template-columns: 116px minmax(0, 1fr) auto; gap: 14px; align-items: center; width: 100%; padding: 10px; text-align: left; color: #fff; background: none; border: 0; border-radius: 9px; cursor: pointer; font-family: 'Poppins', sans-serif; transition: background .2s; } .fj-jugada + .fj-jugada { margin-top: 2px; } .fj-jugada:hover { background: rgba(0, 82, 255, .18); } .fj-jugada:hover .mj-ver { color: #fff; }
         .fj-jugada .mj-cuerpo { gap: 4px; font-size: .82rem; line-height: 1.45; color: #c8d2e4; overflow-wrap: anywhere; } .fj-jugada b { color: #fff; font-weight: 600; font-size: .88rem; } .fj-jugada small { color: var(--text-muted); font-size: .76rem; }
-        .fj-numeros { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; } .fj-num { display: flex; flex-direction: column; align-items: center; padding: 12px 8px; border-radius: 12px; background: rgba(255, 255, 255, .055); }
-        .fj-num b { display: flex; align-items: center; height: 50px; font-family: 'Rajdhani', sans-serif; font-size: 2.3rem; line-height: 1; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; } .fj-num span:not(.rp-puntos) { margin-top: 5px; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: .88rem; color: #fff; } .fj-num small { margin-top: 2px; font-family: 'Poppins', sans-serif; font-size: .74rem; line-height: 1.4; color: var(--text-muted); }
+        .fj-numeros { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+        .fj-num { display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 13px 16px 12px; border-radius: 14px; background: linear-gradient(180deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .03)); }
+        .fj-num h4 { font-family: 'Poppins', sans-serif; font-size: .74rem; font-weight: 600; line-height: 1.3; text-transform: uppercase; color: var(--text-muted); }
+        .fj-num .valor { display: flex; align-items: center; height: 50px; margin: 9px 0 12px; font-family: 'Rajdhani', sans-serif; font-size: 2.7rem; line-height: 1; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; } .fj-num .valor i { margin-left: 2px; font: inherit; font-size: .58em; color: var(--text-muted); align-self: flex-end; padding-bottom: 7px; }
+        .fj-num .rp-tira { display: flex; gap: 3px; width: 100%; height: 5px; margin: 0; } .fj-num .rp-tira i { min-width: 5px; height: 100%; border-radius: 3px; }
+        .fj-num small { margin-top: 8px; font-family: 'Poppins', sans-serif; font-size: .78rem; line-height: 1.4; color: var(--text-muted); white-space: nowrap; } .fj-num small b { font-weight: 600; }
         .fj-goles { margin-top: 12px; text-align: left; } .fj-goles .mj-cat { font-size: .8rem; }
         .fj-todos { margin-top: 14px; } .rp-btn.fj-todos[aria-expanded="true"] { position: sticky; bottom: 14px; z-index: 2; background: #24407f; box-shadow: 0 6px 18px rgba(0, 0, 0, .5); } .rp-btn.fj-todos[aria-expanded="true"]:hover { background: #2d4f9b; }
         .fj-jugada .ruta { stroke-width: 17; } .fj-jugada .rp-mini g { stroke-width: 5; } .fj-tipo:focus-visible, .fj-jugada:focus-visible, .fj-cab button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
@@ -4975,8 +4979,12 @@ if (fin.top < 0 || fin.top > innerHeight * .6) window.scrollTo({ top: scrollY + 
                 const dif = (d.g[0] - d.g[1]) * (yo[0][0] === '1' ? 1 : -1); P.push(yo[1]); R[dif > 0 ? 'g' : dif < 0 ? 'p' : 'e']++;
             }
             const n = P.length, prom = n ? Math.round(10 * P.reduce((a, b) => a + b, 0) / n) / 10 : null, wr = n ? Math.round(100 * R.g / n) : null, pl = (k, s) => `${k} ${s}${k === 1 ? '' : 's'}`;
-            rpEl('fjNumeros').innerHTML = `<div class="fj-num">${rpNota({ puntaje: prom }, true).replace(' title="Casi no participó"', '')}<span>Puntaje promedio</span><small>${n ? `en ${pl(n, 'partido')} con replay` : 'sin partidos con replay'}</small></div>
-                <div class="fj-num"><b>${n ? wr + '%' : '–'}</b><span>Winrate</span><small>${n ? [pl(R.g, 'ganado'), R.e ? pl(R.e, 'empatado') : '', pl(R.p, 'perdido')].filter(Boolean).join(' · ') : 'sin partidos con replay'}</small></div>`;
+            const niv = n ? RP_NIV[rpNivel(prom)] : null, sin = '<small>Sin partidos con replay</small>';
+            const tira = P => `<span class="rp-tira" aria-hidden="true">${P.filter(p => p[0]).map(([v, c]) => `<i style="flex:${v};background:${c}"></i>`).join('')}</span>`;
+            rpEl('fjNumeros').innerHTML = `<div class="fj-num"><h4>Puntaje promedio</h4><div class="valor">${rpNota({ puntaje: prom }, true).replace(' title="Casi no participó"', '')}</div>
+                    ${n ? tira([[prom, niv.color], [10 - prom, 'rgba(255,255,255,.1)']]) + `<small><b style="color:${niv.color}">${niv.txt}</b> · ${n} ${n === 1 ? 'replay' : 'replays'}</small>` : tira([[1, 'rgba(255,255,255,.1)']]) + sin}</div>
+                <div class="fj-num"><h4>Winrate</h4><div class="valor">${n ? `${wr}<i>%</i>` : '–'}</div>
+                    ${n ? tira([[R.g, 'var(--win)'], [R.e, '#9fb0cc'], [R.p, 'var(--lose)']]) + `<small aria-label="${pl(R.g, 'ganado')}, ${pl(R.e, 'empatado')}, ${pl(R.p, 'perdido')}"><b style="color:var(--win)">${R.g} G</b> · <b style="color:#c3cee2">${R.e} E</b> · <b style="color:#ff5c8d">${R.p} P</b></small>` : tira([[1, 'rgba(255,255,255,.1)']]) + sin}</div>`;
         }
         // Goles del jugador, del mejor al peor: los brillantes, los geniales, los que no quedaron como jugada y, al final, los en contra que fueron error.
         function rpGolesDe(soy) {
@@ -4988,7 +4996,7 @@ if (fin.top < 0 || fin.top > innerHeight * .6) window.scrollTo({ top: scrollY + 
         }
         function rpPintarGoles() {
             const c = rpEl('fjMejoresGoles'), G = rpF.goles, bien = G.filter(m => m.z.c !== 'malo' && m.z.c !== 'horrible'), contra = G.length - bien.length;
-            const L = rpF.todos ? G : bien.slice(0, 5), hayMas = G.length > Math.min(5, bien.length);
+            const L = rpF.todos ? G : bien.slice(0, 4), hayMas = G.length > Math.min(4, bien.length);
             c.innerHTML = `<p class="fj-nota">${bien.length ? `${bien.length} ${bien.length === 1 ? 'gol' : 'goles'} en los partidos con replay` : 'Todavía no hizo goles en los partidos con replay'}${contra ? `, más ${contra} en contra por error` : ''}</p>
                 ${L.length ? `<div class="fj-goles" id="fjGoles">${L.map((m, i) => rpFilaFicha(m, `data-fgol="${i}"`, m.z.c ? `<span class="mj-cat">${rpSello(m.z.c)}${RP_JUGADA[m.z.c].txt}</span>` : '')).join('')}</div>` : ''}
                 ${hayMas ? `<button type="button" class="rp-btn fj-todos" data-ftodos aria-expanded="${rpF.todos}" aria-controls="fjGoles">${rpF.todos ? 'Ver menos' : `Ver todos (${G.length})`}</button>` : ''}`;
@@ -4997,7 +5005,7 @@ if (fin.top < 0 || fin.top > innerHeight * .6) window.scrollTo({ top: scrollY + 
             rpF.todos = si; rpPintarGoles(); navFicha();
             const l = rpEl('fjGoles'), b = rpEl('fjMejoresGoles').querySelector('[data-ftodos]'); if (!animar) return;
             if (b) b.focus({ preventScroll: true });
-            if (l && si) [...l.children].slice(5, 14).forEach((x, i) => rpAnim(x, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], 380, i * 40));
+            if (l && si) [...l.children].slice(4, 13).forEach((x, i) => rpAnim(x, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], 380, i * 40));
             else if (b) rpEl('fjMejoresGoles').closest('.info-block').scrollIntoView({ block: 'nearest', behavior: rpDesliz() });
         }
         // Lo que se desplaza en la ficha: en PC cada columna por su lado, en celular la ventana entera.
