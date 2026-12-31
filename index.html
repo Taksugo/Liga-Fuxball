@@ -1129,7 +1129,7 @@
         .fj-jugada { display: grid; grid-template-columns: 116px minmax(0, 1fr) auto; gap: 14px; align-items: center; width: 100%; padding: 10px; text-align: left; color: #fff; background: none; border: 0; border-radius: 9px; cursor: pointer; font-family: 'Poppins', sans-serif; transition: background .2s; } .fj-jugada + .fj-jugada { margin-top: 2px; } .fj-jugada:hover { background: rgba(0, 82, 255, .18); } .fj-jugada:hover .mj-ver { color: #fff; }
         .fj-jugada .mj-cuerpo { gap: 4px; font-size: .82rem; line-height: 1.45; color: #c8d2e4; overflow-wrap: anywhere; } .fj-jugada b { color: #fff; font-weight: 600; font-size: .88rem; } .fj-jugada small { color: var(--text-muted); font-size: .76rem; }
         .fj-numeros { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; } .fj-num { display: flex; flex-direction: column; align-items: center; padding: 12px 8px; border-radius: 12px; background: rgba(255, 255, 255, .055); }
-        .fj-num b { font-family: 'Rajdhani', sans-serif; font-size: 2.3rem; line-height: 1.1; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; } .fj-num span { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: .88rem; color: #fff; } .fj-num small { margin-top: 2px; font-family: 'Poppins', sans-serif; font-size: .74rem; line-height: 1.4; color: var(--text-muted); }
+        .fj-num b { display: flex; align-items: center; height: 50px; font-family: 'Rajdhani', sans-serif; font-size: 2.3rem; line-height: 1; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; } .fj-num span:not(.rp-puntos) { margin-top: 5px; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: .88rem; color: #fff; } .fj-num small { margin-top: 2px; font-family: 'Poppins', sans-serif; font-size: .74rem; line-height: 1.4; color: var(--text-muted); }
         .fj-goles { margin-top: 12px; text-align: left; } .fj-goles .mj-cat { font-size: .8rem; }
         .fj-todos { margin-top: 14px; } .rp-btn.fj-todos[aria-expanded="true"] { position: sticky; bottom: 14px; z-index: 2; background: #24407f; box-shadow: 0 6px 18px rgba(0, 0, 0, .5); } .rp-btn.fj-todos[aria-expanded="true"]:hover { background: #2d4f9b; }
         .fj-jugada .ruta { stroke-width: 17; } .fj-jugada .rp-mini g { stroke-width: 5; } .fj-tipo:focus-visible, .fj-jugada:focus-visible, .fj-cab button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
@@ -1294,6 +1294,22 @@
         @media (hover: hover) { .discord-btn:hover svg, .youtube-btn:hover svg { transform: scale(1.22) rotate(-7deg); } }
         .discord-btn:focus-visible svg, .youtube-btn:focus-visible svg { transform: scale(1.22) rotate(-7deg); }
         @media (prefers-reduced-motion: reduce) { .discord-btn svg, .youtube-btn svg { transition: none; } }
+        /* --- FICHA DEL JUGADOR --- En PC, dos columnas que se desplazan cada una por su lado: a la izquierda quién es y a la derecha lo que hizo. */
+        #jugadorPerfilModal .modal-card { display: flex; flex-direction: column; } .ficha-col { display: contents; } .ficha-col > * { flex-shrink: 0; }
+        .ficha-jugadas { order: 1; } .ficha-titulos, .ficha-premios { order: 2; } .ficha-goles { order: 3; }
+        @media (min-width: 1000px) {
+            .modal-jugador-stack { width: min(1600px, 94vw); max-width: none; max-height: 94vh; } .modal-jugador-logo-rf { max-height: 90px; width: auto; margin-bottom: 10px; flex-shrink: 0; }
+            #jugadorPerfilModal .modal-card { max-width: none; height: 90vh; max-height: none; flex: 0 1 90vh; min-height: 0; padding: 0; overflow: hidden; display: grid; grid-template: minmax(0, 1fr) / clamp(350px, 34%, 480px) minmax(0, 1fr); }
+            #jugadorPerfilModal .btn-cerrar { background: #2a4180; } #jugadorPerfilModal .btn-cerrar:hover { background: var(--lose); }
+            .ficha-col { display: block; min-width: 0; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #2b4684 transparent; }
+            .ficha-izq { padding: 30px 26px; background: rgba(4, 9, 22, .32); } .ficha-der { padding: 30px; }
+            .ficha-izq .info-block { margin-bottom: 14px !important; } .ficha-col > .info-block:last-child { margin-bottom: 0 !important; } .ficha-izq .stats-grid { gap: 12px; margin-bottom: 12px !important; } .ficha-izq .stats-grid .stat-box { padding: 10px !important; }
+            .ficha-izq .modal-header { gap: 12px; padding-bottom: 0 !important; margin-bottom: 14px !important; } .ficha-izq .ficha-nicks { margin-top: -8px; }
+            .ficha-der .fj-tipo { padding: 14px 4px 11px; } .ficha-der .fj-jugada { grid-template-columns: 170px minmax(0, 1fr) auto; gap: 20px; } .ficha-der .fj-lista { max-height: 46vh; }
+        }
+        @media (min-width: 1500px) { /* pantallas grandes: goles y jugadas de a dos por fila */
+            .ficha-der .fj-goles, .ficha-der .fj-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; } .ficha-der .fj-jugada { grid-template-columns: 150px minmax(0, 1fr); gap: 16px; margin: 0; } .ficha-der .fj-jugada .mj-ver { display: none; }
+        }
 
         /* --- PANTALLA DE CARGA --- */
         #pantallaCarga {
@@ -1725,6 +1741,7 @@
             <img id="modalJugadorLogoRealFuxball" class="modal-jugador-logo-rf" src="" alt="Logo" style="display: none;">
             <div class="modal-card">
             <button class="btn-cerrar" onclick="cerrarFichaJugador(event)">×</button>
+            <div class="ficha-col ficha-izq">
             <div class="modal-header" style="border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 15px; margin-bottom: 20px;">
                 <h3 id="modalJugadorNombre" style="font-size: 2.2rem; color: #fff;"></h3>
                 <p class="ficha-nicks" id="modalJugadorNicks" hidden></p>
@@ -1750,25 +1767,28 @@
                     <div class="valor" id="modalJugadorLigas" style="font-size: 1.6rem; color: #00e5ff;">0</div>
                 </div>
             </div>
-            <div class="info-block" style="text-align: center; margin-bottom: 25px;">
+            <div class="info-block ficha-clubes" style="text-align: center; margin-bottom: 25px;">
                 <h4 style="font-size: 0.95rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;">PARTICIPACIÓN EN CLUBES</h4>
                 <div id="modalJugadorClubes" style="display: flex; gap: 15px; justify-content: center; align-items: center; flex-wrap: wrap;"></div>
             </div>
-            <div class="info-block" style="text-align: center; margin-bottom: 25px;">
-                <h3 style="font-family: 'Rajdhani', sans-serif; font-size: 1.8rem; font-weight: 800; text-transform: uppercase; color: #fff; margin-bottom: 15px; letter-spacing: 1px;">JUGADAS</h3>
-                <div id="modalJugadorJugadas"></div>
-            </div>
-            <div class="info-block" style="text-align: center; margin-bottom: 25px; background: rgba(255, 245, 0, 0.02); border-color: rgba(255, 245, 0, 0.15);">
+            <div class="info-block ficha-titulos" style="text-align: center; margin-bottom: 25px; background: rgba(255, 245, 0, 0.02); border-color: rgba(255, 245, 0, 0.15);">
                 <h3 style="font-family: 'Rajdhani', sans-serif; font-size: 1.8rem; font-weight: 800; text-transform: uppercase; color: var(--neon-yellow); margin-bottom: 15px; letter-spacing: 1px;">TÍTULOS GANADOS</h3>
                 <div id="modalJugadorTitulos" class="trofeos-container"></div>
             </div>
-            <div class="info-block" style="text-align: center; margin-bottom: 10px; background: rgba(0, 229, 255, 0.02); border-color: rgba(0, 229, 255, 0.15);">
+            <div class="info-block ficha-premios" style="text-align: center; margin-bottom: 10px; background: rgba(0, 229, 255, 0.02); border-color: rgba(0, 229, 255, 0.15);">
                 <h3 style="font-family: 'Rajdhani', sans-serif; font-size: 1.5rem; font-weight: 800; text-transform: uppercase; color: #00e5ff; margin-bottom: 15px; letter-spacing: 1px;">PREMIOS CONCEDIDOS</h3>
                 <div id="modalJugadorPremios" class="trofeos-container"></div>
             </div>
-            <div class="info-block" style="text-align: center; margin-bottom: 10px;">
+            </div>
+            <div class="ficha-col ficha-der">
+            <div class="info-block ficha-jugadas" style="text-align: center; margin-bottom: 25px;">
+                <h3 style="font-family: 'Rajdhani', sans-serif; font-size: 1.8rem; font-weight: 800; text-transform: uppercase; color: #fff; margin-bottom: 15px; letter-spacing: 1px;">JUGADAS</h3>
+                <div id="modalJugadorJugadas"></div>
+            </div>
+            <div class="info-block ficha-goles" style="text-align: center; margin-bottom: 10px;">
                 <h3 style="font-family: 'Rajdhani', sans-serif; font-size: 1.5rem; font-weight: 800; text-transform: uppercase; color: #00ff85; margin-bottom: 0; letter-spacing: 1px;">MEJORES GOLES</h3>
                 <div id="fjMejoresGoles"></div>
+            </div>
             </div>
             </div>
         </div>
@@ -2715,7 +2735,7 @@
             renderizarTrofeosEnModal('modalJugadorPremios', jug.premios);
             rpFichaDe(jug);
 
-            const ficha = document.getElementById('jugadorPerfilModal'); ficha.classList.add('active'); ficha.querySelector('.modal-card').scrollTop = 0; navSet({ m: { t: 'jugador', n: jug.nombre } });
+            const ficha = document.getElementById('jugadorPerfilModal'); ficha.classList.add('active'); rpFichaRolls().forEach(x => { x.scrollTop = 0; }); navSet({ m: { t: 'jugador', n: jug.nombre } });
         }
 
         function renderizarTrofeosEnModal(containerId, rawTrofeos) {
@@ -4955,7 +4975,7 @@ if (fin.top < 0 || fin.top > innerHeight * .6) window.scrollTo({ top: scrollY + 
                 const dif = (d.g[0] - d.g[1]) * (yo[0][0] === '1' ? 1 : -1); P.push(yo[1]); R[dif > 0 ? 'g' : dif < 0 ? 'p' : 'e']++;
             }
             const n = P.length, prom = n ? Math.round(10 * P.reduce((a, b) => a + b, 0) / n) / 10 : null, wr = n ? Math.round(100 * R.g / n) : null, pl = (k, s) => `${k} ${s}${k === 1 ? '' : 's'}`;
-            rpEl('fjNumeros').innerHTML = `<div class="fj-num"><b style="color:${n ? RP_NIV[rpNivel(prom)].color : 'var(--text-muted)'}">${n ? prom.toFixed(1).replace('.', ',') : '–'}</b><span>Puntaje promedio</span><small>${n ? `en ${pl(n, 'partido')} con replay` : 'sin partidos con replay'}</small></div>
+            rpEl('fjNumeros').innerHTML = `<div class="fj-num">${rpNota({ puntaje: prom }, true).replace(' title="Casi no participó"', '')}<span>Puntaje promedio</span><small>${n ? `en ${pl(n, 'partido')} con replay` : 'sin partidos con replay'}</small></div>
                 <div class="fj-num"><b>${n ? wr + '%' : '–'}</b><span>Winrate</span><small>${n ? [pl(R.g, 'ganado'), R.e ? pl(R.e, 'empatado') : '', pl(R.p, 'perdido')].filter(Boolean).join(' · ') : 'sin partidos con replay'}</small></div>`;
         }
         // Goles del jugador, del mejor al peor: los brillantes, los geniales, los que no quedaron como jugada y, al final, los en contra que fueron error.
@@ -4980,10 +5000,11 @@ if (fin.top < 0 || fin.top > innerHeight * .6) window.scrollTo({ top: scrollY + 
             if (l && si) [...l.children].slice(5, 14).forEach((x, i) => rpAnim(x, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], 380, i * 40));
             else if (b) rpEl('fjMejoresGoles').closest('.info-block').scrollIntoView({ block: 'nearest', behavior: rpDesliz() });
         }
+        // Lo que se desplaza en la ficha: en PC cada columna por su lado, en celular la ventana entera.
+        const rpFichaRolls = () => [...rpEl('jugadorPerfilModal').querySelectorAll('.modal-card, .ficha-col')];
         function rpVentanaFicha(t, animar = true) {
             const c = rpEl('modalJugadorJugadas'), v = rpEl('fjVentana'), tipo = rpF.tipo === t ? '' : t, L = tipo ? rpF.T.filter(m => m.z.c === tipo) : [];
-            const html = tipo ? rpListaFicha(tipo, L) : '', bloque = c.closest('.info-block'), abajo = []; // el contenido se arma antes de tocar nada
-            for (let x = bloque.nextElementSibling; x; x = x.nextElementSibling) abajo.push(x);
+            const html = tipo ? rpListaFicha(tipo, L) : '', bloque = c.closest('.info-block'), rb = bloque.getBoundingClientRect(), abajo = [...rpEl('jugadorPerfilModal').querySelectorAll('.info-block')].filter(x => { const r = x.getBoundingClientRect(); return r.top >= rb.bottom - 1 && r.left < rb.right && r.right > rb.left; }); // el contenido se arma antes de tocar nada
             abajo.forEach(x => x.getAnimations().forEach(a => a.cancel()));
             const alto = bloque.offsetHeight;
             rpF.tipo = tipo; if (tipo) rpF.L = L;
@@ -5003,12 +5024,12 @@ if (fin.top < 0 || fin.top > innerHeight * .6) window.scrollTo({ top: scrollY + 
                 <div class="fj-lista" tabindex="0" aria-label="${plural}">${L.map((m, i) => rpFilaFicha(m, `data-fjugada="${i}"`)).join('')}</div>`;
         }
         function rpFilaFicha(m, dato, arriba = '') {
-            return `<button type="button" class="fj-jugada" ${dato}>${rpMiniCancha(m)}<span class="mj-cuerpo">${arriba}<b>${rpEsc(m.z.q)}</b><span>${rpEsc(m.z.m)}</span>
+            return `<button type="button" class="fj-jugada" ${dato}>${rpMiniCancha(m)}<span class="mj-cuerpo">${arriba}<b>${rpEsc(m.z.q).replace(/(\d)-(\d)/g, '$1\u2060-\u2060$2')}</b><span>${rpEsc(m.z.m)}</span>
                     <small>${rpEsc(m.p.edicion)}${m.p.jornada ? ' · ' + rpEsc(m.p.jornada) : ''} · minuto ${rpMin(m.z.t)}<br>${rpEsc(m.p.local.nombre)} ${isNaN(m.p.gl) ? 'VS' : `${m.p.gl}-${m.p.gv}`} ${rpEsc(m.p.visitante.nombre)}${rpPlano(m.jug) !== rpPlano(rpF.nombre) ? ` · como ${rpEsc(m.jug)}` : ''}</small></span><span class="mj-ver">Ver ▶</span></button>`;
         }
         function navFicha() { if (navE.m && navE.m.t === 'jugador' && !navAplicando) { navE.m.c = rpF.tipo; navE.m.g = rpF.todos; navReemplazar(); } }
         async function rpIrDesdeFicha(m) { // cierra la ficha, pasa a REPLAYS y abre la jugada
-            const l = rpEl('modalJugadorJugadas').querySelector('.fj-lista'); if (navE.m) { Object.assign(navE.m, { s: l ? l.scrollTop : 0, y: rpEl('jugadorPerfilModal').querySelector('.modal-card').scrollTop }); navReemplazar(); } // para encontrar la lista igual al volver
+            const l = rpEl('modalJugadorJugadas').querySelector('.fj-lista'); if (navE.m) { Object.assign(navE.m, { s: l ? l.scrollTop : 0, y: rpFichaRolls().map(x => x.scrollTop) }); navReemplazar(); } // para encontrar la lista igual al volver
             const s = rpEl('vistaReplays'), otra = !s.classList.contains('view-active');
             cerrarFichaJugador(); if (otra) cambiarVista('replays');
             navSet({ r: m.p.url, j: m.z.p + '@' + m.z.f + (m.z.c ? '' : 'g') }); const turno = navTurno;
@@ -5284,7 +5305,7 @@ if (fin.top < 0 || fin.top > innerHeight * .6) window.scrollTo({ top: scrollY + 
                 if (rf >= 0) abrirFichaJugadorRealFuxball(rf); else rpAbrirPerfil(m.n);
                 if (m.c && abierta('jugadorPerfilModal') && rpF.tipo !== m.c && rpEl('modalJugadorJugadas').querySelector(`[data-ftipo="${m.c}"]:not(:disabled)`)) { rpVentanaFicha(m.c, false); const l = rpEl('fjVentana').querySelector('.fj-lista'); if (l) l.scrollTop = m.s || 0; }
                 if (m.g && !rpF.todos) rpVerTodos(true, false);
-                if (m.y) rpEl('jugadorPerfilModal').querySelector('.modal-card').scrollTo({ top: m.y, behavior: 'instant' });
+                if (Array.isArray(m.y)) rpFichaRolls().forEach((x, i) => x.scrollTo({ top: m.y[i] || 0, behavior: 'instant' }));
             }
         }
         async function navAplicar(e, y) {
